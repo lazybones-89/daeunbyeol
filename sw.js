@@ -1,0 +1,46 @@
+// Bump the version for new content. Limit cache access to this Pages subdirectory.
+const prefix = 'daeunbyeol:' + self.registration.scope + ':';
+const version = prefix + 'v0.1.1-r2';
+const files = [
+  'index.html', 'config.js', 'css/style.css', 'css/lesson.css', 'css/dad.css',
+  'js/app.js', 'js/data.js', 'js/dad.js', 'js/fraction.js', 'js/generators.js', 'js/illustrations.js',
+  'js/josa.js', 'js/keypad.js', 'js/lesson.js', 'js/pages.js', 'js/recovery.js', 'js/review.js', 'js/store.js', 'js/study.js', 'js/sync.js', 'js/ui.js',
+  'data/subjects.json', 'data/math/units.json', 'data/math/lessons/m6-1-01-b.json',
+  'assets/star_default.svg','assets/star_hint.svg','assets/star_cheer.svg','assets/star_celebrate.svg',
+  'assets/full.svg','assets/empty.svg','assets/shine.svg','assets/book.svg','assets/sky.svg'
+];
+const known = new Set(files.map(path => new URL(path, self.registration.scope).href));
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(version);
+  await cache.addAll([...known].map(url => new Request(url, {cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith(prefix) && k!==version) await caches.delete(k);
+  await self.clients.claim();
+})()));
+
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  url.search = '';
+  url.hash = '';
+  if (url.href === self.registration.scope) url.pathname += 'index.html';
+  if (!known.has(url.href)) return; // Never intercept Supabase, Auth or unrelated requests.
+  event.respondWith((async () => {
+    const cache = await caches.open(version);
+    if (url.pathname.endsWith('/config.js')) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2500);
+      try {
+        const fresh = await fetch(url, {cache:'no-cache',signal:controller.signal});
+        if (fresh.ok) {
+          await cache.put(url.href, fresh.clone());
+          return fresh;
+        }
+      } catch { /* Offline startup uses the last public configuration. */ }
+      finally { clearTimeout(timer); }
+    }
+    return (await cache.match(url.href)) || fetch(event.request);
+  })());
+});
