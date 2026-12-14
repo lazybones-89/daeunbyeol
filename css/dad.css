@@ -1,0 +1,147 @@
+.dad-page {
+  margin: 0 auto;
+  max-width: 960px;
+  padding: max(20px, env(safe-area-inset-top)) 16px 48px;
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 15px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.dad-page h1 { font-size: 22px; }
+.dad-page h2 { font-size: 18px; }
+.dad-page .btn { min-height: 48px; padding: 0 16px; font-size: 15px; }
+.dad-page .card { padding: 18px; }
+.dad-page .dad-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+}
+.dad-flex > span, .dad-row > span, .dad-empty, .dad-login p, .dad-summary {
+  color: var(--sub);
+  font-size: 13px;
+}
+.dad-heading .btn { background: transparent; border: 0; color: var(--deep); }
+.dad-tools { padding: 4px 0 20px; }
+.dad-tools .btn, .dad-heading .btn { width: auto; padding: 0 10px; }
+.dad-page [role=status]:not(:empty), .dad-empty { padding: 16px 0 4px; }
+.dad-login { max-width: 440px; }
+.dad-login a { display: inline-flex; min-height: 48px; align-items: center; color: var(--deep); }
+.dad-login .card { margin-top: 10px; padding: clamp(20px, 5vw, 30px); }
+.dad-login h1 { margin-bottom: 8px; }
+.dad-login p { font-size: 15px; }
+.dad-login form { margin-top: 24px; }
+.dad-login label { display: block; margin-top: 16px; font-weight: 700; }
+.dad-login input {
+  display: block;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 6px;
+  padding: 10px 12px;
+  min-height: 48px;
+  width: 100%;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #cbd0e2;
+  border-radius: 12px;
+}
+.dad-login input:focus { outline: 2px solid var(--main); outline-offset: 1px; }
+.dad-login input:disabled { background: #f7f8fc; }
+.dad-login .btn { margin-top: 24px; width: 100%; font-size: 18px; }
+.dad-login .btn:disabled { opacity: .65; cursor: default; }
+.dad-login [role=status]:not(:empty) { color: var(--deep); }
+
+.dad-summary, .dad-columns, .dad-columns > div {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+.dad-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 12px 0; }
+.dad-summary .card { padding: 14px; }
+.dad-summary dt { font-size: 14px; font-weight: 700; }
+.dad-summary dd { margin: 0; }
+.dad-summary dd:first-of-type {
+  color: var(--deep);
+  font-size: 23px;
+  font-weight: 700;
+  margin: 5px 0;
+}
+.dad-terms {
+  display: flex;
+  margin: 16px 0 6px;
+  background: #eef0f8;
+  padding: 4px;
+  border-radius: 12px;
+}
+.dad-terms button {
+  min-height: 48px;
+  flex: 1;
+  background: transparent;
+  color: var(--sub);
+  border: 0;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 10px;
+}
+.dad-terms button[aria-pressed=true] {
+  background: white;
+  color: var(--deep);
+  box-shadow: 0 2px 4px #1e22380e;
+}
+.dad-row { display: grid; gap: 4px; padding: 13px 0; }
+.dad-row:last-child { padding-bottom: 2px; }
+.dad-row + .dad-row { border-top: 1px solid var(--line); }
+.dad-row progress {
+  width: 100%;
+  height: 6px;
+  margin: 6px 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--line);
+  accent-color: var(--main);
+}
+.dad-row progress::-webkit-progress-bar { background: var(--line); }
+.dad-row progress::-webkit-progress-value { background: var(--main); }
+.dad-flex > .dad-tag {
+  background: #fff6dc;
+  color: #80520a;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.dad-tag.is-done { background: #e9f7f0; color: #1b714b; }
+.dad-page .dad-tip { margin-top: 6px; font-size: 14px; color: var(--deep); }
+.dad-griddays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px 0;
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--sub);
+}
+.dad-griddays .has-study { color: var(--ink); font-weight: 700; }
+.dad-griddays .has-study::after, .dad-legend::before {
+  content: "";
+  display: block;
+  background: var(--gold);
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  margin: 3px auto 0;
+}
+.dad-legend::before { display: inline-block; margin: 0 6px 1px 0; }
+@media (min-width: 768px) {
+  .dad-login { padding-top: 9vh; }
+  .dad-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 16px; }
+  .dad-columns { grid-template-columns: 1.12fr 1fr; }
+  .dad-summary, .dad-columns, .dad-columns > div { gap: 16px; }
+  .dad-summary .card, .dad-columns .card { padding: 20px; }
+}

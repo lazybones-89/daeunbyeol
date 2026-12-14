@@ -1,0 +1,54 @@
+// All calendar arithmetic uses the learner's local date, including across DST changes.
+export function day(date = new Date()) {
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+}
+
+export function today() {
+  const { hostname, search } = location;
+  const testDay = new URLSearchParams(search).get('date');
+  if (['localhost', '127.0.0.1'].includes(hostname) && /^\d{4}-\d\d-\d\d$/.test(testDay) &&
+      day(new Date(testDay + 'T12:00')) === testDay) return testDay;
+  return day();
+}
+
+export function shift(date, days) {
+  const d = new Date(date + 'T12:00');
+  d.setDate(d.getDate() + days);
+  return day(d);
+}
+
+export function weekCount(state, date = today()) {
+  const monday = shift(date, -((new Date(date + 'T12:00').getDay() + 6) % 7));
+  return state.studyDays.filter(d => d >= monday && d <= date).length;
+}
+
+export function due(state, date = today()) {
+  const done = state.reviewDay === date ? state.reviewCount : 0;
+  return state.wrongNote.filter(n => n.nextReview <= date)
+    .sort((a, b) => a.nextReview.localeCompare(b.nextReview)).slice(0, Math.max(0, 2 - done));
+}
+
+export function updateNote(state, id, isReview, correct, attempt, date = today()) {
+  let note = state.wrongNote.find(n => n.problemId === id);
+  if (!isReview && correct) return null;
+  if (!note) {
+    if (correct) return null;
+    note = { problemId: id, box: 0, seed: Math.floor(Math.random() * 100000), streak: 0 };
+    state.wrongNote.push(note);
+  }
+  if (isReview) {
+    note.seed++;
+    note.streak = correct ? (attempt === 1 ? note.streak + 1 : 1) : 0;
+    if (note.streak >= 2) {
+      state.wrongNote.splice(state.wrongNote.indexOf(note), 1);
+      state.graduated++;
+      return 'graduated';
+    }
+    note.box = Math.min(note.box + 1, 3);
+  } else {
+    note.box = 1;
+    note.streak = 0;
+  }
+  note.nextReview = shift(date, [0, 1, 3, 7][note.box]);
+  return isReview ? 'learning' : 'added';
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "subjects": [
+    { "id": "math", "title": "수학", "icon": "math", "status": "open" },
+    { "id": "english", "title": "영어", "icon": "english", "status": "soon" },
+    { "id": "korean", "title": "국어", "icon": "korean", "status": "soon" }
+  ]
+}

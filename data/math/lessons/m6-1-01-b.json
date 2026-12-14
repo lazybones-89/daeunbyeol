@@ -1,0 +1,117 @@
+{
+  "id": "m6-1-01-b",
+  "title": "(분수)÷(자연수)",
+  "reviewedBy": "",
+  "concept": [
+    {
+      "title": "똑같이 나누기",
+      "text": "피자 8/9판을 4명이 똑같이 나누면 한 명은 얼마를 먹을까요? 1/9 조각이 8개 있으니, 4명이 나누면 한 명에 1/9 조각이 2개예요.",
+      "equation": "8/9 ÷ 4 = 2/9",
+      "tip": "분자가 나누는 수로 딱 나누어떨어지면, 분자를 그 자연수로 나누면 돼요."
+    },
+    {
+      "title": "딱 나누어떨어지지 않을 때",
+      "text": "5/6 ÷ 3 은? 분자 5는 3으로 나누어떨어지지 않아요. 이럴 땐 1/6 조각을 각각 3조각으로 더 잘게 자르면 1/18 조각이 15개가 돼요. 15개를 3명이 나누면 한 명에 5개!",
+      "equation": "5/6 ÷ 3 = 5/18",
+      "tip": ""
+    },
+    {
+      "title": "언제나 되는 방법",
+      "text": "÷ (자연수)는 × 1/(자연수)와 같아요.",
+      "equation": "5/6 ÷ 3 = 5/6 × 1/3 = 5/18",
+      "tip": "즉, 나누는 수를 분모에 곱하면 돼요."
+    },
+    {
+      "title": "대분수는 먼저 가분수로",
+      "text": "2 1/3 ÷ 2 는? 먼저 가분수로 바꿔요. 2 1/3 = 7/3",
+      "equation": "7/3 ÷ 2 = 7/3 × 1/2 = 7/6 = 1 1/6",
+      "tip": ""
+    }
+  ],
+  "examples": [
+    {
+      "question": "2 1/3 ÷ 2",
+      "steps": ["2 1/3 = 7/3", "7/3 ÷ 2 = 7/3 × 1/2", "7/6 = 1 1/6"],
+      "blankStep": 1,
+      "choices": ["7/3 ÷ 2 = 7/3 × 2", "7/3 ÷ 2 = 7/3 × 1/2"]
+    }
+  ],
+  "problems": [
+    {
+      "id": "m6-1-01-b-p1",
+      "type": "bank",
+      "label": "분자가 나누어떨어지는 나눗셈",
+      "question": "4/5 ÷ 2 를 계산하세요.",
+      "answer": { "kind": "fraction", "value": "2/5" },
+      "accept": { "requireSimplest": false },
+      "hints": ["4/5는 1/5이 몇 개인가요? 그걸 2묶음으로 나눠 봐요."],
+      "solution": ["분자 4가 2로 나누어떨어지므로", "4 ÷ 2 = 2", "→ 2/5"],
+      "commonMistakes": [
+        { "value": "8/5", "feedback": "÷2는 둘로 나누는 거예요. 더 작아져야 해요." }
+      ],
+      "generator": "fracDivNat",
+      "params": { "denMin": 2, "denMax": 9, "divisorMin": 2, "divisorMax": 6, "maxAnswerDen": 50, "mixed": false, "rule": "divisible", "word": false }
+    },
+    {
+      "id": "m6-1-01-b-p2",
+      "type": "bank",
+      "label": "분모에 나누는 수 곱하기",
+      "question": "3/4 ÷ 2 를 계산하세요.",
+      "answer": { "kind": "fraction", "value": "3/8" },
+      "accept": { "requireSimplest": false },
+      "hints": ["÷2는 × 1/2과 같아요. 분모에 2를 곱해 볼까요?"],
+      "solution": ["분자 3은 2로 나누어떨어지지 않으므로", "3/4 × 1/2 = 3/8"],
+      "commonMistakes": [
+        { "value": "3/2", "feedback": "분모를 나누면 조각이 커져요. 나누는 수는 분모에 곱해요." }
+      ],
+      "generator": "fracDivNat",
+      "params": { "denMin": 2, "denMax": 9, "divisorMin": 2, "divisorMax": 6, "maxAnswerDen": 50, "mixed": false, "rule": "coprime", "word": false }
+    },
+    {
+      "id": "m6-1-01-b-p3",
+      "type": "bank",
+      "label": "대분수를 가분수로 바꾸기",
+      "question": "1 2/3 ÷ 5 를 계산하세요.",
+      "answer": { "kind": "fraction", "value": "1/3" },
+      "accept": { "requireSimplest": false },
+      "hints": ["대분수는 먼저 가분수로 바꿔요. 1 2/3은 1/3이 몇 개일까요?"],
+      "solution": ["1 2/3 = 5/3", "5/3 ÷ 5 = 5/3 × 1/5", "5/15 = 1/3"],
+      "commonMistakes": [
+        { "value": "1 2/15", "feedback": "자연수 1도 같이 나눠야 해요. 가분수로 바꿔 보세요." }
+      ],
+      "generator": "fracDivNat",
+      "params": { "denMin": 2, "denMax": 9, "divisorMin": 2, "divisorMax": 6, "maxAnswerDen": 50, "mixed": true, "wholeMin": 1, "wholeMax": 1, "rule": "divisible", "word": false }
+    },
+    {
+      "id": "m6-1-01-b-p4",
+      "type": "bank",
+      "label": "나눗셈 후 약분하기",
+      "question": "6/7 ÷ 4 를 계산하세요.",
+      "answer": { "kind": "fraction", "value": "3/14" },
+      "accept": { "requireSimplest": false },
+      "hints": ["6은 4로 딱 나누어떨어지지 않아요. × 1/4로 바꿔 볼까요?"],
+      "solution": ["6/7 × 1/4 = 6/28", "6/28 = 3/14"],
+      "commonMistakes": [
+        { "value": "24/7", "feedback": "나누는 수는 분모에 곱해요." },
+        { "value": "6/11", "feedback": "나누는 수는 분모에 곱해요." }
+      ],
+      "generator": "fracDivNat",
+      "params": { "denMin": 2, "denMax": 9, "divisorMin": 2, "divisorMax": 6, "maxAnswerDen": 50, "mixed": false, "rule": "reduce", "word": false }
+    },
+    {
+      "id": "m6-1-01-b-p5",
+      "type": "bank",
+      "label": "똑같이 나누는 문장제",
+      "question": "주스 2 1/4 L를 컵 3개에 똑같이 나누어 담으려고 합니다. 컵 하나에 몇 L씩 담아야 할까요?",
+      "answer": { "kind": "fraction", "value": "3/4", "unit": "L" },
+      "accept": { "requireSimplest": false },
+      "hints": ["'똑같이 나누어 담는다'는 나눗셈이에요. 2 1/4을 가분수로 바꿔 봐요."],
+      "solution": ["2 1/4 = 9/4", "9/4 ÷ 3 = 3/4", "(분자 9가 3으로 나누어떨어짐)"],
+      "commonMistakes": [
+        { "value": "6 3/4", "feedback": "컵 하나에 담는 양은 전체보다 적어야 해요." }
+      ],
+      "generator": "fracDivNat",
+      "params": { "denMin": 2, "denMax": 9, "divisorMin": 2, "divisorMax": 6, "maxAnswerDen": 50, "mixed": true, "wholeMin": 2, "wholeMax": 2, "rule": "divisible", "word": true }
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+import { takeRecoveryToken } from './recovery.js';
+import { loadData } from './data.js';
+import { fresh, load, save, backup, restore, changed } from './store.js';
+import { watchSync, lastSync, failedCount, flush } from './sync.js';
+import { begin, grade, advance, markStudy } from './study.js';
+import { press } from './keypad.js';
+import { lessonView } from './lesson.js';
+import { icon, chime, toast } from './ui.js';
+import { home, units, settings, result, wrong, records, summary, menu } from './pages.js';
+import { showDad, showRecovery } from './dad.js';
+
+const root = document.getElementById('app');
+const tabs = document.getElementById('tabs');
+const dialog = document.getElementById('dialog');
+const pages = { home, units, settings, result, wrong, records };
+let data, state, page, study, leaveDad, term = 0, clock, syncStatus, localError = false;
+
+function status(text = syncStatus) {
+  syncStatus = text;
+  const label = localError ? '저장 대기' : text;
+  document.querySelectorAll('.sync').forEach(el => {
+    el.innerHTML = icon(label==='저장 대기'?'wait':label==='기기에 저장됨'?'check':'saved',16) + label;
+  });
+  const last = document.getElementById('last-sync');
+  if (last) {
+    const time = lastSync();
+    last.textContent = localError ? '이 기기의 저장 공간을 확인해 주세요.' :
+      time ? '마지막 전송 · ' + new Date(time).toLocaleString('ko-KR') : '';
+  }
+  const failed = document.getElementById('failed-sync');
+  if (failed) {
+    const count = failedCount();
+    failed.hidden = count === 0;
+    failed.textContent = count ? '보내지 못한 기록 ' + count + '건은 이 기기에 따로 보관했어요.' : '';
+  }
+}
+function persist() {
+  if (changed()) { refreshState(); return; }
+  localError = !save(state);
+  if (localError) toast('이 기기에 저장할 수 없어요. 설정에서 진도를 백업해 주세요.');
+}
+
+// Other windows may have finished a lesson or imported a backup while this one slept.
+function refreshState() {
+  if (!changed()) return false;
+  state = load(data.lesson);
+  if (!state) { location.reload(); return true; }
+  if (page === 'dad') return true;
+  if (study) {
+    const other = study.mode === 'practice' ? state.lessons[data.lesson.id]?.resumeAt : state.extra;
+    if (other?.id !== study.id) {
+      study = null;
+      location.hash = '#/home';
+      return true;
+    }
+    study = other;
+    clock = document.hidden ? null : performance.now();
+  }
+  render();
+  return true;
+}
+
+function tick() {
+  if (!study || clock == null) return;
+  const now = performance.now();
+  const delta = Math.max(0,Math.round(now-clock));
+  study.elapsed += delta;
+  study.questionMs += delta;
+  clock = now;
+}
+
+function render() {
+  document.documentElement.classList.toggle('large', state.settings.fontSize==='large' && page!=='dad');
+  tabs.hidden = ['lesson','dad','result'].includes(page);
+  if (!tabs.hidden) tabs.innerHTML = menu(page);
+  if (page === 'dad' && location.hash === '#/dad/recovery') {
+    leaveDad = showRecovery(root, takeRecoveryToken());
+  }
+  else if (page === 'dad') leaveDad = showDad(root, data.units, data.lesson);
+  else if (study) root.innerHTML = lessonView(data.lesson, study);
+  else root.innerHTML = pages[page](data, state, term);
+  status();
+}
+
+function route() {
+  if (dialog.open) dialog.close();
+  if (leaveDad) { leaveDad(); leaveDad = null; }
+  if (study) { tick(); persist(); study = null; }
+  if (changed()) state = load(data.lesson);
+  if (!state) { location.reload(); return; }
+  clock = null;
+  const [path, search] = location.hash.slice(2).split('?');
+  const [name, id] = path.split('/');
+  page = name;
+  if (page==='lesson' && [data.lesson.id,'6-1-1'].includes(id)) {
+    const params = new URLSearchParams(search);
+    let mode = params.get('mode');
+    if (!['review','wrong'].includes(mode)) mode = 'practice';
+    const paused = state.lessons[data.lesson.id]?.resumeAt;
+    if (paused?.stage==='review') mode = 'practice';
+    if (mode !== 'practice' && state.extra) mode = state.extra.mode;
+    study = begin(state,data.lesson,mode,params.get('problem'));
+    if (study) {
+      clock = document.hidden ? null : performance.now();
+      persist();
+    }
+  }
+  if (!Object.hasOwn(pages,page) && page!=='dad' && !study) {
+    page='home';
+    history.replaceState(null,'','#/home');
+  }
+  document.title = (page==='dad'?'아빠 보기 · ':study?data.unit.title + ' · ':'') + '다은별';
+  render();
+  window.scrollTo(0,0);
+}
+
+function showModal(title, description, buttons, code) {
+  if (dialog.open) dialog.close();
+  dialog.innerHTML = `<h2 id="dialog-title">${title}</h2><p>${description}</p>
+    ${code !== undefined ? '<textarea maxlength="100000" aria-label="백업 코드" spellcheck="false"></textarea>' : ''}
+    <p role="alert"></p><div class="actions"><button type="button" class="btn" data-cancel>닫기</button></div>`;
+  const box = dialog.querySelector('textarea');
+  if (box) { box.value = code; box.readOnly = Boolean(code); }
+  dialog.querySelector('[data-cancel]').onclick = () => dialog.close();
+  for (const [text, run] of buttons) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn primary';
+    button.textContent = text;
+    button.onclick = () => run(box);
+    dialog.querySelector('.actions').append(button);
+  }
+  dialog.showModal();
+}
+
+async function copy(text, box) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const field = box || document.createElement('textarea');
+    if (!box) {
+      field.value = text;
+      field.readOnly = true;
+      document.body.append(field);
+    }
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { /* offer manual copy */ }
+    if (!box) field.remove();
+    if (!copied) {
+      if (box) dialog.querySelector('[role=alert]').textContent = '글을 길게 눌러 복사해 주세요.';
+      else showModal('공부 요약', '요약을 길게 눌러 복사해 주세요.',[],text);
+      return;
+    }
+  }
+  dialog.close();
+  toast('복사했어요!');
+}
+async function share() {
+  const text = summary(data,state);
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; }
+    catch (err) { if (err.name==='AbortError') return; }
+  }
+  await copy(text);
+}
+function replaceState(next) {
+  if (!save(next)) return showModal('저장 공간 확인', '이 기기에 저장할 공간이 부족해요.',[]);
+  localError = false;
+  state = next;
+  dialog.close();
+  if (!page) { location.reload(); return; }
+  location.hash = '#/home';
+}
+const actions = {
+  sync: flush,
+  share,
+  async backup() {
+    const code = await backup(state);
+    showModal('진도 백업 코드','이 코드를 복사해 안전한 곳에 보관해 주세요.',[
+      ['복사하기', box => copy(box.value, box)]
+    ],code);
+  },
+  import() {
+    showModal('진도 불러오기','백업 코드를 붙여 넣어 주세요.',[
+      ['코드 확인', async box => {
+        try {
+          const next = await restore(box.value, data.lesson);
+          if (box.isConnected && dialog.open) showModal('진도를 바꿀까요?',
+            '이 기기의 진도를 별 '+ next.stars +'개가 담긴 백업으로 바꿔요.',[['불러오기', () => replaceState(next)]]);
+        } catch { dialog.querySelector('[role=alert]').textContent = '백업 코드를 다시 확인해 주세요.'; }
+      }]
+    ],'');
+  },
+  reset() {
+    showModal('진도를 초기화할까요?', '이 기기의 별, 배지, 복습 노트와 공부 기록을 지워요.', [
+      ['계속', () => showModal('마지막으로 확인해 주세요.', '지우면 되돌릴 수 없어요. 전송 대기 기록과 아빠 리포트는 남아요.', [
+        ['초기화', () => replaceState(fresh())]
+      ])]
+    ]);
+  },
+  review() { location.hash = '#/lesson/' + data.lesson.id + '?mode=review'; }
+};
+
+function studyAction(button) {
+  const { action, field, key, choice } = button.dataset;
+  const {lesson,unit} = data;
+  tick();
+  markStudy(state, study);
+  let warning;
+  if (field !== undefined) study.pad.active = Number(field);
+  else if (key === 'submit') {
+    warning = grade(state,lesson,study);
+    if (study.feedback === 'correct' && state.settings.sound) chime();
+  } else if (key) press(study.pad,key);
+  else if (action==='prev' && study.stage==='concept' && study.index > 0) study.index--;
+  else if (action==='next' || choice!==undefined) {
+    if (study.stage==='example') {
+      const e = lesson.examples[study.index];
+      if (study.steps===e.blankStep && e.choices[choice] !== e.steps[e.blankStep]) {
+        study.message = '÷2는 × 1/2과 같아요. 한 번 더 골라 봐요.';
+        persist();
+        return render();
+      }
+      study.message = '';
+    }
+    if (advance(state,lesson,study,unit.id)) {
+      persist();
+      study = null;
+      history.replaceState(null,'','#/result');
+      route();
+      return;
+    }
+    window.scrollTo(0,0);
+  }
+  persist();
+  render();
+  if (warning) {
+    const box = root.querySelector('.feedback');
+    box.textContent = warning;
+    box.classList.add('warning');
+  }
+}
+
+function handleClick(event) {
+  const button = event.target.closest('button');
+  if (!button || page==='dad') return;
+  if (refreshState()) return;
+  if (study) return studyAction(button);
+  const {action,term: index, note,font,sound} = button.dataset;
+  if (action) return actions[action]();
+  if (note) {
+    location.hash = '#/lesson/' + data.lesson.id + '?mode=wrong&problem=' + note;
+    return;
+  }
+  if (index !== undefined) term = Number(index);
+  if (font) state.settings.fontSize = font;
+  if (sound) { state.settings.sound = sound === 'yes'; if (state.settings.sound) chime(); }
+  if (font || sound) persist();
+  render();
+}
+
+function bind() {
+  window.addEventListener('hashchange',route);
+  window.addEventListener('storage', refreshState);
+  window.addEventListener('pageshow', refreshState);
+  root.addEventListener('click',handleClick);
+  let start;
+  root.addEventListener('touchstart', e => {
+    start = e.target.closest('[data-swipe]') ? e.touches[0] : null;
+  }, {passive:true});
+  root.addEventListener('touchend', e => {
+    if (!start || study?.stage!=='concept') return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5)
+      root.querySelector(dx<0?'[data-action=next]':'[data-action=prev]')?.click();
+    start=null;
+  }, {passive:true});
+  const pause = () => {
+    if (study && !changed()) { tick(); persist(); clock = null; }
+  };
+  window.addEventListener('pagehide', pause);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pause();
+    else if (refreshState()) return;
+    else if (study) clock = performance.now();
+    else if (page==='home' || page==='records' || page==='wrong') render();
+  });
+  watchSync(status);
+}
+
+async function open() {
+  data = await loadData();
+  state = load(data.lesson);
+  if (!state) {
+    root.innerHTML = '<div class="page"><h1>진도를 읽지 못했어요.</h1><p>기존 기록은 그대로 두었어요. 백업 코드를 불러오거나 초기화할 수 있어요.</p><button class="btn primary">백업으로 복구하기</button><button class="reset">이 기기 진도 초기화</button></div>';
+    root.querySelector('.btn').onclick = actions.import;
+    root.querySelector('.reset').onclick = actions.reset;
+    return;
+  }
+  bind();
+  route();
+  navigator.storage?.persist?.().catch(() => {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() =>
+    toast('오프라인 준비를 마치지 못했어요. 인터넷 연결을 확인해 주세요.'));
+}
+open().catch(err => {
+  console.error(err);
+  root.innerHTML = '<div class="page"><h1>다은별을 열지 못했어요.</h1><p>인터넷에 연결한 뒤 새로고침해 주세요.</p></div>';
+});

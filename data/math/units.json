@@ -1,0 +1,41 @@
+{
+  "id": "math",
+  "title": "수학",
+  "grade": 6,
+  "curriculum": "2022 개정",
+  "pi": 3.14,
+  "terms": [
+    {
+      "id": "6-1",
+      "title": "6학년 1학기",
+      "units": [
+        {
+          "id": "m6-1-01",
+          "no": 1,
+          "title": "분수의 나눗셈",
+          "status": "open",
+          "lessons": [
+            { "id": "m6-1-01-b", "title": "(분수)÷(자연수)", "file": "lessons/m6-1-01-b.json" }
+          ]
+        },
+        { "id": "m6-1-02", "no": 2, "title": "각기둥과 각뿔", "status": "soon", "lessons": [] },
+        { "id": "m6-1-03", "no": 3, "title": "소수의 나눗셈", "status": "soon", "lessons": [] },
+        { "id": "m6-1-04", "no": 4, "title": "비와 비율", "status": "soon", "lessons": [] },
+        { "id": "m6-1-05", "no": 5, "title": "여러 가지 그래프", "status": "soon", "lessons": [] },
+        { "id": "m6-1-06", "no": 6, "title": "직육면체의 겉넓이와 부피", "status": "soon", "lessons": [] }
+      ]
+    },
+    {
+      "id": "6-2",
+      "title": "6학년 2학기",
+      "units": [
+        { "id": "m6-2-01", "no": 1, "title": "분수의 나눗셈", "status": "soon", "lessons": [] },
+        { "id": "m6-2-02", "no": 2, "title": "공간과 입체", "status": "soon", "lessons": [] },
+        { "id": "m6-2-03", "no": 3, "title": "소수의 나눗셈", "status": "soon", "lessons": [] },
+        { "id": "m6-2-04", "no": 4, "title": "비례식과 비례배분", "status": "soon", "lessons": [] },
+        { "id": "m6-2-05", "no": 5, "title": "원의 둘레와 넓이", "status": "soon", "lessons": [] },
+        { "id": "m6-2-06", "no": 6, "title": "원기둥, 원뿔, 구", "status": "soon", "lessons": [] }
+      ]
+    }
+  ]
+}

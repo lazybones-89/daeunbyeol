@@ -1,0 +1,34 @@
+// Small subject stickers and fraction models. All artwork is local.
+const stickers = {
+  math: `<g transform="rotate(-12 32 31)"><rect x="12" y="8" width="36" height="46" rx="7" fill="#5665c9"/><rect x="12" y="5" width="36" height="46" rx="7" fill="#8696fa"/>
+  <rect x="17" y="10" width="26" height="12" rx="3" fill="#e6f9ff"/>
+  <g fill="#fff">${[18,27,36].map(x => [27,36].map(y=>`<rect x="${x}" y="${y}" width="6" height="6" rx="1.5"/>`).join('')).join('')}</g></g>
+  <g transform="rotate(9 45 42)"><path fill="#f6ac33" d="M31 34q0-3 3-1l26 20q3 3-1 3H33q-2 0-2-2Z"/><path fill="#ffda74" fill-rule="evenodd" d="M31 30q0-3 3-1l26 21q3 3-1 3H33q-2 0-2-2ZM37 39v9h11Z"/></g>`,
+  english: `<g transform="rotate(9 32 32)"><path fill="#4bb398" d="M11 12q0-5 6-5h31q4 0 4 4v42q0 3-4 3H17q-6 0-6-6Z"/><rect x="14" y="43" width="36" height="10" rx="4" fill="#fffbeb"/><path fill="#80d6be" d="M11 13q0-6 6-6h33q3 0 3 4v32H17q-5 0-6 5Z"/><path d="M17 8v34" stroke="#62c5aa" stroke-width="3"/><path fill="none" stroke="white" d="m26 34 7-17h2l7 17m-12-6h8" stroke-width="4.5" stroke-linecap="round"/><path fill="#fcab74" d="M35 47v12l4-3 4 3V47Z"/></g>`,
+  korean: `<g transform="rotate(-8 30 30)"><path d="M11 8h34q7 0 7 7v34q0 7-7 7H11Z" fill="#dc826c"/><rect x="11" y="10" width="39" height="43" rx="5" fill="#fff8ea"/><rect x="9" y="6" width="41" height="43" rx="5" fill="#ffac8e"/><path d="M9 11h4m-4 9h4m-4 9h4m-4 9h4" stroke="#da755a" stroke-width="3" stroke-linecap="round"/><path d="M21 20h9q-1 11-10 15m17-18v21m0-12h5" fill="none" stroke="white" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g>`
+};
+export const sticker = id => `<svg aria-hidden="true" class="sticker" viewBox="0 0 64 64">${stickers[id]}</svg>`;
+
+function pizza(count, x) {
+  return `<g transform="translate(${x} 65)"><circle r="51" fill="#fff" stroke="#c6ccec" stroke-width="2" stroke-dasharray="4 4"/>
+  ${Array.from({length:count}, (_,i) => `<g transform="rotate(${i*40})">
+   <path d="M0 0V-51A51 51 0 0 1 32.78-39.07Z" fill="#ef9943" stroke="white" stroke-width="2"/>
+   <path d="M0-2v-42A44 44 0 0 1 27-35Z" fill="#ffda74"/>
+   <circle cx="10" cy="-30" r="6" fill="#ed7657"/><circle cx="5" cy="-17" r="2" fill="#7eab63"/>
+  </g>`).join('')}</g>`;
+}
+function bar(x,y,w,n,filled,color) {
+  return Array.from({length:n}, (_,i) => `<rect x="${x+i*w/n}" y="${y}" width="${w/n-2}" height="30" rx="3" fill="${i<filled?color:'#dde1f5'}"/>`).join('');
+}
+export function model(i) {
+  const arrow = '<path d="M139 65h23m-8-8 8 8-8 8" fill="none" stroke="#7a87de" stroke-width="4" stroke-linecap="round"/>';
+  const drawings = [
+    pizza(8,70) + arrow + pizza(2,228),
+    bar(24,19,252,6,5,'#8595ed') + bar(24,78,70,5,5,'#f5b731') + bar(94,78,70,5,5,'#70c6ad') + bar(164,78,70,5,5,'#8595ed') + bar(234,78,42,3,0) +
+    '<path stroke="#b0b7e1" stroke-dasharray="4 3" d="M24 52v21m42-21v21m42-21v21m42-21v21m42-21v21m42-21v21m42-21v21"/>',
+    `<rect x="21" y="25" width="98" height="80" rx="18" fill="#e2e6ff"/>${arrow}<rect x="181" y="25" width="98" height="80" rx="18" fill="#ffebbc"/><g font-size="30" font-weight="700" fill="#4856b8" text-anchor="middle"><text x="70" y="76">÷ 3</text><text x="209" y="76">×</text><text x="247" y="58">1</text><text x="247" y="94">3</text><path d="M234 65h26" stroke="#4856b8" stroke-width="3"/></g>`,
+    bar(26,19,78,3,3,'#7789e8')+bar(112,19,78,3,3,'#7789e8')+bar(198,19,78,3,1,'#7789e8')+bar(25,80,252,7,7,'#f5b731')+
+    '<path d="M150 55v16m-6-6 6 6 6-6" fill="none" stroke="#7a87de" stroke-width="3" stroke-linecap="round"/>'
+  ];
+  return `<svg class="model" viewBox="0 0 300 130" role="img" aria-label="${['피자 아홉 조각 중 여덟 조각을 넷으로 나눈 한 몫은 두 조각','여섯 칸 중 다섯 칸을 각각 세 조각으로 자르고 색깔별로 다섯 조각씩 나눈 모습','3으로 나누면 3분의 1을 곱한 값과 같아요','두 개와 3분의 1은 3분의 1이 일곱 개예요'][i]}">${drawings[i]}</svg>`;
+}
