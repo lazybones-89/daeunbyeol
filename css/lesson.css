@@ -125,3 +125,9 @@
   .cell {height:58px}
   .word {line-height:1.8}
 }
+
+/* 오늘 1/2와 저장 상태가 한 줄을 공유한다. 패드와 입력 칸 높이는 그대로 둔다. */
+.lesson-bar strong {white-space:nowrap}
+@media (max-width:390px) {
+  .lesson-bar strong {padding-inline:10px}
+}

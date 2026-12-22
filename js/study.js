@@ -1,13 +1,14 @@
 import { today, weekCount, due, updateNote } from './review.js';
 import { checkAnswer, equalFractions } from './fraction.js';
-import { generateReview } from './generators.js';
+import { generateReview, reviewItem } from './generators.js';
 import { enqueue, newId } from './sync.js';
+import { awardCompletion, dailySet, dailyStatus, retryAvailable, rewardDay } from './rewards.js';
+export { earned } from './rewards.js';
 
 export const badgeNames = {
   'first-lesson': '첫 공부', 'm6-1-01-done': '분수의 나눗셈', 'three-days': '한 주에 3일', 'ten-solved': '10문제 졸업'
 };
 const freshPad = () => ({ mixed: false, active: 1, values: ['', '', ''] });
-export const earned = reward => reward.lesson + reward.retry + reward.review;
 
 function badge(state, t, id) {
   if (!state.badges.includes(id)) {
@@ -23,32 +24,69 @@ export function markStudy(state, t) {
 
 function enter(t, stage, index = 0) {
   Object.assign(t, { stage, index, steps: 0, pad: freshPad(), questionMs: 0,
-    message: '', feedback: '', attempt: 1 });
+    message: '', feedback: '', attempt: 1, hintBeforeSubmit: false });
 }
 
-export function begin(state, lesson, mode, problemId) {
-  const progress = state.lessons[lesson.id] ??= { done: false, best: 0, resumeAt: null };
-  const paused = mode === 'practice' ? progress.resumeAt : state.extra;
+function record(lesson, t, fields) {
+  // 이전 버전으로 시작한 세션은 끝까지 v1로 보낸다. 별 지급량은 보내지 않는다.
+  const meta = t.activity === 'legacy' ? { reward_version: 1 } : {
+    reward_version: 2, activity: t.activity, set_id: t.setId,
+    hint_before_submit: fields.type === 'answer' ? t.hintBeforeSubmit || fields.attempt === 2 : null
+  };
+  enqueue({ session_id: t.id, lesson_id: lesson.id, stars: 0,
+    phase: t.mode === 'daily' ? 'practice' : t.mode, ...meta, ...fields });
+}
+
+export function begin(state, lesson, mode, problemId, otherDevice = false) {
+  if (!['practice','review','wrong','daily','retry'].includes(mode)) return null;
+  const progress = state.lessons[lesson.id] ??= {
+    done: false, best: 0, stars: 0, retryCount: 0, resumeAt: null
+  };
+  const retry = mode === 'retry';
+  if (retry) mode = 'practice';
+  const daily = mode === 'daily';
+  const date = rewardDay();
+  const set = daily ? dailySet(lesson, date) : null;
+  const paused = daily ? (set && state.dailySession?.setId === set.id ? state.dailySession : null) :
+    mode === 'practice' ? progress.resumeAt : state.extra;
   if (paused) return paused;
 
-  const queue = mode === 'wrong' ? state.wrongNote.filter(n => n.problemId === problemId) :
-    state.extra ? [] : due(state);
-  if (!queue.length && mode !== 'practice') return null;
+  let challenge = set;
+  let activity = 'free';
+  if (daily) {
+    const status = dailyStatus(state, lesson, date);
+    if (!set || status === 'closed' || status === 'tomorrow' || (status === 'locked' && !otherDevice)) return null;
+    activity = 'daily';
+  } else if (retry) {
+    if (!progress.stars || !retryAvailable(lesson)) return null;
+    const sets = lesson.challenges.retry;
+    challenge = sets[progress.retryCount % sets.length];
+    activity = 'retry';
+  } else if (mode === 'practice' && !progress.stars) {
+    activity = 'lesson';
+  }
+  const queue = daily || retry ? [] :
+    mode === 'wrong' ? state.wrongNote.filter(n => n.problemId === problemId) :
+      state.extra ? [] : due(state);
+  if (!queue.length && !daily && mode !== 'practice') return null;
   const t = {
-    id: newId(), mode, review: queue.map(({ problemId, seed }) => ({ problemId, seed })),
-    elapsed: 0, score: 0, reviewScore: 0, reward: { lesson: 0, retry: 0, review: 0 }, badges: []
+    id: newId(), mode, activity, setId: challenge?.id ?? (activity === 'lesson' ? 'original' : null),
+    items: challenge?.items.map(({ problemId, seed }) => ({ problemId, seed })) ?? [],
+    otherDevice: daily && otherDevice, review: queue.map(note => reviewItem(lesson, note)),
+    elapsed: 0, score: 0, reviewScore: 0, solo: 0, badges: []
   };
-  enter(t, mode === 'wrong' ? 'wrong' : t.review.length ? 'review' : 'concept');
+  enter(t, challenge ? 'practice' : mode === 'wrong' ? 'wrong' : t.review.length ? 'review' : 'concept');
   if (mode === 'practice') progress.resumeAt = t;
+  else if (daily) state.dailySession = t;
   else state.extra = t;
   markStudy(state, t);
-  enqueue({ type: 'lesson_start', session_id: t.id, lesson_id: lesson.id, phase: mode });
+  record(lesson, t, { type: 'lesson_start' });
   return t;
 }
 
 export function currentProblem(lesson, t) {
-  if (t.stage === 'practice') return lesson.problems[t.index];
-  const {problemId, seed} = t.review[t.index];
+  if (t.stage === 'practice' && !t.items.length) return lesson.problems[t.index];
+  const {problemId, seed} = (t.stage === 'practice' ? t.items : t.review)[t.index];
   return generateReview(lesson.problems.find(p => p.id === problemId), seed);
 }
 
@@ -74,7 +112,6 @@ export function grade(state, lesson, t) {
 
   const {attempt} = t;
   const review = t.stage !== 'practice';
-  const before = state.stars;
   let note_state = null;
   if (!correct && attempt === 1) {
     t.message = p.commonMistakes.find(x => equalFractions(x.value, input))?.feedback || p.hints[0];
@@ -86,10 +123,8 @@ export function grade(state, lesson, t) {
     if (correct) {
       if (review) t.reviewScore++;
       else t.score++;
-      if (attempt === 2 || review) {
-        state.stars++;
-        t.reward.retry++;
-      }
+      // 레슨 앞의 복습은 다섯 문제의 독립 정답 수에 들어가지 않는다.
+      if (attempt === 1 && !t.hintBeforeSubmit && (!review || t.mode !== 'practice')) t.solo++;
       t.feedback = 'correct';
       t.message = message || (attempt === 2 ? '다시 생각해서 맞혔어요. 이게 진짜 내 실력이에요!' :
         review ? '예전에 헷갈렸던 문제를 깔끔하게 넘겼어요!' : praise[t.index % praise.length]);
@@ -105,18 +140,15 @@ export function grade(state, lesson, t) {
         state.reviewCount = 0;
       }
       state.reviewCount++;
-      if (t.index === t.review.length - 1) {
-        state.stars++;
-        t.reward.review++;
-      }
     }
   }
-  enqueue({ type: 'answer', session_id: t.id, lesson_id: lesson.id, problem_id: p.id,
-    phase: t.stage, attempt, correct, duration_ms: t.questionMs, stars: state.stars - before, note_state });
+  record(lesson, t, { type: 'answer', problem_id: p.id,
+    phase: t.stage, attempt, correct, duration_ms: t.questionMs, note_state });
   t.questionMs = 0;
 }
 
 export function advance(state, lesson, t, unitId) {
+  if (t.completed) return;
   const {stage, index} = t;
   if (stage === 'concept') {
     if (index + 1 < lesson.concept.length) enter(t, 'concept', index + 1);
@@ -130,7 +162,7 @@ export function advance(state, lesson, t, unitId) {
     return;
   }
   if (!['solution','correct'].includes(t.feedback)) return;
-  const total = stage === 'practice' ? lesson.problems.length : t.review.length;
+  const total = stage === 'practice' ? t.items.length || lesson.problems.length : t.review.length;
   if (index + 1 < total) {
     enter(t, stage, index + 1);
     return;
@@ -139,17 +171,18 @@ export function advance(state, lesson, t, unitId) {
     enter(t, 'concept');
     return;
   }
+  t.completed = true;
   const score = stage === 'practice' ? t.score : t.reviewScore;
+  const reward = awardCompletion(state, lesson, t);
   if (t.mode === 'practice') {
     const progress = state.lessons[lesson.id];
-    state.stars++;
-    t.reward.lesson++;
     badge(state, t, 'first-lesson');
     badge(state, t, unitId + '-done');
     Object.assign(progress, { done: true, best: Math.max(score,progress.best), last: score, resumeAt: null });
-  } else state.extra = null;
-  state.result = { mode: t.mode, score, total, reward: t.reward, elapsed: t.elapsed, badges: t.badges };
-  enqueue({ type: 'lesson_complete', session_id: t.id, lesson_id: lesson.id, phase: t.mode,
-    duration_ms: t.elapsed, stars: t.reward.lesson, score, total });
+  } else if (t.mode === 'daily') state.dailySession = null;
+  else state.extra = null;
+  state.result = { mode: t.mode, activity: t.activity, score, solo: t.solo, total, reward,
+    elapsed: t.elapsed, badges: t.badges };
+  record(lesson, t, { type: 'lesson_complete', duration_ms: t.elapsed, score, total });
   return true;
 }

@@ -3,12 +3,18 @@ export function day(date = new Date()) {
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(n => String(n).padStart(2, '0')).join('-');
 }
 
-export function today() {
+// 날짜를 바꾸는 검수용 쿼리는 로컬 서버에서만 허용한다.
+export function testDay() {
+  if (typeof location === 'undefined') return '';
   const { hostname, search } = location;
-  const testDay = new URLSearchParams(search).get('date');
-  if (['localhost', '127.0.0.1'].includes(hostname) && /^\d{4}-\d\d-\d\d$/.test(testDay) &&
-      day(new Date(testDay + 'T12:00')) === testDay) return testDay;
-  return day();
+  const override = new URLSearchParams(search).get('date');
+  if (['localhost', '127.0.0.1'].includes(hostname) && /^\d{4}-\d\d-\d\d$/.test(override) &&
+      day(new Date(override + 'T12:00')) === override) return override;
+  return '';
+}
+
+export function today() {
+  return testDay() || day();
 }
 
 export function shift(date, days) {

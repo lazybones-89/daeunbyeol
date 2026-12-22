@@ -54,7 +54,7 @@ function exercise(lesson, t) {
       <article class="card">
         ${question(p)}
         <div class="bubble ${right?'good':''}" role="status">${buddy(right?'cheer':'hint',44)}
-          <span>${escape(t.message)} ${right && (t.attempt===2 || t.stage!=='practice') ? star()+' +1':''}</span></div>
+          <span>${escape(t.message)}</span></div>
         ${right ? '' : p.solution.map((s,i)=> `<div class="step"><b>${i+1}</b><span>${math(s)}</span></div>`).join('')}
         <div class="equation"><small>정답</small> ${math(p.answer.value)} ${p.answer.unit || ''}</div>
       </article>
@@ -76,14 +76,14 @@ function exercise(lesson, t) {
 }
 
 export function lessonView(lesson,t) {
-  const count = {concept:lesson.concept.length,example:lesson.examples.length,practice:lesson.problems.length,
+  const count = {concept:lesson.concept.length,example:lesson.examples.length,practice:t.mode==='daily'?2:lesson.problems.length,
     review:t.review.length,wrong:t.review.length}[t.stage];
   const percent = 100*(t.index+1)/count;
   const body = t.stage==='concept'?concept(lesson,t):t.stage==='example'?example(lesson,t):exercise(lesson,t);
   return `<div class="lesson">
     <div class="lesson-head">
       <div class="lesson-bar"><a href="#/${t.mode==='wrong'?'wrong':'home'}" aria-label="나가기">${icon('close',26)}</a>
-        <strong>${names[t.stage]} &nbsp;${t.index+1}/${count}</strong>${syncLabel()}</div>
+        <strong>${t.mode==='daily'?'오늘':names[t.stage]} &nbsp;${t.index+1}/${count}</strong>${syncLabel()}</div>
       <div class="track"><span style="width:${percent}%">${star('full',18)}</span></div>
     </div>
     ${body}

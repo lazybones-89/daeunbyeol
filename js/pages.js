@@ -2,6 +2,8 @@ import { icon, buddy, heading, syncLabel, star, dots } from './ui.js';
 import { today, shift, weekCount, due } from './review.js';
 import { badgeNames, earned } from './study.js';
 import { sticker } from './illustrations.js';
+import { dailyCard, starsCard } from './wishes.js';
+import { retryAvailable, dailyStatus } from './rewards.js';
 import { isConfigured } from './sync.js';
 
 const sections = [['home','홈'],['records','내 기록'],['settings','설정']];
@@ -11,7 +13,7 @@ export const menu = page => sections.map(([id, label]) =>
 const shell = s => `<div class="page">${s}</div>`;
 const choices = (key, values, selected) => `<div class="toggle">${values.map(([value,label]) =>
   `<button data-${key}="${value}" aria-pressed="${value===selected}">${label}</button>`).join('')}</div>`;
-const stats = state => `<div class="stats"><span>${star('full',19)} ${state.stars}개</span>
+const stats = state => `<div class="stats">
   <span>${icon('calendar',17)} 이번 주 ${weekCount(state)}/7일</span></div>`;
 const rack = ids => `<div class="badges">${ids.map(id => `<span>${star('shine',27)} ${badgeNames[id] || '공부 배지'}</span>`).join('')}</div>`;
 const done = (u,s) => u.lessons.filter(l=>s.lessons[l.id]?.done).length;
@@ -41,6 +43,10 @@ export function home({lesson,unit,subjects}, s) {
         ${paused ? dots(paused.stage==='practice'?paused.index + Number(['correct','solution'].includes(paused.feedback)):0, lesson.problems.length):''}
         <a class="btn primary" href="#/lesson/${lesson.id}">${paused?'이어서 풀기':progress?.done?'한 번 더 공부하기':'첫 공부 시작하기'} ${icon('arrow',23)}</a>
       </section>
+      ${starsCard(s)}
+      ${dailyCard(s,lesson)}
+      ${!paused && progress?.stars && progress.stars < 4 && retryAvailable(lesson) ?
+        `<a class="btn new-try" href="#/lesson/${lesson.id}?mode=retry">한 번 더 도전하기 ${icon('arrow')}</a>` : ''}
       ${resumeReview || ready.length ? `<button class="review-link" data-action="review">${star('shine',26)}
         ${s.extra?.mode==='wrong'?'다시 풀기':'오늘의 복습'} · ${resumeReview?'이어서 하기':ready.length+'문제'} ${icon('more',19)}</button>` : ''}
       <h2 class="subjects-title">내 과목</h2>
@@ -73,13 +79,15 @@ function calendar(s) {
     ${days.map(d=>`<span aria-label="${d} ${s.studyDays.includes(d)?'공부한 날':''}" class="${s.studyDays.includes(d)?'studied':''} ${d===today()?'today':''}">${Number(d.slice(-2))}</span>`).join('')}</div>`;
 }
 
-export function records({unit},s) {
-  return shell(heading('내 기록') + `<div class="card record-count">
-    <div><small>모은 별</small><h2>${star()} ${s.stars}개</h2></div><div><small>이번 주 공부</small><h2>${icon('calendar')} ${weekCount(s)}/7일</h2></div>
-  </div>
+export function records({unit,lesson},s) {
+  return shell(heading('내 기록') + `<div class="record-stars">${starsCard(s,true)}
+    ${dailyCard(s,lesson)}</div>
+    ${s.legacyStars ? `<p class="intro">이전 버전에서 모은 별 ${s.legacyStars}개는 기록으로만 남겨 뒀어요.</p>` : ''}
+    <section class="card"><div class="wish-between"><h2>최근 2주</h2>
+      <span class="week-label">${icon('calendar',16)} 이번 주 ${weekCount(s)}/7일</span></div>${calendar(s)}</section>
   <a class="card note-link" href="#/wrong"><div><h2>복습 노트</h2><p>다시 만날 문제 ${s.wrongNote.length}개</p></div>
     <strong>${s.wrongNote.length?'지금 다시 풀기':'노트 보기'} ${icon('more',18)}</strong></a>
-  <section class="card"><h2>최근 2주</h2>${calendar(s)}</section>
+
   <section class="card"><h2>단원별 진도</h2><p>1학기 · ${unit.no}단원 ${unit.title}</p>${progress(unit,s)}</section>
   <section class="card"><h2>모은 배지</h2>${s.badges.length ? rack(s.badges) : '<p>첫 공부를 마치면 배지를 받을 수 있어요.</p>'}</section>`);
 }
@@ -117,32 +125,89 @@ export function settings(data, s) {
   <button class="reset" data-action="reset">이 기기 진도 초기화</button>`);
 }
 
-export function result({lesson,unit},s) {
+function scoreText(r) {
+  if (!r.score) return '다섯 문제를 끝까지 살펴봤어요.';
+  if (r.solo === r.total) return '혼자 5개 모두 해결!';
+  if (r.solo === r.score) return `혼자 ${r.solo}개 해결!`;
+  return `혼자 ${r.solo}개, 끝까지 ${r.score}개 해결!`;
+}
+
+function lessonStars(r, level) {
+  const gain = earned(r.reward);
+  const tiers = [['lesson','레슨 완료',2],['eighty','혼자 4개 이상',3],['perfect','혼자 5개 모두',4]];
+  return `<section class="card reward-card">
+    <div class="wish-between"><h2>이번에 모은 별</h2>
+      ${gain?`<span class="wish-badge warm">${star('full',17)} ${gain}개 · 예상</span>`:''}</div>
+    ${gain?'':'<p class="no-gain">이번에도 끝까지 해냈어요.</p>'}
+    <div class="reward-list">${tiers.map(([key,label,target]) =>
+      `<div class="result-line">${label}<b class="${r.reward[key]?'':'reward-later'}">${
+        r.reward[key] ? star('full',18)+' +'+r.reward[key]+'개' :
+        level >= target ? icon('check',18)+' 이미 모았어요' :
+        star('empty',18)+' '+(level?'도전해 봐요':'새 도전에서 만나요')}</b></div>`).join('')}</div>
+    <div class="wish-between lesson-count">
+      <strong>${level===4?'별 4개 모두!':'별 4개 중 '+level+'개'}</strong>
+      <span aria-hidden="true">${[1,2,3,4].map(n=>star(n>level?'empty':n===4?'shine':'full',21)).join('')}</span>
+    </div></section>`;
+}
+function tip(title, body, face = 'cheer') {
+  return `<div class="result-tip">${buddy(face,42)}<div><strong>${title}</strong>
+    ${body ? `<small>${body}</small>`:''}</div></div>`;
+}
+export function result({lesson},s) {
   const r = s.result;
   if (!r) return shell(heading('공부 결과') + '<div class="card empty"><p>공부를 마치면 결과를 볼 수 있어요.</p><a href="#/home" class="btn primary">홈으로</a></div>');
-  const total = earned(r.reward);
-  const title = r.mode==='practice' ? '레슨 완료' : r.mode==='review' ? '오늘의 복습 완료' : '다시 풀기 완료';
-  const praise = r.reward.retry ? '다시 풀어 맞혔어요. 오늘 공부 정말 알찼어요.' : '차분하게 끝까지 해냈어요. 다은, 수고 많았어요!';
+  let title, info, detail='', again='';
+  const level = s.lessons[lesson.id]?.stars || 0;
+  if (r.mode==='practice' && r.activity!=='legacy') {
+    title = scoreText(r);
+    const extra = r.score - r.solo;
+    info = !r.score ? '다음엔 한 문제씩 같이 풀어 봐요.' :
+      extra > 0 ? `힌트를 보고 ${extra === 1?'한 문제':extra+'문제'}를 더 풀었어요.` :
+      r.activity==='retry' && r.solo===5 ? '숫자가 바뀌어도 척척 풀었어요.' : '차분하게 끝까지 해냈어요.';
+    detail = lessonStars(r,level);
+    if (level===4) {
+      detail += tip('이 레슨의 별을 다 모았어요!',
+        dailyStatus(s,lesson)==='tomorrow'?'내일은 ‘오늘의 두 문제’가 열려요.':'','celebrate');
+    } else if (retryAvailable(lesson)) {
+      detail += level === 3 ? tip('이번엔 혼자 5개에 도전!', '한 번 더 도전하면 별 1개를 더 모을 수 있어요.') :
+        tip('숫자를 바꿔서 풀어 볼까요?', '혼자 4개를 맞히면 별 1개, 5개를 모두 맞히면 또 1개예요.');
+      again = `<a class="btn primary" href="#/lesson/${lesson.id}?mode=retry">한 번 더 도전하기 ${icon('arrow')}</a>`;
+    } else {
+      detail += tip('새로운 도전은 곧 열려요.', '같은 문제는 별을 더 모으지 않고 연습할 수 있어요.');
+    }
+  } else if (r.mode==='daily') {
+    title = r.reward.daily ? '두 문제 모두 해결!' : '오늘의 두 문제';
+    info = r.reward.daily ? '오늘 별을 모았어요.' :
+      dailyStatus(s,lesson)==='done' ? '오늘 별은 이미 모았어요. 더 풀어 볼까요?' :
+      r.score<2 ? '풀이를 살펴봤어요. 두 문제를 다시 풀어 볼까요?' : '두 문제를 끝까지 풀었어요.';
+    detail = r.reward.daily ? `<section class="card wish-between"><h2>이번에 모은 별</h2>
+      <span class="wish-badge warm">${star()} 1개 · 예상</span></section>` : '';
+    if (!r.reward.daily && ['done','ready','locked'].includes(dailyStatus(s,lesson)))
+      again = `<button class="btn primary" data-action="daily">${dailyStatus(s,lesson)==='done'?'연습하기':'다시 풀기'}</button>`;
+  } else {
+    title = r.mode==='practice'?'레슨 완료!':r.mode==='review'?'오늘의 복습 완료!':'다시 풀기 완료!';
+    info = r.activity==='legacy'?'이전 공부 기록을 잘 간직했어요.':'차분하게 끝까지 해냈어요. 다은, 수고 많았어요!';
+    detail = `<section class="card wish-between"><h2>맞힌 문제</h2><b>${r.score}/${r.total}</b></section>`;
+  }
   return `<div class="result"><header class="sky">
-    ${syncLabel()}${buddy('celebrate',82)}
-    <h1>${total?star('shine',30)+' 별 '+ total+'개 획득!':title+'!'}</h1><p>${praise}</p>
+    ${syncLabel()}${buddy('celebrate',78)}
+    <h1>${title}</h1><p>${info}</p>
     </header>
     <div class="home-content">
-      <section class="card"><h2>${unit.no}단원 · ${lesson.title}</h2>
-        ${[['lesson','레슨 완료'],['retry','다시 풀기'],['review','오늘의 복습']].filter(([key])=>r.reward[key]).map(([key,label])=>
-          `<p class="result-line">${label} <b>${star()} +${r.reward[key]}</b></p>`).join('')}
-        <p class="result-line">맞힌 문제 <b>${r.score}/${r.total}</b></p>
-        <p class="result-line">이번 주 공부 <b>${weekCount(s)}/7일</b></p>
-      </section>
+      ${detail}
       ${r.badges.length?`<div class="card"><h2>새로 받은 배지</h2>${rack(r.badges)}</div>`:''}
-      <a class="btn primary" href="#/home">홈으로</a>
+      <div class="result-actions ${again?'has-next':''}">${again}
+        <a class="btn ${again?'':'primary'}" href="#/home">홈으로</a>
+        <a class="btn" href="#/wishes">소원권 보기</a>
+      </div>
       <div class="share"><button data-action="share">${icon('letter',20)} 아빠에게 보내기</button>
         <small>오늘 공부한 내용을 보낼 수 있어요.</small></div>
     </div></div>`;
 }
 
-export function summary({unit, lesson},s) {
-  if (s.result.mode === 'review') return `[다은별] 오늘의 복습까지 깔끔하게 끝! 다은별에서 ⭐ ${s.stars}개째 모았어요.`;
-  if (s.result.mode === 'wrong') return `[다은별] 다은이가 오늘 다시 풀기를 마쳤어요! ⭐ 누적 별 ${s.stars}개 · 이번 주 ${weekCount(s)}/7일 공부`;
-  return `[다은별] 다은이가 오늘 '${unit.no}단원 ${lesson.title}' 레슨을 끝까지 완료했어요! ⭐ 누적 별 ${s.stars}개 · 이번 주 ${weekCount(s)}/7일 공부`;
+export function summary({unit,lesson},s) {
+  const r = s.result;
+  const name = {review:'오늘의 복습',wrong:'다시 풀기',daily:'오늘의 두 문제',
+    practice:`${unit.no}단원 ${lesson.title}`}[r.mode];
+  return `[다은별] 다은이가 오늘 ‘${name}’ 공부를 마쳤어요! 이 기기에서 모은 별 ${s.stars}개 · 예상 · 이번 주 ${weekCount(s)}/7일 공부`;
 }

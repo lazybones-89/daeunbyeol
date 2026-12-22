@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "sku": "small",
+      "name": "작은 소원",
+      "cost": 4,
+      "description": "같이 할 놀이를 골라요.",
+      "prompt": "아빠랑 같이 할 놀이를 골라 볼까요?"
+    },
+    {
+      "sku": "menu",
+      "name": "아빠랑 메뉴 고르기",
+      "cost": 8,
+      "description": "뭘 먹을지 골라요.",
+      "prompt": "이번 메뉴는 다은이가 골라 볼까요?"
+    },
+    {
+      "sku": "place",
+      "name": "아빠랑 갈 곳 고르기",
+      "cost": 12,
+      "description": "어디로 갈지 골라요.",
+      "prompt": "아빠랑 어디로 갈지 골라 볼까요?"
+    },
+    {
+      "sku": "big",
+      "name": "큰 소원권",
+      "cost": 16,
+      "description": "특별한 하루를 계획해요.",
+      "prompt": "아빠와 특별한 하루를 계획해 볼까요?"
+    }
+  ]
+}

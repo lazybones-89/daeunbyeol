@@ -2,7 +2,11 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js';
 
 const base = SUPABASE_URL.trim().replace(/\/+$/, '');
 const key = SUPABASE_ANON_KEY.trim();
+// Keep v2 rows out of an older open tab's v1 serializer (it would drop reward fields).
 const prefix = 'daeunbyeol.outbox.v1.';
+const studyPrefix = 'daeunbyeol.outbox.v2.';
+const pendingName = row => (row.reward_version === 2 ? studyPrefix : prefix) + row.id;
+const isQueuedEvent = key => key?.startsWith(prefix) || key?.startsWith(studyPrefix);
 const failedPrefix = 'daeunbyeol.failed.v1.';
 const syncKey = 'daeunbyeol.lastSync.v1';
 const listeners = new Set();
@@ -79,10 +83,12 @@ export function watchSync(listener) {
 function pendingKeys() {
   const keys = new Set(volatile.keys());
   try {
-    for (const name of Object.keys(localStorage)) if (name.startsWith(prefix)) keys.add(name);
+    for (const name of Object.keys(localStorage)) if (isQueuedEvent(name)) keys.add(name);
   } catch { /* 저장소를 차단한 브라우저에서는 현재 탭 메모리만 사용합니다. */ }
   return [...keys];
 }
+
+export function pendingCount() { return pendingKeys().length; }
 
 export function failedCount() {
   try {
@@ -96,7 +102,7 @@ function removePending(name) {
 
 // 응답 원문은 보관하지 않습니다. 다른 탭이나 다음 접속에서도 실패 건은 재전송하지 않습니다.
 function markFailed(name, row, httpStatus, reason) {
-  const id = name.slice(prefix.length);
+  const id = name.slice(name.lastIndexOf('.') + 1);
   const failure = { event: row ? eventRow(row) : null, httpStatus, reason, failedAt: new Date().toISOString() };
   const storageKey = failedPrefix + id;
   try { localStorage.setItem(storageKey, JSON.stringify(failure)); }
@@ -115,7 +121,7 @@ function restorePending() {
       if (failure?.reason !== 'rejected' || ![401, 403, 404].includes(failure.httpStatus)) continue;
       const row = failure.event;
       if (!row?.id || name !== failedPrefix + row.id) continue;
-      const pending = prefix + row.id;
+      const pending = pendingName(row);
       if (localStorage.getItem(pending) === null) localStorage.setItem(pending, JSON.stringify(eventRow(row)));
       localStorage.removeItem(name);
     } catch { /* 읽기나 저장에 실패하면 원본을 남겨 둡니다. */ }
@@ -128,13 +134,20 @@ function eventRow(event) {
     id = newId(), occurred_at = new Date().toISOString(), session_id, lesson_id,
     type, phase, problem_id, attempt, correct, duration_ms = 0, stars = 0, note_state, score, total
   } = event;
-  return { id, occurred_at, session_id, lesson_id, type, phase, problem_id, attempt,
+  const row = { id, occurred_at, session_id, lesson_id, type, phase, problem_id, attempt,
     correct, duration_ms, stars, note_state, score, total };
+  // A pending v1 session keeps its original contract even after an upgrade.
+  if (event.reward_version === 2) {
+    Object.assign(row, { reward_version: 2, activity: event.activity,
+      set_id: event.set_id ?? null, stars: 0 });
+    if (type === 'answer') row.hint_before_submit = event.hint_before_submit;
+  }
+  return row;
 }
 
 export function enqueue(event) {
   const row = eventRow(event);
-  const name = prefix + row.id;
+  const name = pendingName(row);
   try { localStorage.setItem(name, JSON.stringify(row)); }
   catch { volatile.set(name, row); }
   void flush();
@@ -154,7 +167,7 @@ async function sendPending() {
         try { row = JSON.parse(raw); }
         catch { markFailed(name, null, null, 'invalid_json'); continue; }
       }
-      if (!row?.id || name !== prefix + row.id) {
+      if (!row?.id || name !== pendingName(row)) {
         markFailed(name, null, null, 'invalid_id');
         continue;
       }
@@ -196,17 +209,18 @@ export function flush() {
   return running;
 }
 
-window.addEventListener('online', flush);
+window.addEventListener('online', () => { void flush(); void flushWishes(); });
 window.addEventListener('offline', () => {
   if (pendingKeys().length) publish('저장 대기');
 });
 window.addEventListener('storage', event => {
-  if (!running && (event.key?.startsWith(prefix) || event.key?.startsWith(failedPrefix))) {
+  if (event.key?.startsWith(wishPrefix)) changedWishes();
+  if (!running && (isQueuedEvent(event.key) || event.key?.startsWith(failedPrefix))) {
     publish(pendingKeys().length ? '저장 대기' : '저장됨');
   }
 });
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) void flush();
+  if (!document.hidden) { void flush(); void flushWishes(); }
 });
 restorePending();
 void flush();
@@ -225,6 +239,7 @@ function authError(code) {
     password: '새 비밀번호를 사용할 수 없어요. 이전과 다른 비밀번호로 다시 시도해 주세요.',
     limited: '잠시 후 다시 시도해 주세요.',
     network: '서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+    conflict: '별이나 요청 상태가 달라졌습니다. 새로고침 후 확인해 주세요.',
     cancelled: '로그인을 취소했습니다.'
   }[code];
   return Object.assign(new Error(message), { code });
@@ -307,3 +322,120 @@ export async function logoutDad() {
     catch { /* 연결 실패 시에도 탭의 인증 정보는 이미 제거됐습니다. */ }
   }
 }
+
+// One durable entry per wish. Only pending entries form the outbox. Terminal
+// entries share its UUID key, so a crash cannot split a receipt from its status.
+const wishPrefix = 'daeunbyeol.wish.v2.';
+const idPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+const wishListeners = new Set();
+const inMemory = new Map();
+let wishRunning, wishTimer, wishDelay = 2000;
+
+function readWish(id) {
+  let item = inMemory.get(id);
+  try { item ??= JSON.parse(localStorage.getItem(wishPrefix + id)); } catch { return null; }
+  if (!item || item.id !== id || !idPattern.test(id) || !/^[a-z_]{1,32}$/.test(item.sku) ||
+      !Number.isSafeInteger(item.catalog_version) || !Number.isFinite(item.created) ||
+      !['pending', 'sent', 'failed', 'unsaved'].includes(item.status)) return null;
+  return item;
+}
+export function wishHistory() {
+  const ids = new Set(inMemory.keys());
+  try {
+    for (const key of Object.keys(localStorage))
+      if (key.startsWith(wishPrefix)) ids.add(key.slice(wishPrefix.length));
+  } catch { /* No storage available. Show only this tab's receipts. */ }
+  return [...ids].map(readWish).filter(Boolean).sort((a,b) => b.created - a.created);
+}
+export function watchWishes(listener) {
+  wishListeners.add(listener);
+  return () => wishListeners.delete(listener);
+}
+function changedWishes() {
+  for (const listener of wishListeners) listener();
+}
+function storeWish(item, initial = false) {
+  try {
+    localStorage.setItem(wishPrefix + item.id, JSON.stringify(item));
+    inMemory.delete(item.id);
+  } catch {
+    inMemory.set(item.id, initial ? {...item, status:'unsaved'} : item);
+  }
+  changedWishes();
+}
+export function queueWish(sku, version) {
+  const item = {id:newId(), sku, catalog_version:version, created:Date.now(), status:'pending'};
+  storeWish(item, true);
+  void flushWishes();
+  return item.id;
+}
+export function retryWish(id) {
+  const item = readWish(id);
+  if (item?.status === 'unsaved') storeWish({...item, status:'pending'}, true);
+  void flushWishes();
+}
+const waitingWishes = () => wishHistory().filter(item => item.status === 'pending');
+
+async function sendWishes() {
+  while (navigator.onLine) {
+    const pending = waitingWishes();
+    if (!pending.length) break;
+    for (const item of pending) {
+      const {id, sku, catalog_version} = item;
+      if (!navigator.onLine) return;
+      if (readWish(id)?.status !== 'pending') continue;
+      const response = await request('/rest/v1/wish_requests', {
+        body: {id, sku, catalog_version}, prefer:'return=minimal'
+      });
+      const status = response.status;
+      // The only unique key on wish_requests is its random request id.
+      const duplicate = status === 409 && (await response.json().catch(() => null))?.code === '23505';
+      if (!response.ok && !duplicate && ![400,409,422].includes(status)) return;
+      if (readWish(id)?.status === 'pending') {
+        storeWish({id,sku,catalog_version,created:item.created,
+          status:response.ok || duplicate ? 'sent' : 'failed'});
+      }
+      wishDelay = 2000;
+    }
+  }
+}
+export function flushWishes() {
+  if (wishRunning) return wishRunning;
+  clearTimeout(wishTimer);
+  if (!isConfigured() || !navigator.onLine || !waitingWishes().length) return Promise.resolve();
+  wishRunning = Promise.resolve().then(sendWishes).catch(() => {
+    // Network errors and uncertain responses leave the original id pending.
+  }).finally(() => {
+    wishRunning = null;
+    if (navigator.onLine && waitingWishes().length) {
+      wishTimer = setTimeout(flushWishes, wishDelay);
+      wishDelay = Math.min(wishDelay * 2, 60000);
+    }
+  });
+  return wishRunning;
+}
+void flushWishes();
+
+// Keep these authenticated RPCs out of both anonymous offline queues.
+async function dadRPC(name, body) {
+  if (!dadSignedIn()) throw authError('expired');
+  if (!navigator.onLine) throw authError('offline');
+  const current = session;
+  const response = await request('/rest/v1/rpc/' + name, {token:current.token, body});
+  if (session !== current) throw authError('cancelled');
+  if ([401,403].includes(response.status)) {
+    session = null;
+    throw authError('expired');
+  }
+  if (response.status === 404) throw authError('config');
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    if ([400,409,422].includes(response.status) || error?.code === 'P0001') throw authError('conflict');
+    throw authError('network');
+  }
+  const result = await readJSON(response);
+  if (current !== session) throw authError('cancelled');
+  return result;
+}
+export const getDadRewards = () => dadRPC('dad_rewards', {});
+export const dadRewardAction = payload => dadRPC('dad_reward_action', {payload});

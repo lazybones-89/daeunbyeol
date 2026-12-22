@@ -1,7 +1,7 @@
 import { takeRecoveryToken } from './recovery.js';
 import { loadData } from './data.js';
 import { fresh, load, save, backup, restore, changed } from './store.js';
-import { watchSync, lastSync, failedCount, flush } from './sync.js';
+import { watchSync, lastSync, failedCount, flush, pendingCount, watchWishes, wishHistory, retryWish, flushWishes } from './sync.js';
 import { begin, grade, advance, markStudy } from './study.js';
 import { press } from './keypad.js';
 import { lessonView } from './lesson.js';
@@ -9,10 +9,13 @@ import { icon, chime, toast } from './ui.js';
 import { home, units, settings, result, wrong, records, summary, menu } from './pages.js';
 import { showDad, showRecovery } from './dad.js';
 
+import { wishesPage, receiptsPage, chooseWish, openDaily } from './wishes.js';
+
 const root = document.getElementById('app');
 const tabs = document.getElementById('tabs');
 const dialog = document.getElementById('dialog');
 const pages = { home, units, settings, result, wrong, records };
+let wishFrom = 'home';
 let data, state, page, study, leaveDad, term = 0, clock, syncStatus, localError = false;
 
 function status(text = syncStatus) {
@@ -47,7 +50,8 @@ function refreshState() {
   if (!state) { location.reload(); return true; }
   if (page === 'dad') return true;
   if (study) {
-    const other = study.mode === 'practice' ? state.lessons[data.lesson.id]?.resumeAt : state.extra;
+    const other = study.mode === 'practice' ? state.lessons[data.lesson.id]?.resumeAt :
+      study.mode === 'daily' ? state.dailySession : state.extra;
     if (other?.id !== study.id) {
       study = null;
       location.hash = '#/home';
@@ -71,12 +75,14 @@ function tick() {
 
 function render() {
   document.documentElement.classList.toggle('large', state.settings.fontSize==='large' && page!=='dad');
-  tabs.hidden = ['lesson','dad','result'].includes(page);
+  tabs.hidden = ['lesson','dad','result','wishes'].includes(page);
   if (!tabs.hidden) tabs.innerHTML = menu(page);
   if (page === 'dad' && location.hash === '#/dad/recovery') {
     leaveDad = showRecovery(root, takeRecoveryToken());
   }
-  else if (page === 'dad') leaveDad = showDad(root, data.units, data.lesson);
+  else if (page === 'dad') leaveDad = showDad(root, data.units, data.lesson, data.wishes);
+  else if (page === 'wishes') root.innerHTML = location.hash === '#/wishes/history' ?
+    receiptsPage(data) : wishesPage(data, state, wishFrom);
   else if (study) root.innerHTML = lessonView(data.lesson, study);
   else root.innerHTML = pages[page](data, state, term);
   status();
@@ -91,21 +97,26 @@ function route() {
   clock = null;
   const [path, search] = location.hash.slice(2).split('?');
   const [name, id] = path.split('/');
+  if (name === 'wishes') {
+    const from = history.state?.wishFrom ?? (page === 'wishes' ? wishFrom : page);
+    wishFrom = ['result','records'].includes(from) ? from : 'home';
+    history.replaceState({wishFrom}, '', location.hash);
+  }
   page = name;
   if (page==='lesson' && [data.lesson.id,'6-1-1'].includes(id)) {
     const params = new URLSearchParams(search);
     let mode = params.get('mode');
-    if (!['review','wrong'].includes(mode)) mode = 'practice';
+    if (!['review','wrong','retry','daily'].includes(mode)) mode = 'practice';
     const paused = state.lessons[data.lesson.id]?.resumeAt;
-    if (paused?.stage==='review') mode = 'practice';
-    if (mode !== 'practice' && state.extra) mode = state.extra.mode;
-    study = begin(state,data.lesson,mode,params.get('problem'));
+    if (mode !== 'daily' && paused?.stage==='review') mode = 'practice';
+    if (['review','wrong'].includes(mode) && state.extra) mode = state.extra.mode;
+    study = begin(state,data.lesson,mode,params.get('problem'),params.get('other') === '1');
     if (study) {
       clock = document.hidden ? null : performance.now();
       persist();
     }
   }
-  if (!Object.hasOwn(pages,page) && page!=='dad' && !study) {
+  if (!Object.hasOwn(pages,page) && page!=='dad' && page!=='wishes' && !study) {
     page='home';
     history.replaceState(null,'','#/home');
   }
@@ -173,7 +184,8 @@ function replaceState(next) {
   location.hash = '#/home';
 }
 const actions = {
-  sync: flush,
+  sync() { void flush(); void flushWishes(); },
+  daily() { openDaily(dialog, state, data.lesson); },
   share,
   async backup() {
     const code = await backup(state);
@@ -187,14 +199,15 @@ const actions = {
         try {
           const next = await restore(box.value, data.lesson);
           if (box.isConnected && dialog.open) showModal('진도를 바꿀까요?',
-            '이 기기의 진도를 별 '+ next.stars +'개가 담긴 백업으로 바꿔요.',[['불러오기', () => replaceState(next)]]);
+            '이 기기의 진도를 백업으로 바꿔요. 백업의 예상 별은 '+ next.stars +'개예요.',[['불러오기', () => replaceState(next)]]);
         } catch { dialog.querySelector('[role=alert]').textContent = '백업 코드를 다시 확인해 주세요.'; }
       }]
     ],'');
   },
   reset() {
-    showModal('진도를 초기화할까요?', '이 기기의 별, 배지, 복습 노트와 공부 기록을 지워요.', [
-      ['계속', () => showModal('마지막으로 확인해 주세요.', '지우면 되돌릴 수 없어요. 전송 대기 기록과 아빠 리포트는 남아요.', [
+    const queued = pendingCount() + wishHistory().filter(row=>row.status === 'pending').length;
+    showModal('진도를 초기화할까요?', '이 기기의 별, 배지, 복습 노트와 공부 기록을 지워요. 전송 대기 중인 기록은 '+queued+'건이에요.', [
+      ['계속', () => showModal('마지막으로 확인해 주세요.', '지우면 되돌릴 수 없어요. 전송 대기 기록, 소원 내역과 아빠 리포트는 남아요.', [
         ['초기화', () => replaceState(fresh())]
       ])]
     ]);
@@ -248,6 +261,11 @@ function handleClick(event) {
   if (refreshState()) return;
   if (study) return studyAction(button);
   const {action,term: index, note,font,sound} = button.dataset;
+  if (page === 'wishes') {
+    if (button.dataset.wish) chooseWish(dialog, data.wishes, button.dataset.wish);
+    else if (button.dataset.resend) retryWish(button.dataset.resend);
+    return;
+  }
   if (action) return actions[action]();
   if (note) {
     location.hash = '#/lesson/' + data.lesson.id + '?mode=wrong&problem=' + note;
@@ -288,6 +306,9 @@ function bind() {
     else if (page==='home' || page==='records' || page==='wrong') render();
   });
   watchSync(status);
+  watchWishes(() => {
+    if (page === 'wishes' && location.hash === '#/wishes/history') render();
+  });
 }
 
 async function open() {

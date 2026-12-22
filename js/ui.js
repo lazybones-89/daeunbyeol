@@ -2,6 +2,9 @@ export const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt
   .replaceAll('"','&quot;').replaceAll("'",'&#39;');
 
 const icons = {
+  ticket: '<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/>',
+  checked: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
   home: '<path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2Z"/>',
   records: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 16v-4m4 4V8m4 8v-6"/>',
   settings: '<path d="m9 4 1-2h4l1 2 2 1 2-.2 2 3.4-1.3 2V14l1.3 1.8-2 3.4-2-.2-2 1-1 2h-4l-1-2-2-1-2 .2-2-3.4 1.3-2V10L3 8.2l2-3.4L7 5Z"/><circle cx="12" cy="12" r="3.3"/>',

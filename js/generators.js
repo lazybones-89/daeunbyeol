@@ -30,14 +30,19 @@ function candidates(p, exclude) {
   return list;
 }
 
-export function fracDivNat(params, seed, exclude = '') {
-  if (!Number.isSafeInteger(seed) || seed < 0) throw new RangeError('복습 번호를 확인해 주세요.');
+function orderedPool(params, exclude) {
   const pool = candidates(params, exclude);
   if (pool.length < 2) throw new RangeError('복습 숫자 범위를 넓혀 주세요.');
   // A coprime stride visits every candidate, spacing out similar operands.
   let stride = Math.ceil(pool.length / 3);
   while (gcd(stride, pool.length) !== 1) stride++;
-  const { n, d, k, left, question } = pool[(seed % pool.length) * stride % pool.length];
+  return pool.map((_, i) => pool[i * stride % pool.length]);
+}
+
+export function fracDivNat(params, seed, exclude = '') {
+  if (!Number.isSafeInteger(seed) || seed < 0) throw new RangeError('복습 번호를 확인해 주세요.');
+  const pool = orderedPool(params, exclude);
+  const { n, d, k, left, question } = pool[seed % pool.length];
   const raw = `${n}/${d * k}`;
   const value = reduce(raw);
   const solution = params.mixed ? [`${left} = ${n}/${d}`] : [];
@@ -69,4 +74,53 @@ export function fracDivNat(params, seed, exclude = '') {
 export function generateReview(problem, seed) {
   if (problem.generator !== 'fracDivNat') throw new Error('복습 문제 유형을 확인해 주세요.');
   return { ...problem, ...fracDivNat(problem.params, seed, problem.question) };
+}
+
+// 검수한 seed를 기존 생성기에 그대로 적용한다. 같은 식이 다른 번호로
+// 되풀이되므로 기약분수 피제수와 제수 쌍으로 모든 보상용 문항의 중복을 막는다.
+export function registerChallenges(lesson, catalog) {
+  const invalid = () => { throw new Error('검수한 도전 세트와 등록 번호를 확인해 주세요.'); };
+  if (catalog.lessonId !== lesson.id || !Array.isArray(catalog.daily) || !Array.isArray(catalog.retry)) invalid();
+  const ids = new Set(['original']);
+  const days = new Set();
+  const reserved = new Set();
+  const key = ({ n, d, k }) => `${n}/${d}÷${k}`;
+  const pools = new Map(lesson.problems.map(p => [p.id, orderedPool(p.params, p.question)]));
+  for (const activity of ['retry', 'daily']) {
+    for (const set of catalog[activity]) {
+      if (typeof set.id !== 'string' || !/^[a-z0-9_-]{1,96}$/.test(set.id) || ids.has(set.id) ||
+          typeof set.reviewedBy !== 'string' || !set.reviewedBy.trim() || !Array.isArray(set.items) ||
+          set.items.length !== (activity === 'daily' ? 2 : lesson.problems.length)) invalid();
+      ids.add(set.id);
+      if (activity === 'daily') {
+        if (!/^\d{4}-\d\d-\d\d$/.test(set.day) || days.has(set.day) ||
+            new Date(set.day + 'T00:00:00Z').toISOString().slice(0,10) !== set.day) invalid();
+        days.add(set.day);
+      }
+      const types = new Set();
+      for (const { problemId, seed } of set.items) {
+        const pool = pools.get(problemId);
+        if (!pool || types.has(problemId) || !Number.isSafeInteger(seed) || seed < 0 || seed >= 1e12) invalid();
+        const expression = key(pool[seed % pool.length]);
+        if (reserved.has(expression)) invalid();
+        types.add(problemId);
+        reserved.add(expression);
+      }
+    }
+  }
+  const reviewSeeds = new Map();
+  for (const [id, pool] of pools) {
+    const available = pool.flatMap((entry, seed) => reserved.has(key(entry)) ? [] : [seed]);
+    if (available.length < 2) invalid();
+    if (available.length < pool.length) reviewSeeds.set(id, available);
+  }
+  lesson.challenges = catalog;
+  lesson.reviewSeeds = reviewSeeds;
+}
+
+// 회차를 시작할 때만 실제 번호로 변환해 두어 자료가 추가되어도
+// 이어서 풀던 복습 문제와 이미 읽었던 힌트가 바뀌지 않는다.
+export function reviewItem(lesson, { problemId, seed }) {
+  const allowed = lesson.reviewSeeds?.get(problemId);
+  return { problemId, seed: allowed ? allowed[seed % allowed.length] : seed };
 }

@@ -1,7 +1,7 @@
-import { isConfigured, loginDad, getDadEvents, logoutDad, dadSignedIn, updateDadPassword } from './sync.js';
-import { toast } from './ui.js';
+import { isConfigured, loginDad, getDadEvents, getDadRewards, logoutDad, dadSignedIn, updateDadPassword } from './sync.js';
+import { escape as esc, toast } from './ui.js';
+import { mountRewards } from './dad-rewards.js';
 
-const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const dayKey = date => date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
 const dayOffset = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 const shortDate = date => `${date.getMonth() + 1}월 ${date.getDate()}일`;
@@ -38,7 +38,7 @@ export function summarize(events, lesson, now) {
   for (const event of ordered) {
     const { time } = event;
     days.add(dayKey(time));
-    const session = sessions.get(event.session_id) ?? { start: time, phase: event.phase };
+    const session = sessions.get(event.session_id) ?? { start: time, phase: event.phase, activity: event.activity };
     sessions.set(event.session_id, session);
     session.last = time;
     if (event.type === 'answer') {
@@ -49,10 +49,11 @@ export function summarize(events, lesson, now) {
       if (event.note_state) problem.state = event.note_state;
     } else {
       session.phase = event.phase ?? 'practice';
+      session.activity = event.activity;
       if (event.type === 'lesson_complete') session.end = event;
-      if (session.phase === 'practice') {
+      if (session.phase === 'practice' && session.activity !== 'daily') {
         started.add(event.lesson_id);
-        if (session.end) completed.set(event.lesson_id, event);
+        if (session.end) completed.set(event.lesson_id, session.end);
       }
     }
   }
@@ -66,7 +67,6 @@ export function summarize(events, lesson, now) {
   return {
     days, completed, started, monday, recent, now,
     weekDays: new Set(thisWeek.map(({ time }) => dayKey(time))).size,
-    stars: sum(ordered, 'stars'), earned: sum(thisWeek, 'stars'),
     average: finished.length ? minutes(sum(finished, 'duration_ms') / finished.length) : '—',
     today: minutes(sum(today, 'duration_ms')),
     remaining: notes.filter(p => p.state === 'added' || p.state === 'learning').length,
@@ -75,15 +75,15 @@ export function summarize(events, lesson, now) {
   };
 }
 
-function summaryCards(data) {
-  const { monday, now, recent, weekDays, stars, earned, average, today, remaining, graduated } = data;
+function summaryCards(data, rewards) {
+  const { monday, now, recent, weekDays, average, today, remaining, graduated } = data;
   const last = recent[0]?.last;
   const latest = !last ? '아직 기록이 없어요' : '최근 공부 ' + (dayKey(last) === dayKey(now) ? '오늘' : shortDate(last));
   return `<div class="dad-flex"><h2>이번 주 요약</h2>
       <span>${shortDate(monday)} ~ ${shortDate(dayOffset(monday, 6))}</span></div>
     <dl class="dad-summary">${[
       ['공부한 날', `${weekDays}/7일`, latest],
-      ['모은 별', `${stars}개`, `이번 주 +${earned}개`],
+      ['이번 주 확정 적립', rewards ? `+${Number(rewards.week_earned)}개` : '—', '한국 시간 기준'],
       ['평균 학습 시간', average, `오늘 ${today}`],
       ['복습 노트', `남은 ${remaining}개`, `졸업 ${graduated}개`]
     ].map(([name, value, detail]) => `<div class="card"><dt>${name}</dt><dd>${value}</dd><dd>${detail}</dd></div>`).join('')}</dl>`;
@@ -109,8 +109,9 @@ function unitProgress(term, data) {
 }
 
 function recentRecords(lesson, { recent }) {
-  return recent.slice(0, 8).map(({ start, last, end, phase }) => {
-    const name = phase === 'review' ? '오늘의 복습' : phase === 'wrong' ? '다시 풀기' : esc(lesson.title);
+  return recent.slice(0, 8).map(({ start, last, end, phase, activity }) => {
+    const name = activity === 'daily' ? '오늘의 두 문제' : activity === 'retry' ? '만점 다시 도전' :
+      phase === 'review' ? '오늘의 복습' : phase === 'wrong' ? '다시 풀기' : esc(lesson.title);
     const to = dayKey(start) === dayKey(last) ? clock(last) : shortDate(last) + ' ' + clock(last);
     return `<div class="dad-row">
       <span>${shortDate(start)} ${clock(start)}${end ? ` ~ ${to} · ${minutes(end.duration_ms)}` : ''}</span>
@@ -142,13 +143,10 @@ function calendar({ days, now }) {
   }).join('')}</div>`;
 }
 
-function reportHtml(units, lesson, data, termIndex) {
+function reportHtml(units, lesson, data, termIndex, rewards) {
   const unit = units.terms.flatMap(t => t.units).find(u => u.lessons.some(l => l.id === lesson.id));
-  return `<div class="dad-flex dad-tools">
-      <span>마지막 동기화 · 오늘 ${data.now.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' })}</span>
-      <button type="button" class="btn" data-refresh>새로고침</button>
-    </div>
-    ${summaryCards(data)}
+  return `<div data-dad-rewards></div>
+    ${summaryCards(data, rewards)}
     <div class="dad-columns">
       <div>
         <section class="card"><h2>단원별 진도</h2>
@@ -231,7 +229,7 @@ export function showRecovery(root, token) {
   };
 }
 
-export function showDad(root, units, lesson) {
+export function showDad(root, units, lesson, wishes) {
   let active = true;
   let revision = 0;
   let termIndex = 0;
@@ -280,11 +278,14 @@ export function showDad(root, units, lesson) {
     };
   }
 
-  async function loadReport() {
+  async function loadReport(notice = '', requestId = null) {
     if (!dadSignedIn()) return loginScreen('다시 로그인해 주세요.');
     const token = ++revision;
     root.innerHTML = `<div class="dad-page">
       <div class="dad-flex dad-heading"><h1>다은별 · 아빠 보기</h1>
+        <div class="dad-flex dad-tools" hidden><span data-last-sync></span>
+          <button type="button" class="btn" data-refresh>새로고침</button>
+        </div>
         <button type="button" class="btn" data-logout>로그아웃</button>
       </div>
       <div data-report><p role="status">공부 기록을 불러오고 있어요…</p></div>
@@ -292,11 +293,19 @@ export function showDad(root, units, lesson) {
     root.querySelector('[data-logout]').onclick = leaveReport;
     const content = root.querySelector('[data-report]');
     try {
-      const events = await getDadEvents();
+      // Keep the existing report available if the new RPC has not yet been installed.
+      const [events, rewards] = await Promise.all([getDadEvents(), getDadRewards().catch(error => {
+        if (error.code === 'expired') throw error;
+        return null;
+      })]);
       if (!active || token !== revision) return;
       if (!dadSignedIn()) return loginScreen('다시 로그인해 주세요.');
       const data = summarize(events, lesson, new Date());
-      content.innerHTML = reportHtml(units, lesson, data, termIndex);
+      content.innerHTML = reportHtml(units, lesson, data, termIndex, rewards);
+      root.querySelector('[data-last-sync]').textContent = '마지막 동기화 · 오늘 ' +
+        data.now.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
+      root.querySelector('.dad-tools').hidden = false;
+      mountRewards(content.querySelector('[data-dad-rewards]'), rewards, wishes, lesson, loadReport, notice, requestId);
       const terms = content.querySelectorAll('[data-term]');
       terms.forEach((button, index) => {
         button.onclick = () => {
@@ -308,10 +317,11 @@ export function showDad(root, units, lesson) {
     } catch (err) {
       if (!active || token !== revision) return;
       if (!dadSignedIn()) return loginScreen(err.message);
+      root.querySelector('.dad-tools').hidden = true;
       content.innerHTML = `<section class="card"><p role="status">기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>
         <button type="button" class="btn" data-refresh>다시 시도</button></section>`;
     }
-    content.querySelector('[data-refresh]').onclick = loadReport;
+    root.querySelectorAll('[data-refresh]').forEach(button => { button.onclick = () => loadReport(); });
   }
 
   loginScreen();
