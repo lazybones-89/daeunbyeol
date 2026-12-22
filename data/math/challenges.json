@@ -1,5 +1,651 @@
 {
   "lessonId": "m6-1-01-b",
-  "retry": [],
-  "daily": []
+  "retry": [
+    {
+      "id": "m6-1-01-b-r01",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 0
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 36
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 3
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 1
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 12
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-r02",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 16
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 54
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 17
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 13
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-r03",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 19
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 27
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 9
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 10
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 7
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-r04",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 3
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 2
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 20
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 15
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 8
+        }
+      ]
+    }
+  ],
+  "daily": [
+    {
+      "id": "m6-1-01-b-d20261223",
+      "day": "2026-12-23",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 8
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 15
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20261224",
+      "day": "2026-12-24",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 74
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 10
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20261225",
+      "day": "2026-12-25",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 5
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 5
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20261226",
+      "day": "2026-12-26",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 3
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 4
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20261227",
+      "day": "2026-12-27",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 53
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 6
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20261228",
+      "day": "2026-12-28",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 0
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 2
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20261229",
+      "day": "2026-12-29",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 20
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 78
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20261230",
+      "day": "2026-12-30",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 1
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 7
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20261231",
+      "day": "2026-12-31",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 9
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 86
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270101",
+      "day": "2027-01-01",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 58
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270102",
+      "day": "2027-01-02",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 11
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 4
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270103",
+      "day": "2027-01-03",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 47
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 8
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270104",
+      "day": "2027-01-04",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 1
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 6
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270105",
+      "day": "2027-01-05",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 1
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270106",
+      "day": "2027-01-06",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 25
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 12
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270107",
+      "day": "2027-01-07",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 9
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 25
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270108",
+      "day": "2027-01-08",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 14
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 10
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270109",
+      "day": "2027-01-09",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 15
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 62
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270110",
+      "day": "2027-01-10",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 0
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 2
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270111",
+      "day": "2027-01-11",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 12
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 5
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270112",
+      "day": "2027-01-12",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 65
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 1
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270113",
+      "day": "2027-01-13",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 2
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 52
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270114",
+      "day": "2027-01-14",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 12
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 11
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270115",
+      "day": "2027-01-15",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 4
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 32
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270116",
+      "day": "2027-01-16",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 22
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 11
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270117",
+      "day": "2027-01-17",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 18
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 4
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270118",
+      "day": "2027-01-18",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 56
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270119",
+      "day": "2027-01-19",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 6
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 39
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270120",
+      "day": "2027-01-20",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 22
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 11
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270121",
+      "day": "2027-01-21",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 89
+        },
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270122",
+      "day": "2027-01-22",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 14
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 7
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270123",
+      "day": "2027-01-23",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 18
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270124",
+      "day": "2027-01-24",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 71
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 19
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270125",
+      "day": "2027-01-25",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p4",
+          "seed": 3
+        },
+        {
+          "problemId": "m6-1-01-b-p5",
+          "seed": 3
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270126",
+      "day": "2027-01-26",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p1",
+          "seed": 10
+        },
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 34
+        }
+      ]
+    },
+    {
+      "id": "m6-1-01-b-d20270127",
+      "day": "2027-01-27",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 완료",
+      "items": [
+        {
+          "problemId": "m6-1-01-b-p2",
+          "seed": 60
+        },
+        {
+          "problemId": "m6-1-01-b-p3",
+          "seed": 5
+        }
+      ]
+    }
+  ]
 }

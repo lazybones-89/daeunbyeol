@@ -1,6 +1,6 @@
 // Bump the version for new content. Limit cache access to this Pages subdirectory.
 const prefix = 'daeunbyeol:' + self.registration.scope + ':';
-const version = prefix + 'v0.2-r1';
+const version = prefix + 'v0.2-r2';
 const files = [
   'index.html', 'config.js', 'css/style.css', 'css/lesson.css', 'css/dad.css',
   'js/wishes.js', 'js/rewards.js', 'js/dad-rewards.js', 'data/wishes.json', 'data/math/challenges.json',
