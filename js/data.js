@@ -1,4 +1,6 @@
 import { registerChallenges } from './generators.js';
+import { rewardDay } from './rewards.js';
+import { pausedReview, due } from './review.js';
 
 async function json(url) {
   const r = await fetch(new URL('../data/' + url, import.meta.url));
@@ -7,20 +9,79 @@ async function json(url) {
 }
 
 export async function loadData() {
-  const [{ subjects }, units, wishes, challenges] = await Promise.all([
-    json('subjects.json'), json('math/units.json'), json('wishes.json'),
-    json('math/challenges.json').catch(() => null)
+  const [{ subjects }, units, wishes] = await Promise.all([
+    json('subjects.json'), json('math/units.json'), json('wishes.json')
   ]);
-  const unit = units.terms.flatMap(t => t.units).find(u => u.lessons.length);
-  const lesson = await json('math/' + unit.lessons[0].file);
-  if (lesson.id !== unit.lessons[0].id || !lesson.problems.every(p => p.id && p.answer.value && p.hints.length && p.solution.length)) {
-    throw new Error('레슨 자료를 확인해 주세요.');
+  const refs = units.terms.flatMap(t => t.units.flatMap(unit => unit.lessons.map(ref => ({unit, ref}))));
+  // Complete the required index before reading any saved progress. A failed
+  // lesson fetch must never turn a valid backup into an empty new profile.
+  const entries = await Promise.all(refs.map(async ({unit,ref}) => {
+    const [lesson, catalog] = await Promise.all([
+      json('math/' + ref.file),
+      ref.challengeFile ? json('math/' + ref.challengeFile).catch(() => null) : null
+    ]);
+    return {unit,ref,lesson,catalog};
+  }));
+  const lessons = new Map(), unitOf = new Map(), ownerOf = new Map(), dailyByDay = new Map();
+  const days = new Map(), ids = new Map(), unavailable = new Set();
+  const invalid = () => { throw new Error('레슨 자료를 확인해 주세요.'); };
+  if (!entries.length) invalid();
+  for (const {unit,ref,lesson,catalog} of entries) {
+    if (!ref.id || lesson.id !== ref.id || lessons.has(ref.id) || lesson.title !== ref.title ||
+        !lesson.concept.length || !lesson.examples.length || lesson.problems.length !== 5) invalid();
+    lessons.set(ref.id, lesson);
+    unitOf.set(ref.id, unit);
+    for (const p of lesson.problems) {
+      if (!p.id || ownerOf.has(p.id) || !p.answer.value || !p.hints.length || !p.solution.length) invalid();
+      ownerOf.set(p.id, lesson);
+    }
+    lesson.challenges = { daily: [], retry: [] };
+    if (!ref.challengeFile) continue;
+    try {
+      registerChallenges(lesson, catalog);
+      for (const set of catalog.daily) {
+        for (const [index, key] of [[days,set.day],[ids,set.id]]) {
+          if (index.has(key)) {
+            unavailable.add(index.get(key));
+            unavailable.add(lesson);
+          } else index.set(key, lesson);
+        }
+      }
+    } catch {
+      unavailable.add(lesson);
+    }
   }
-  // 도전 자료가 없는 배포에서도 기존 레슨과 저장한 진도는 그대로 연다.
-  lesson.challenges = { daily: [], retry: [] };
-  if (challenges) {
-    try { registerChallenges(lesson, challenges); }
-    catch (error) { console.warn(error.message); }
+  // A conflicting date must not silently choose whichever lesson came first.
+  for (const lesson of lessons.values()) {
+    if (unavailable.has(lesson)) {
+      lesson.challenges = { daily: [], retry: [] };
+      // b does not have a separate review-only pool. Without its catalog
+      // we cannot distinguish reserved seeds from ordinary review seeds.
+      lesson.reviewUnavailable = lesson.problems.some(p => p.generator === 'fracDivNat');
+      continue;
+    }
+    for (const set of lesson.challenges.daily) dailyByDay.set(set.day, lesson);
   }
-  return { subjects, units, unit, lesson, wishes };
+  return { subjects, units, wishes, lessons, unitOf, ownerOf, dailyByDay, unavailable };
+}
+
+export function recommended({lessons}, state) {
+  const ordered = [...lessons.values()];
+  const last = lessons.get(state.lastLessonId);
+  const paused = l => state.lessons[l.id]?.resumeAt;
+  if (last && paused(last)) return last;
+  return ordered.find(paused) ||
+    ordered.find(l => !state.lessons[l.id]?.done) || last || ordered[0];
+}
+
+export const dailyLesson = (data, day = rewardDay()) => data.dailyByDay.get(day);
+
+export function availableReviews(data, state) {
+  return due(state).filter(n => !data.ownerOf.get(n.problemId)?.reviewUnavailable);
+}
+
+export function reviewLesson(data, state) {
+  const pending = pausedReview(state);
+  if (pending) return data.lessons.get(pending.lessonId);
+  return data.ownerOf.get(availableReviews(data,state)[0]?.problemId);
 }

@@ -72,12 +72,20 @@ export function wishMessage(row) {
   return message ? `${message}\n${when(row.updated_at)} · 확인 번호 ${ref(row)}` : '';
 }
 
-function studyCard(candidates, lesson) {
+export function studyTitle(title, activity, phase) {
+  const label = activity === 'daily' ? '오늘의 두 문제' : activity === 'retry' ? '만점 다시 도전' :
+    phase === 'review' ? '오늘의 복습' : phase === 'wrong' ? '다시 풀기' :
+    activity === 'free' ? '다시 공부' : '';
+  return label ? `${title} · ${label}` : title;
+}
+
+function studyCard(candidates, lessons) {
   const eligible = candidates.filter(canCredit);
   const blocked = candidates.filter(row => !canCredit(row));
-  const title = row => row.activity === 'daily' ? '오늘의 두 문제' :
-    row.activity === 'retry' ? '만점 다시 도전' : esc(row.lesson_id === lesson.id ? lesson.title : row.lesson_id);
-  const describe = row => `${dateLabel(row.day)} · ${title(row)}`;
+  const describe = row => {
+    const title = lessons.get(row.lesson_id)?.title ?? row.lesson_id;
+    return `${dateLabel(row.day)} · ${esc(studyTitle(title, row.activity))}`;
+  };
   const perDay = new Map();
   for (const row of eligible) perDay.set(row.day, (perDay.get(row.day) ?? 0) + 1);
   return `<section class="card dr-study">
@@ -93,7 +101,9 @@ function studyCard(candidates, lesson) {
       </label>`).join('') || '<p class="dad-empty">새로 확인할 공부가 없어요.</p>'}
       ${blocked.length ? `<details><summary>확인 필요 · ${blocked.length}건</summary>
         ${blocked.map(row => `<div class="dad-row"><strong>${describe(row)}</strong>
-          <span>${warnings[row.warning] || '새로 적립할 별이 없어요.'}</span></div>`).join('')}</details>` : ''}
+          <span>${row.warning === 'needs_lesson' && row.activity === 'retry' ?
+            '이 레슨의 첫 공부를 먼저 확인해 주세요.' :
+            warnings[row.warning] || '새로 적립할 별이 없어요.'}</span></div>`).join('')}</details>` : ''}
     </div>
     <p data-selection-note class="dr-note" role="status"></p>
     <button type="button" class="btn" data-act="confirm" disabled>공부만 확인하기</button>
@@ -189,7 +199,7 @@ async function shareMessage(card, share) {
 
 // Everything here, including the confirmation dialog, belongs to the signed-in report.
 // No ledger, selected ID, operation or message goes in a child-device outbox.
-export function mountRewards(root, rewards, catalog, lesson, reload, notice, focusId) {
+export function mountRewards(root, rewards, catalog, lessons, reload, notice, focusId) {
   if (!rewards) {
     root.innerHTML = '<section class="card"><h2>소원과 별</h2><p class="dad-empty">별 장부를 불러오지 못했어요. 연결과 서버 설정을 확인하고 새로고침해 주세요.</p></section>';
     return;
@@ -213,7 +223,7 @@ export function mountRewards(root, rewards, catalog, lesson, reload, notice, foc
     ${!pending.length ? promises : ''}
     <div class="dr-grid${pending.length ? ' has-wish' : ''}">
       ${pendingCard(pending, name)}
-      ${studyCard(candidates, lesson)}
+      ${studyCard(candidates, lessons)}
       ${pending.length ? '<div class="card dr-decision" data-decision></div>' : ''}
     </div>
     ${pending.length ? promises : ''}

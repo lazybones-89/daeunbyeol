@@ -14,6 +14,9 @@
 .reading {display:flex; flex-direction:column; justify-content:center; padding:22px var(--gutter) calc(18px + var(--safe)); gap:20px; flex:1}
 .reading .card {padding:clamp(16px,5vw,26px)}
 .concept {touch-action:pan-y; user-select:none}
+.ribbon-model {overflow:hidden; width:100%; max-width:355px; margin:14px auto; border-radius:14px; background:#fafbfd; border-bottom:1px solid var(--line)}
+.ribbon-model img {display:block; width:100%; height:auto}
+.concept:has(.ribbon-model) p {text-wrap:pretty}
 .concept-title,.turn,.step,.bubble,.equation,.choice {display:flex; align-items:center; gap:10px}
 .concept-title h1,.example h1 {font-size:var(--heading); text-wrap:balance}
 .model {display:block; margin:17px auto; height:clamp(96px,20vh,164px); width:100%; border-radius:14px; background:#f5f6ff}
@@ -96,6 +99,11 @@
   .word {line-height:1.45}
 }
 @media(max-height:680px) {
+  .reading:has(.ribbon-model) {padding-top:8px; gap:8px}
+  .ribbon-model {margin:7px auto; max-width:286px}
+  .reading .concept:has(.ribbon-model) {padding:13px}
+  .concept:has(.ribbon-model) p {line-height:1.45}
+  .concept:has(.ribbon-model) .equation {margin-top:5px; padding:2px 0}
   .lesson {--key-height:48px}
   .explanation .card {padding:12px 14px}
   .explanation .step,.explanation .step+.step {margin-top:6px; padding:6px 0 2px}

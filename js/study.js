@@ -1,4 +1,4 @@
-import { today, weekCount, due, updateNote } from './review.js';
+import { today, weekCount, due, pausedReview, updateNote } from './review.js';
 import { checkAnswer, equalFractions } from './fraction.js';
 import { generateReview, reviewItem } from './generators.js';
 import { enqueue, newId } from './sync.js';
@@ -39,7 +39,7 @@ function record(lesson, t, fields) {
 
 export function begin(state, lesson, mode, problemId, otherDevice = false) {
   if (!['practice','review','wrong','daily','retry'].includes(mode)) return null;
-  const progress = state.lessons[lesson.id] ??= {
+  const progress = state.lessons[lesson.id] ?? {
     done: false, best: 0, stars: 0, retryCount: 0, resumeAt: null
   };
   const retry = mode === 'retry';
@@ -48,8 +48,14 @@ export function begin(state, lesson, mode, problemId, otherDevice = false) {
   const date = rewardDay();
   const set = daily ? dailySet(lesson, date) : null;
   const paused = daily ? (set && state.dailySession?.setId === set.id ? state.dailySession : null) :
-    mode === 'practice' ? progress.resumeAt : state.extra;
-  if (paused) return paused;
+    mode === 'practice' ? progress.resumeAt : pausedReview(state);
+  if (paused) {
+    if (paused.lessonId !== lesson.id) return null;
+    // 도전 자료가 일시적으로 누락돼도 저장된 세트와 입력값은 그대로 둔다.
+    if (paused.activity === 'retry' && !lesson.challenges?.retry?.some(x => x.id === paused.setId)) return null;
+    if (paused.mode === 'practice') state.lastLessonId = lesson.id;
+    return paused;
+  }
 
   let challenge = set;
   let activity = 'free';
@@ -65,19 +71,25 @@ export function begin(state, lesson, mode, problemId, otherDevice = false) {
   } else if (mode === 'practice' && !progress.stars) {
     activity = 'lesson';
   }
-  const queue = daily || retry ? [] :
-    mode === 'wrong' ? state.wrongNote.filter(n => n.problemId === problemId) :
-      state.extra ? [] : due(state);
+  // 본학습은 해당 레슨에서 먼저 고른다. 독립 복습은 전체에서 가장
+  // 오래된 두 문제 중 같은 레슨만 묶고, 다른 레슨은 다음 회차로 남긴다.
+  const owns = n => lesson.problems.some(p => p.id === n.problemId);
+  const queue = daily || retry || lesson.reviewUnavailable ? [] :
+    mode === 'wrong' ? state.wrongNote.filter(n => n.problemId === problemId && owns(n)) :
+    mode === 'review' ? due(state).filter(owns) : due(state, today(), lesson);
   if (!queue.length && !daily && mode !== 'practice') return null;
   const t = {
-    id: newId(), mode, activity, setId: challenge?.id ?? (activity === 'lesson' ? 'original' : null),
+    id: newId(), lessonId: lesson.id, mode, activity, setId: challenge?.id ?? (activity === 'lesson' ? 'original' : null),
     items: challenge?.items.map(({ problemId, seed }) => ({ problemId, seed })) ?? [],
     otherDevice: daily && otherDevice, review: queue.map(note => reviewItem(lesson, note)),
     elapsed: 0, score: 0, reviewScore: 0, solo: 0, badges: []
   };
   enter(t, challenge ? 'practice' : mode === 'wrong' ? 'wrong' : t.review.length ? 'review' : 'concept');
-  if (mode === 'practice') progress.resumeAt = t;
-  else if (daily) state.dailySession = t;
+  state.lessons[lesson.id] = progress;
+  if (mode === 'practice') {
+    state.lastLessonId = lesson.id;
+    progress.resumeAt = t;
+  } else if (daily) state.dailySession = t;
   else state.extra = t;
   markStudy(state, t);
   record(lesson, t, { type: 'lesson_start' });
@@ -147,7 +159,7 @@ export function grade(state, lesson, t) {
   t.questionMs = 0;
 }
 
-export function advance(state, lesson, t, unitId) {
+export function advance(state, lesson, t, unitId, unitLessons = [lesson]) {
   if (t.completed) return;
   const {stage, index} = t;
   if (stage === 'concept') {
@@ -176,12 +188,12 @@ export function advance(state, lesson, t, unitId) {
   const reward = awardCompletion(state, lesson, t);
   if (t.mode === 'practice') {
     const progress = state.lessons[lesson.id];
-    badge(state, t, 'first-lesson');
-    badge(state, t, unitId + '-done');
     Object.assign(progress, { done: true, best: Math.max(score,progress.best), last: score, resumeAt: null });
+    badge(state, t, 'first-lesson');
+    if (unitLessons.every(ref => state.lessons[ref.id]?.done)) badge(state, t, unitId + '-done');
   } else if (t.mode === 'daily') state.dailySession = null;
   else state.extra = null;
-  state.result = { mode: t.mode, activity: t.activity, score, solo: t.solo, total, reward,
+  state.result = { lessonId: lesson.id, mode: t.mode, activity: t.activity, score, solo: t.solo, total, reward,
     elapsed: t.elapsed, badges: t.badges };
   record(lesson, t, { type: 'lesson_complete', duration_ms: t.elapsed, score, total });
   return true;

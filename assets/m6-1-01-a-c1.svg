@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" width="100%" role="img" aria-labelledby="m6-1-01-a-c1-title m6-1-01-a-c1-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="m6-1-01-a-c1-title">1 m 리본을 셋이 똑같이 나누기</title>
+  <desc id="m6-1-01-a-c1-desc">1 m를 셋이 나눠 한 사람은 한 칸을 받아요. 식 1 나누기 3은 3분의 1.</desc>
+  <defs>
+    <pattern id="m6-1-01-a-c1-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#E4E8FF"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#5B6AD0" stroke-width="2.2" stroke-opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="312" height="184" rx="14" fill="#FAFBFD" stroke="#E4E7F2" stroke-width="1.2"/>
+  <g class="dim-bracket" aria-hidden="true">
+    <line x1="40.0" y1="37.0" x2="40.0" y2="29.0" stroke="#9AA2BE" stroke-width="1.3" stroke-linecap="round"/>
+    <line x1="280.0" y1="37.0" x2="280.0" y2="29.0" stroke="#9AA2BE" stroke-width="1.3" stroke-linecap="round"/>
+    <line x1="40.0" y1="32.0" x2="142.0" y2="32.0" stroke="#9AA2BE" stroke-width="1.3"/>
+    <line x1="178.0" y1="32.0" x2="280.0" y2="32.0" stroke="#9AA2BE" stroke-width="1.3"/>
+    <text x="160.0" y="36.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#5A607A">1 m</text>
+  </g>
+
+  <rect x="40.0" y="50.0" width="240.0" height="42.0" rx="7" fill="#FFFFFF" stroke="#CBD0E2" stroke-width="1.5"/>
+  <path d="M47.0,50.0 H120.0 V92.0 H47.0 Q40.0,92.0 40.0,85.0 V57.0 Q40.0,50.0 47.0,50.0 Z" fill="url(#m6-1-01-a-c1-hatch)" stroke="#4856B8" stroke-width="1.8"/>
+  <line x1="120.0" y1="50.0" x2="120.0" y2="92.0" stroke="#4856B8" stroke-width="1.8"/>
+  <line x1="200.0" y1="50.0" x2="200.0" y2="92.0" stroke="#9AA2BE" stroke-width="1.4" stroke-dasharray="3,2.5"/>
+
+  <path d="M79.65,63.79 Q80.00,63.00 80.35,63.79 L81.86,67.16 Q82.21,67.96 83.07,68.05 L86.74,68.44 Q87.61,68.53 86.96,69.11 L84.22,71.58 Q83.58,72.16 83.76,73.01 L84.52,76.62 Q84.70,77.47 83.95,77.04 L80.75,75.19 Q80.00,74.76 79.25,75.19 L76.05,77.04 Q75.30,77.47 75.48,76.62 L76.24,73.01 Q76.42,72.16 75.78,71.58 L73.04,69.11 Q72.39,68.53 73.26,68.44 L76.93,68.05 Q77.79,67.96 78.14,67.16 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+  <text x="160.0" y="75.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="600" fill="#9AA2BE">2번째</text>
+  <text x="240.0" y="75.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="600" fill="#9AA2BE">3번째</text>
+
+  <path d="M42.0,96.0 L42.0,101.0 L118.0,101.0 L118.0,96.0 M80.0,101.0 L80.0,105.0" fill="none" stroke="#4856B8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="24" y="108" width="112" height="24" rx="12" fill="#FFF6DC" stroke="#D9820B" stroke-width="1"/>
+    <path d="M38.77,115.32 Q39.00,114.80 39.23,115.32 L40.21,117.51 Q40.44,118.02 41.00,118.08 L43.38,118.33 Q43.95,118.39 43.53,118.77 L41.74,120.38 Q41.32,120.76 41.44,121.31 L41.94,123.65 Q42.06,124.21 41.57,123.92 L39.49,122.73 Q39.00,122.44 38.51,122.73 L36.43,123.92 Q35.94,124.21 36.06,123.65 L36.56,121.31 Q36.68,120.76 36.26,120.38 L34.47,118.77 Q34.05,118.39 34.62,118.33 L37.00,118.08 Q37.56,118.02 37.79,117.51 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+    <text x="50.0" y="124.0" text-anchor="start" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#80520A">한 사람 · 1칸</text>
+  </g>
+  <text x="218.0" y="123.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="600" fill="#5A607A">똑같이 3등분</text>
+
+  <g id="m6-1-01-a-c1-eq" class="eq-chip">
+    <rect x="76" y="143" width="168" height="36" rx="10" fill="#FFFFFF" stroke="#E4E7F2" stroke-width="1.2"/>
+    <g transform="translate(24.0,0)">
+    <text x="136.0" y="166.0" text-anchor="end" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="15" font-weight="700" fill="#1E2238">1 ÷ 3 =</text>
+    <g class="frac"><text x="156.0" y="157.8" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12.0" font-weight="700" fill="#4856B8">1</text><line x1="148.0" y1="161.0" x2="164.0" y2="161.0" stroke="#4856B8" stroke-width="1.5" stroke-linecap="round"/><text x="156.0" y="172.8" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12.0" font-weight="700" fill="#4856B8">3</text>
+    </g>
+    <text x="172.0" y="166.0" text-anchor="start" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="700" fill="#4856B8">m</text>
+    </g>
+  </g>
+</svg>

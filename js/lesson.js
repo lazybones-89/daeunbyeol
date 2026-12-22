@@ -5,17 +5,19 @@ import { fields, keypad } from './keypad.js';
 
 const names = { concept:'개념', example:'예제', practice:'연습', review:'복습', wrong:'다시 풀기' };
 const next = text => `<button class="btn primary" data-action="next">${text} ${icon('arrow')}</button>`;
-const hint = message => `<div class="bubble" role="status">${buddy('hint',38)}<span>${escape(message).replace(/(\d+) (\d+\/\d+)/g,'$1&nbsp;$2')}</span></div>`;
+const prose = message => escape(message).replace(/(\d+) (\d+\/\d+)/g,'$1&nbsp;$2')
+  .replace(/(\d) (m|L)/g,'$1&nbsp;$2');
+const hint = message => `<div class="bubble" role="status">${buddy('hint',38)}<span>${prose(message)}</span></div>`;
 
 function concept(lesson, t) {
   const c = lesson.concept[t.index];
   return `<div class="reading">
     <article class="card concept" data-swipe>
       <div class="concept-title">${buddy('default',40)}<h1>${c.title}</h1></div>
-      ${model(t.index)}
-      <p>${c.text}</p>
+      ${model(lesson.id, t.index)}
+      <p>${prose(c.text)}</p>
       <div class="equation">${math(c.equation)}</div>
-      ${c.tip ? `<p class="tip">${c.tip}</p>` : ''}
+      ${c.tip ? `<p class="tip">${prose(c.tip)}</p>` : ''}
     </article>
     <div class="turn">
       <button class="btn" data-action="prev" ${t.index===0?'disabled':''}>이전</button>
@@ -35,7 +37,8 @@ function example(lesson,t) {
       ${choose ? hint(t.message || '다음 줄은 뭘까요? 알맞은 식을 골라 봐요.') +
         e.choices.map((s,i) => `<button class="choice" data-choice="${i}">${math(s)}</button>`).join('') : ''}
     </article>
-    ${choose ? '' : next(t.steps === e.steps.length ? '연습 시작하기' : '다음 풀이 보기')}
+    ${choose ? '' : next(t.steps !== e.steps.length ? '다음 풀이 보기' :
+      t.index + 1 < lesson.examples.length ? '다음 예제로' : '연습 시작하기')}
   </div>`;
 }
 

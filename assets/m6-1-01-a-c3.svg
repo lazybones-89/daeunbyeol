@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 246" width="100%" role="img" aria-labelledby="m6-1-01-a-c3-title m6-1-01-a-c3-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="m6-1-01-a-c3-title">6분의 4와 3분의 2 길이 비교</title>
+  <desc id="m6-1-01-a-c3-desc">네 작은 조각과 두 큰 조각의 길이가 같아요. 식 4 나누기 6은 6분의 4이고 3분의 2와 같아요.</desc>
+  <defs>
+    <pattern id="m6-1-01-a-c3-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#E4E8FF"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#5B6AD0" stroke-width="2.2" stroke-opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="312" height="238" rx="14" fill="#FAFBFD" stroke="#E4E7F2" stroke-width="1.2"/>
+  <g class="dim-bracket" aria-hidden="true">
+    <line x1="66.0" y1="35.0" x2="66.0" y2="27.0" stroke="#9AA2BE" stroke-width="1.3" stroke-linecap="round"/>
+    <line x1="282.0" y1="35.0" x2="282.0" y2="27.0" stroke="#9AA2BE" stroke-width="1.3" stroke-linecap="round"/>
+    <line x1="66.0" y1="30.0" x2="130.0" y2="30.0" stroke="#9AA2BE" stroke-width="1.3"/>
+    <line x1="218.0" y1="30.0" x2="282.0" y2="30.0" stroke="#9AA2BE" stroke-width="1.3"/>
+    <text x="174.0" y="34.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#5A607A">같은 기준선 1 m</text>
+  </g>
+
+  <g aria-hidden="true">
+    <line x1="66.0" y1="42.0" x2="66.0" y2="168.0" stroke="#9AA2BE" stroke-width="1.1" stroke-dasharray="2.5,2.5"/>
+    <line x1="138.0" y1="86.0" x2="138.0" y2="116.0" stroke="#5B6AD0" stroke-width="1.1" stroke-dasharray="2.5,2.5" stroke-opacity="0.55"/>
+    <line x1="282.0" y1="42.0" x2="282.0" y2="168.0" stroke="#9AA2BE" stroke-width="1.1" stroke-dasharray="2.5,2.5"/>
+    <line x1="210.0" y1="40.0" x2="210.0" y2="168.0" stroke="#D9820B" stroke-width="2.0" stroke-dasharray="4,2.5"/>
+    <circle cx="210.0" cy="40.0" r="3.2" fill="#F5B731" stroke="#D9820B" stroke-width="1.2"/>
+    <circle cx="210.0" cy="168.0" r="3.2" fill="#F5B731" stroke="#D9820B" stroke-width="1.2"/>
+  </g>
+
+  <g>
+    <g class="frac"><text x="34.0" y="61.8" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="700" fill="#1E2238">4</text><line x1="25.5" y1="65.0" x2="42.5" y2="65.0" stroke="#1E2238" stroke-width="1.5" stroke-linecap="round"/><text x="34.0" y="77.2" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="700" fill="#1E2238">6</text></g>
+    <text x="49.0" y="69.0" text-anchor="start" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#5A607A">m</text>
+  </g>
+  <rect x="66.0" y="48.0" width="216.0" height="36.0" rx="6" fill="#FFFFFF" stroke="#CBD0E2" stroke-width="1.4"/>
+  <path d="M72.0,48.0 H210.0 V84.0 H72.0 Q66.0,84.0 66.0,78.0 V54.0 Q66.0,48.0 72.0,48.0 Z" fill="url(#m6-1-01-a-c3-hatch)" stroke="#4856B8" stroke-width="1.8"/>
+  <line x1="102.0" y1="48.0" x2="102.0" y2="84.0" stroke="#4856B8" stroke-width="1.4"/>
+  <line x1="138.0" y1="48.0" x2="138.0" y2="84.0" stroke="#4856B8" stroke-width="1.4"/>
+  <line x1="174.0" y1="48.0" x2="174.0" y2="84.0" stroke="#4856B8" stroke-width="1.4"/>
+  <line x1="210.0" y1="48.0" x2="210.0" y2="84.0" stroke="#4856B8" stroke-width="1.4"/>
+  <line x1="246.0" y1="48.0" x2="246.0" y2="84.0" stroke="#9AA2BE" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+  <path d="M83.78,61.50 Q84.00,61.00 84.22,61.50 L85.16,63.60 Q85.38,64.10 85.92,64.16 L88.22,64.40 Q88.76,64.45 88.35,64.82 L86.64,66.36 Q86.23,66.73 86.35,67.26 L86.83,69.51 Q86.94,70.05 86.47,69.77 L84.47,68.62 Q84.00,68.35 83.53,68.62 L81.53,69.77 Q81.06,70.05 81.17,69.51 L81.65,67.26 Q81.77,66.73 81.36,66.36 L79.65,64.82 Q79.24,64.45 79.78,64.40 L82.08,64.16 Q82.62,64.10 82.84,63.60 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M119.78,61.50 Q120.00,61.00 120.22,61.50 L121.16,63.60 Q121.38,64.10 121.92,64.16 L124.22,64.40 Q124.76,64.45 124.35,64.82 L122.64,66.36 Q122.23,66.73 122.35,67.26 L122.83,69.51 Q122.94,70.05 122.47,69.77 L120.47,68.62 Q120.00,68.35 119.53,68.62 L117.53,69.77 Q117.06,70.05 117.17,69.51 L117.65,67.26 Q117.77,66.73 117.36,66.36 L115.65,64.82 Q115.24,64.45 115.78,64.40 L118.08,64.16 Q118.62,64.10 118.84,63.60 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M155.78,61.50 Q156.00,61.00 156.22,61.50 L157.16,63.60 Q157.38,64.10 157.92,64.16 L160.22,64.40 Q160.76,64.45 160.35,64.82 L158.64,66.36 Q158.23,66.73 158.35,67.26 L158.83,69.51 Q158.94,70.05 158.47,69.77 L156.47,68.62 Q156.00,68.35 155.53,68.62 L153.53,69.77 Q153.06,70.05 153.17,69.51 L153.65,67.26 Q153.77,66.73 153.36,66.36 L151.65,64.82 Q151.24,64.45 151.78,64.40 L154.08,64.16 Q154.62,64.10 154.84,63.60 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M191.78,61.50 Q192.00,61.00 192.22,61.50 L193.16,63.60 Q193.38,64.10 193.92,64.16 L196.22,64.40 Q196.76,64.45 196.35,64.82 L194.64,66.36 Q194.23,66.73 194.35,67.26 L194.83,69.51 Q194.94,70.05 194.47,69.77 L192.47,68.62 Q192.00,68.35 191.53,68.62 L189.53,69.77 Q189.06,70.05 189.17,69.51 L189.65,67.26 Q189.77,66.73 189.36,66.36 L187.65,64.82 Q187.24,64.45 187.78,64.40 L190.08,64.16 Q190.62,64.10 190.84,63.60 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <g aria-hidden="true">
+    <path d="M70.0,88.0 L70.0,92.0 L135.0,92.0 L135.0,88.0" fill="none" stroke="#5B6AD0" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M141.0,88.0 L141.0,92.0 L206.0,92.0 L206.0,88.0" fill="none" stroke="#5B6AD0" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="102.0" y="106.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10.5" font-weight="700" fill="#4856B8">2칸 → 1칸</text>
+    <text x="174.0" y="106.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10.5" font-weight="700" fill="#4856B8">2칸 → 1칸</text>
+    <rect x="216" y="91.0" width="88" height="20" rx="10" fill="#FFF6DC" stroke="#D9820B" stroke-width="1"/>
+    <text x="260.0" y="105.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10.8" font-weight="700" fill="#80520A">끝이 딱 같아요</text>
+  </g>
+
+  <g>
+    <g class="frac"><text x="34.0" y="131.8" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="700" fill="#4856B8">2</text><line x1="25.5" y1="135.0" x2="42.5" y2="135.0" stroke="#4856B8" stroke-width="1.5" stroke-linecap="round"/><text x="34.0" y="147.2" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="700" fill="#4856B8">3</text></g>
+    <text x="49.0" y="139.0" text-anchor="start" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#4856B8">m</text>
+  </g>
+  <rect x="66.0" y="118.0" width="216.0" height="36.0" rx="6" fill="#FFFFFF" stroke="#CBD0E2" stroke-width="1.4"/>
+  <path d="M72.0,118.0 H210.0 V154.0 H72.0 Q66.0,154.0 66.0,148.0 V124.0 Q66.0,118.0 72.0,118.0 Z" fill="url(#m6-1-01-a-c3-hatch)" stroke="#4856B8" stroke-width="1.8"/>
+  <line x1="138.0" y1="118.0" x2="138.0" y2="154.0" stroke="#4856B8" stroke-width="1.6"/>
+  <line x1="210.0" y1="118.0" x2="210.0" y2="154.0" stroke="#4856B8" stroke-width="1.8"/>
+  <path d="M101.71,130.14 Q102.00,129.50 102.29,130.14 L103.51,132.88 Q103.80,133.53 104.50,133.60 L107.48,133.92 Q108.18,133.99 107.66,134.46 L105.43,136.47 Q104.91,136.94 105.05,137.63 L105.67,140.57 Q105.82,141.26 105.21,140.91 L102.61,139.41 Q102.00,139.06 101.39,139.41 L98.79,140.91 Q98.18,141.26 98.33,140.57 L98.95,137.63 Q99.09,136.94 98.57,136.47 L96.34,134.46 Q95.82,133.99 96.52,133.92 L99.50,133.60 Q100.20,133.53 100.49,132.88 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M173.71,130.14 Q174.00,129.50 174.29,130.14 L175.51,132.88 Q175.80,133.53 176.50,133.60 L179.48,133.92 Q180.18,133.99 179.66,134.46 L177.43,136.47 Q176.91,136.94 177.05,137.63 L177.67,140.57 Q177.82,141.26 177.21,140.91 L174.61,139.41 Q174.00,139.06 173.39,139.41 L170.79,140.91 Q170.18,141.26 170.33,140.57 L170.95,137.63 Q171.09,136.94 170.57,136.47 L168.34,134.46 Q167.82,133.99 168.52,133.92 L171.50,133.60 Q172.20,133.53 172.49,132.88 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <text x="66.0" y="180.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10.5" font-weight="600" fill="#5A607A">0</text>
+  <text x="210.0" y="182.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11" font-weight="700" fill="#80520A">4/6 = 2/3</text>
+  <text x="282.0" y="180.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10.5" font-weight="600" fill="#5A607A">1 m</text>
+
+  <g id="m6-1-01-a-c3-eq" class="eq-chip">
+    <rect x="48" y="195" width="224" height="36" rx="10" fill="#FFFFFF" stroke="#E4E7F2" stroke-width="1.2"/>
+    <g transform="translate(13.5,0)">
+    <text x="122.0" y="218.0" text-anchor="end" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="15" font-weight="700" fill="#1E2238">4 ÷ 6 =</text>
+    <g class="frac"><text x="142.0" y="209.8" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12.0" font-weight="700" fill="#1E2238">4</text><line x1="134.0" y1="213.0" x2="150.0" y2="213.0" stroke="#1E2238" stroke-width="1.5" stroke-linecap="round"/><text x="142.0" y="224.8" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12.0" font-weight="700" fill="#1E2238">6</text>
+    </g></g>
+    <text x="167.0" y="218.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="15" font-weight="700" fill="#1E2238">=</text>
+    <g class="frac"><text x="192.0" y="209.8" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12.0" font-weight="700" fill="#4856B8">2</text><line x1="184.0" y1="213.0" x2="200.0" y2="213.0" stroke="#4856B8" stroke-width="1.5" stroke-linecap="round"/><text x="192.0" y="224.8" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="12.0" font-weight="700" fill="#4856B8">3</text></g>
+    <text x="208.0" y="218.0" text-anchor="start" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="700" fill="#4856B8">m</text>
+  </g>
+</svg>

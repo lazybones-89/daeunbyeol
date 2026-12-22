@@ -9,7 +9,7 @@ export function changed() {
 }
 export const fresh = () => ({
   schema: 2, stars: 0, legacyStars: 0, firstLessonDay: '', dailyAwards: [], dailySession: null,
-  badges: [], studyDays: [], lessons: {}, wrongNote: [],
+  badges: [], studyDays: [], lessons: {}, lastLessonId: '', wrongNote: [],
   graduated: 0, reviewDay: '', reviewCount: 0, extra: null, result: null,
   settings: { fontSize: 'normal', sound: true }
 });
@@ -23,12 +23,12 @@ export function save(state) {
   } catch { return false; }
 }
 
-export function load(lesson) {
+export function load(lessons) {
   try { snapshot = localStorage.getItem(KEY); }
   catch { return fresh(); } // Keep the current session usable when storage is blocked.
   try {
     if (!snapshot) return fresh();
-    return validate(JSON.parse(snapshot), lesson);
+    return validate(JSON.parse(snapshot), lessons);
   } catch { return null; }
 }
 
@@ -56,23 +56,43 @@ function migrateLegacy(s) {
   if (s.result) Object.assign(s.result, { activity: 'legacy', solo: 0, reward: emptyReward() });
 }
 
-function validate(s, lesson) {
+function validate(s, lessons) {
   if (s.schema === 1) migrateLegacy(s);
-  const known = id => lesson.problems.some(p => p.id === id);
-  const validItem = x => known(x.problemId) && number(x.seed) && x.seed < 1e12;
+  const catalog = lessons instanceof Map ? lessons : new Map([[lessons.id, lessons]]);
+  const owner = new Map();
+  for (const lesson of catalog.values()) {
+    for (const problem of lesson.problems) owner.set(problem.id, lesson.id);
+  }
+  const validItem = x => owner.has(x.problemId) && number(x.seed) && x.seed < 1e12;
+  // DB1과 이전 DB2는 b 한 레슨만 있었다. 목록 순서와 상관없이 당시의
+  // 회차만 보완하고, 새 진도에서 서로 맞지 않는 ID는 그대로 거부한다.
+  const oldId = 'm6-1-01-b';
+  // An older tab can preserve lastLessonId but write a new b session without
+  // lessonId. Only infer ownership if the entire profile still belongs to b.
+  const prior = Object.keys(s.lessons).every(id => id === oldId);
+  if (prior) {
+    const b = s.lessons[oldId];
+    if (!Object.hasOwn(s, 'lastLessonId')) s.lastLessonId = b?.resumeAt || b?.done ? oldId : '';
+    if (s.result && !Object.hasOwn(s.result, 'lessonId')) s.result.lessonId = oldId;
+  }
   const counters = a => [0,2].includes(a.lesson) && [a.eighty,a.perfect,a.daily].every(n => [0,1].includes(n));
   const badges = a => Array.isArray(a) && a.every(b => typeof b === 'string' && noteId.test(b));
   const activity = t => t.mode === 'daily' ? t.activity === 'daily' :
     ['free','legacy'].includes(t.activity) || (t.mode === 'practice' && ['lesson','retry'].includes(t.activity));
-  function session(t, slot) {
+  function session(t, slot, parentId) {
     if (!t) return true;
+    const id = parentId ?? owner.get((slot === 'daily' ? t.items : t.review)?.[0]?.problemId);
+    const lesson = catalog.get(id);
+    if (prior && !Object.hasOwn(t, 'lessonId')) t.lessonId = oldId;
+    if (!lesson || t.lessonId !== id || !Object.hasOwn(s.lessons, id)) return false;
+    const belongs = item => validItem(item) && owner.get(item.problemId) === id;
     const count = t.activity === 'daily' ? 2 : t.activity === 'retry' ? lesson.problems.length : 0;
     if (!(slot === 'extra' ? ['review','wrong'].includes(t.mode) && t.mode === t.stage : t.mode === slot && t.stage !== 'wrong') ||
         !activity(t) || t.completed || typeof t.hintBeforeSubmit !== 'boolean' || typeof t.otherDevice !== 'boolean' ||
-        !Array.isArray(t.items) || t.items.length !== count || !t.items.every(validItem) ||
+        !Array.isArray(t.items) || t.items.length !== count || !t.items.every(belongs) ||
         new Set(t.items.map(q => q.problemId)).size !== count ||
         (count ? !setId(t.setId) || t.stage !== 'practice' : t.setId !== (t.activity === 'lesson' ? 'original' : null)) ||
-        !/^[0-9a-f-]{36}$/i.test(t.id) || !Array.isArray(t.review) || !t.review.every(validItem) ||
+        !/^[0-9a-f-]{36}$/i.test(t.id) || !Array.isArray(t.review) || !t.review.every(belongs) ||
         t.review.length > 2 || ![t.index,t.steps,t.score,t.reviewScore,t.elapsed,t.questionMs].every(number) ||
         !number(t.solo) || t.solo > (slot === 'extra' ? t.reviewScore : t.score) ||
         t.score > (count || lesson.problems.length) || t.reviewScore > t.review.length ||
@@ -80,6 +100,16 @@ function validate(s, lesson) {
         ![0,1,2].includes(t.pad.active) || typeof t.pad.mixed !== 'boolean' ||
         t.pad.values.length !== 3 || !t.pad.values.every(v => typeof v === 'string' && /^\d{0,4}$/.test(v)) ||
         !['','hint','correct','solution'].includes(t.feedback) || typeof t.message !== 'string') return false;
+    if (count) {
+      // 자료가 없는 동안에는 원래 회차를 보관한다. 등록 자료를 읽었다면
+      // 문제 순서와 실제 seed까지 일치하는 세트만 복원한다.
+      const sets = lesson.challenges?.[t.activity];
+      if (sets?.length) {
+        const set = sets.find(x => x.id === t.setId);
+        if (!set || !t.items.every((item, i) => item.problemId === set.items[i].problemId &&
+            item.seed === set.items[i].seed)) return false;
+      }
+    }
     return t.stage === 'practice' ? t.index < (count || lesson.problems.length) :
       t.stage === 'concept' ? t.index < lesson.concept.length :
       t.stage === 'example' ? t.index < lesson.examples.length && t.steps <= lesson.examples[t.index].steps.length :
@@ -94,10 +124,12 @@ function validate(s, lesson) {
       !s.wrongNote.every(n => validItem(n) && [1,2,3].includes(n.box) && [0,1].includes(n.streak) && date(n.nextReview)) ||
       !['normal','large'].includes(s.settings.fontSize) || typeof s.settings.sound !== 'boolean' ||
       !session(s.extra, 'extra') || !s.lessons || typeof s.lessons !== 'object' || Array.isArray(s.lessons) ||
+      !(s.lastLessonId === '' || (catalog.has(s.lastLessonId) && Object.hasOwn(s.lessons, s.lastLessonId))) ||
       Object.entries(s.lessons).some(([id,l]) =>
-        id !== lesson.id || typeof l.done !== 'boolean' || !number(l.best) || !session(l.resumeAt, 'practice') ||
+        !catalog.has(id) || typeof l.done !== 'boolean' || !number(l.best) || !session(l.resumeAt, 'practice', id) ||
         ![0,2,3,4].includes(l.stars) || !number(l.retryCount)) ||
-      (s.result && (!activity(s.result) || !counters(s.result.reward) || !badges(s.result.badges) ||
+      (s.result && (!Object.hasOwn(s.lessons, s.result.lessonId) || !activity(s.result) ||
+        !counters(s.result.reward) || !badges(s.result.badges) ||
         !number(s.result.solo) || s.result.solo > s.result.score || s.result.score > s.result.total ||
         ![s.result.total,s.result.score,s.result.elapsed].every(number) ||
         !['practice','review','wrong','daily'].includes(s.result.mode)))) throw new Error('진도 코드를 확인해 주세요.');
@@ -118,7 +150,7 @@ export async function backup(state) {
   for (const byte of bytes) output += String.fromCharCode(byte);
   return (zip ? 'DB2Z-' : 'DB2-') + btoa(output);
 }
-export async function restore(code, lesson) {
+export async function restore(code, lessons) {
   const match = /^DB[12](Z?)-([a-zA-Z0-9+/=]+)$/.exec(code.trim());
   if (!match || code.length > 100000) throw new Error();
   let bytes = Uint8Array.from(atob(match[2]), x => x.charCodeAt(0));
@@ -134,5 +166,5 @@ export async function restore(code, lesson) {
     }
     bytes = await new Blob(parts).arrayBuffer();
   }
-  return validate(JSON.parse(new TextDecoder().decode(bytes)), lesson);
+  return validate(JSON.parse(new TextDecoder().decode(bytes)), lessons);
 }

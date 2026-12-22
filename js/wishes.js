@@ -24,19 +24,22 @@ export function dailyCard(state, lesson) {
   return step === 'closed' ? `<div class="daily-box soon">${info}</div>` :
     `<button class="daily-box" data-action="daily">${info}${icon('more',19)}</button>`;
 }
-export function openDaily(dialog, state, lesson) {
+export function openDaily(dialog, state, lesson, suggested = lesson) {
   const step = dailyStatus(state, lesson);
   if (step === 'closed') return;
   const label = {ready:'시작하기',done:'연습하기',resume:'이어서 풀기',
-    locked:state.lessons[lesson.id]?.resumeAt?'이어서 풀기':'첫 공부 시작하기'}[step];
+    locked:state.lessons[suggested.id]?.resumeAt?'이어서 풀기':'첫 공부 시작하기'}[step];
   const url = '#/lesson/' + lesson.id;
+  const target = step === 'locked' ? '#/lesson/' + suggested.id : url + '?mode=daily';
+  const firstLook = !state.lessons[lesson.id]?.done && step === 'ready';
   dialog.innerHTML = `<div class="daily-intro">${buddy('cheer',68)}
     <h2 id="dialog-title">오늘의 두 문제</h2>
     <p>${step === 'ready' ? '오늘은 다른 숫자로 두 문제만 풀어 볼까요?' : dailyLines[step]}</p>
+    ${firstLook ? `<p>오늘은 ${escape(lesson.title)} 문제예요.</p><a class="wish-link" href="${url}">개념 먼저 보기</a>` : ''}
     ${step==='ready'?`<div class="wish-tip">${star()} <strong>오늘 모을 수 있는 별 1개</strong>
       <small>힌트를 보고 해결해도 괜찮아요.</small></div>`:''}
     <div class="actions"><button class="btn" type="button">${label?'다음에':'확인'}</button>
-    ${label ? `<a class="btn primary" href="${url}${step==='locked'?'':'?mode=daily'}">${label}</a>` : ''}</div>
+    ${label ? `<a class="btn primary" href="${target}">${label}</a>` : ''}</div>
     ${step==='locked'?`<a class="wish-link" href="${url}?mode=daily&other=1">다른 기기에서 마쳤어요</a>`:''}
     </div>`;
   dialog.querySelector('button').onclick = () => dialog.close();

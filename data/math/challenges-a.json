@@ -1,0 +1,50 @@
+{
+  "lessonId": "m6-1-01-a",
+  "retry": [
+    {
+      "id": "m6-1-01-a-r01",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 통과",
+      "items": [
+        { "problemId": "m6-1-01-a-p1", "seed": 0 },
+        { "problemId": "m6-1-01-a-p2", "seed": 0 },
+        { "problemId": "m6-1-01-a-p3", "seed": 0 },
+        { "problemId": "m6-1-01-a-p4", "seed": 0 },
+        { "problemId": "m6-1-01-a-p5", "seed": 0 }
+      ]
+    },
+    {
+      "id": "m6-1-01-a-r02",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 통과",
+      "items": [
+        { "problemId": "m6-1-01-a-p1", "seed": 1 },
+        { "problemId": "m6-1-01-a-p2", "seed": 1 },
+        { "problemId": "m6-1-01-a-p3", "seed": 1 },
+        { "problemId": "m6-1-01-a-p4", "seed": 1 },
+        { "problemId": "m6-1-01-a-p5", "seed": 1 }
+      ]
+    },
+    {
+      "id": "m6-1-01-a-r03",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 통과",
+      "items": [
+        { "problemId": "m6-1-01-a-p1", "seed": 2 },
+        { "problemId": "m6-1-01-a-p2", "seed": 2 },
+        { "problemId": "m6-1-01-a-p3", "seed": 2 },
+        { "problemId": "m6-1-01-a-p4", "seed": 2 },
+        { "problemId": "m6-1-01-a-p5", "seed": 2 }
+      ]
+    },
+    {
+      "id": "m6-1-01-a-r04",
+      "reviewedBy": "아스트라 작성, 그록봇 검수 통과",
+      "items": [
+        { "problemId": "m6-1-01-a-p1", "seed": 3 },
+        { "problemId": "m6-1-01-a-p2", "seed": 3 },
+        { "problemId": "m6-1-01-a-p3", "seed": 3 },
+        { "problemId": "m6-1-01-a-p4", "seed": 3 },
+        { "problemId": "m6-1-01-a-p5", "seed": 3 }
+      ]
+    }
+  ],
+  "daily": []
+}

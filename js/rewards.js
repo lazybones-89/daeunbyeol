@@ -19,7 +19,7 @@ export function lessonReward(previous, solo, total) {
 }
 
 export const retryAvailable = lesson => Boolean(lesson.challenges?.retry?.length);
-export const dailySet = (lesson, day) => lesson.challenges?.daily?.find(set => set.day === day);
+export const dailySet = (lesson, day) => lesson?.challenges?.daily?.find(set => set.day === day);
 const claimed = (state, set) => state.dailyAwards.some(a => a.day === set.day || a.setId === set.id);
 
 export function dailyStatus(state, lesson, date = rewardDay()) {

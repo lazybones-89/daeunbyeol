@@ -15,7 +15,8 @@
           "title": "분수의 나눗셈",
           "status": "open",
           "lessons": [
-            { "id": "m6-1-01-b", "title": "(분수)÷(자연수)", "file": "lessons/m6-1-01-b.json" }
+            { "id": "m6-1-01-a", "title": "(자연수)÷(자연수)를 분수로", "file": "lessons/m6-1-01-a.json", "challengeFile": "challenges-a.json" },
+            { "id": "m6-1-01-b", "title": "(분수)÷(자연수)", "file": "lessons/m6-1-01-b.json", "challengeFile": "challenges.json" }
           ]
         },
         { "id": "m6-1-02", "no": 2, "title": "각기둥과 각뿔", "status": "soon", "lessons": [] },

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 256" width="100%" role="img" aria-labelledby="m6-1-01-a-c2-title m6-1-01-a-c2-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="m6-1-01-a-c2-title">1 m 리본 두 줄을 셋이 똑같이 나누기</title>
+  <desc id="m6-1-01-a-c2-desc">두 줄에서 한 조각씩 모으면 3분의 2 m예요. 식 2 나누기 3은 3분의 2.</desc>
+  <defs>
+    <pattern id="m6-1-01-a-c2-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#E4E8FF"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#5B6AD0" stroke-width="2.2" stroke-opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="312" height="248" rx="14" fill="#FAFBFD" stroke="#E4E7F2" stroke-width="1.2"/>
+  <g class="dim-bracket" aria-hidden="true">
+    <line x1="72.0" y1="35.0" x2="72.0" y2="27.0" stroke="#9AA2BE" stroke-width="1.3" stroke-linecap="round"/>
+    <line x1="288.0" y1="35.0" x2="288.0" y2="27.0" stroke="#9AA2BE" stroke-width="1.3" stroke-linecap="round"/>
+    <line x1="72.0" y1="30.0" x2="162.0" y2="30.0" stroke="#9AA2BE" stroke-width="1.3"/>
+    <line x1="198.0" y1="30.0" x2="288.0" y2="30.0" stroke="#9AA2BE" stroke-width="1.3"/>
+    <text x="180.0" y="34.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#5A607A">1 m</text>
+  </g>
+
+  <!-- 첫째 줄 -->
+  <text x="62.0" y="65.0" text-anchor="end" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#5A607A">첫째 줄</text>
+  <rect x="72.0" y="46.0" width="216.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#CBD0E2" stroke-width="1.4"/>
+  <path d="M78.0,46.0 H144.0 V76.0 H78.0 Q72.0,76.0 72.0,70.0 V52.0 Q72.0,46.0 78.0,46.0 Z" fill="url(#m6-1-01-a-c2-hatch)" stroke="#4856B8" stroke-width="1.7"/>
+  <line x1="144.0" y1="46.0" x2="144.0" y2="76.0" stroke="#4856B8" stroke-width="1.7"/>
+  <line x1="216.0" y1="46.0" x2="216.0" y2="76.0" stroke="#9AA2BE" stroke-width="1.3" stroke-dasharray="3,2.5"/>
+  <path d="M107.73,55.41 Q108.00,54.80 108.27,55.41 L109.44,58.03 Q109.71,58.64 110.38,58.71 L113.23,59.01 Q113.90,59.08 113.40,59.53 L111.27,61.45 Q110.77,61.90 110.91,62.56 L111.50,65.36 Q111.64,66.02 111.06,65.68 L108.58,64.25 Q108.00,63.91 107.42,64.25 L104.94,65.68 Q104.36,66.02 104.50,65.36 L105.09,62.56 Q105.23,61.90 104.73,61.45 L102.60,59.53 Q102.10,59.08 102.77,59.01 L105.62,58.71 Q106.29,58.64 106.56,58.03 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <!-- 둘째 줄 -->
+  <text x="62.0" y="105.0" text-anchor="end" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#5A607A">둘째 줄</text>
+  <rect x="72.0" y="86.0" width="216.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#CBD0E2" stroke-width="1.4"/>
+  <path d="M78.0,86.0 H144.0 V116.0 H78.0 Q72.0,116.0 72.0,110.0 V92.0 Q72.0,86.0 78.0,86.0 Z" fill="url(#m6-1-01-a-c2-hatch)" stroke="#4856B8" stroke-width="1.7"/>
+  <line x1="144.0" y1="86.0" x2="144.0" y2="116.0" stroke="#4856B8" stroke-width="1.7"/>
+  <line x1="216.0" y1="86.0" x2="216.0" y2="116.0" stroke="#9AA2BE" stroke-width="1.3" stroke-dasharray="3,2.5"/>
+  <path d="M107.73,95.41 Q108.00,94.80 108.27,95.41 L109.44,98.03 Q109.71,98.64 110.38,98.71 L113.23,99.01 Q113.90,99.08 113.40,99.53 L111.27,101.45 Q110.77,101.90 110.91,102.56 L111.50,105.36 Q111.64,106.02 111.06,105.68 L108.58,104.25 Q108.00,103.91 107.42,104.25 L104.94,105.68 Q104.36,106.02 104.50,105.36 L105.09,102.56 Q105.23,101.90 104.73,101.45 L102.60,99.53 Q102.10,99.08 102.77,99.01 L105.62,98.71 Q106.29,98.64 106.56,98.03 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <!-- 모아 보기 화살표: 둘째 줄 1칸 → 아래 1칸, 첫째 줄 1칸 → 아래 2칸 -->
+  <g aria-hidden="true">
+    <path d="M108.0,119.0 L108.0,143.0" fill="none" stroke="#4856B8" stroke-width="1.5" stroke-dasharray="3,2.5"/>
+    <path d="M104.0,139.0 L108.0,145.0 L112.0,139.0" fill="none" stroke="#4856B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M146.0,61.0 Q180.0,61.0 180.0,86.0 L180.0,143.0" fill="none" stroke="#4856B8" stroke-width="1.5" stroke-dasharray="3,2.5"/>
+    <path d="M176.0,139.0 L180.0,145.0 L184.0,139.0" fill="none" stroke="#4856B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="200" y="122" width="102" height="20" rx="10" fill="#FFF6DC" stroke="#D9820B" stroke-width="0.9"/>
+    <text x="251.0" y="136.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10.8" font-weight="700" fill="#80520A">한 조각씩 모으면</text>
+  </g>
+
+  <!-- 모은 결과 (2/3 m) -->
+  <text x="62.0" y="163.0" text-anchor="end" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#4856B8">한 사람</text>
+  <text x="62.0" y="176.0" text-anchor="end" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="10.5" font-weight="600" fill="#5A607A">(2조각)</text>
+  <rect x="72.0" y="148.0" width="216.0" height="34.0" rx="6" fill="#FFFFFF" stroke="#CBD0E2" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <path d="M78.0,148.0 H216.0 V182.0 H78.0 Q72.0,182.0 72.0,176.0 V154.0 Q72.0,148.0 78.0,148.0 Z" fill="url(#m6-1-01-a-c2-hatch)" stroke="#4856B8" stroke-width="1.8"/>
+  <line x1="144.0" y1="148.0" x2="144.0" y2="182.0" stroke="#4856B8" stroke-width="1.6"/>
+  <path d="M107.71,159.14 Q108.00,158.50 108.29,159.14 L109.51,161.88 Q109.80,162.53 110.50,162.60 L113.48,162.92 Q114.18,162.99 113.66,163.46 L111.43,165.47 Q110.91,165.94 111.05,166.63 L111.67,169.57 Q111.82,170.26 111.21,169.91 L108.61,168.41 Q108.00,168.06 107.39,168.41 L104.79,169.91 Q104.18,170.26 104.33,169.57 L104.95,166.63 Q105.09,165.94 104.57,165.47 L102.34,163.46 Q101.82,162.99 102.52,162.92 L105.50,162.60 Q106.20,162.53 106.49,161.88 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M179.71,159.14 Q180.00,158.50 180.29,159.14 L181.51,161.88 Q181.80,162.53 182.50,162.60 L185.48,162.92 Q186.18,162.99 185.66,163.46 L183.43,165.47 Q182.91,165.94 183.05,166.63 L183.67,169.57 Q183.82,170.26 183.21,169.91 L180.61,168.41 Q180.00,168.06 179.39,168.41 L176.79,169.91 Q176.18,170.26 176.33,169.57 L176.95,166.63 Q177.09,165.94 176.57,165.47 L174.34,163.46 Q173.82,162.99 174.52,162.92 L177.50,162.60 Q178.20,162.53 178.49,161.88 Z" fill="#F5B731" stroke="#D9820B" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <path d="M74.0,185.0 L74.0,190.0 L214.0,190.0 L214.0,185.0 M144.0,190.0 L144.0,194.0" fill="none" stroke="#4856B8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="144.0" y="204.0" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#4856B8">1/3 m가 2조각 → 2/3 m</text>
+
+  <g id="m6-1-01-a-c2-eq" class="eq-chip">
+    <rect x="76" y="210" width="168" height="34" rx="10" fill="#FFFFFF" stroke="#E4E7F2" stroke-width="1.2"/>
+    <g transform="translate(24.0,0)">
+    <text x="136.0" y="232.0" text-anchor="end" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="15" font-weight="700" fill="#1E2238">2 ÷ 3 =</text>
+    <g class="frac"><text x="156.0" y="223.8" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#4856B8">2</text><line x1="148.0" y1="227.0" x2="164.0" y2="227.0" stroke="#4856B8" stroke-width="1.5" stroke-linecap="round"/><text x="156.0" y="238.3" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="700" fill="#4856B8">3</text>
+    </g>
+    <text x="172.0" y="232.0" text-anchor="start" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="700" fill="#4856B8">m</text>
+    </g>
+  </g>
+</svg>

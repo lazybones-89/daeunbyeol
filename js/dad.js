@@ -1,6 +1,6 @@
 import { isConfigured, loginDad, getDadEvents, getDadRewards, logoutDad, dadSignedIn, updateDadPassword } from './sync.js';
 import { escape as esc, toast } from './ui.js';
-import { mountRewards } from './dad-rewards.js';
+import { mountRewards, studyTitle } from './dad-rewards.js';
 
 const dayKey = date => date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
 const dayOffset = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
@@ -23,10 +23,19 @@ function reportTime(event) {
   return new Date(device);
 }
 
-// Replay in study order, even when an offline queue arrives out of order.
-// Only a lesson completion (not standalone review) counts toward unit progress.
-export function summarize(events, lesson, now) {
-  const ordered = events.filter(event => event.lesson_id === lesson.id)
+const asLessons = source => source instanceof Map ? source : new Map([[source.id, source]]);
+
+// 레슨을 합친 뒤 한 번만 정렬한다. 공부한 날짜는 공통, 문제와 완료 기록은 소속 레슨별이다.
+export function summarize(events, source, now) {
+  const lessons = asLessons(source);
+  const problems = new Map();
+  for (const lesson of lessons.values()) {
+    lesson.problems.forEach((p, i) => {
+      problems.set(p.id, { ...p, lessonId: lesson.id, no: i + 1, misses: 0 });
+    });
+  }
+  const ordered = events.filter(event => lessons.has(event.lesson_id) &&
+      (event.type !== 'answer' || problems.get(event.problem_id)?.lessonId === event.lesson_id))
     .map(event => ({ ...event, time: reportTime(event) }))
     .filter(event => event.time)
     .sort((a, b) => a.time - b.time);
@@ -34,16 +43,17 @@ export function summarize(events, lesson, now) {
   const sessions = new Map();
   const completed = new Map();
   const started = new Set();
-  const problems = new Map(lesson.problems.map((p, i) => [p.id, { ...p, no: i + 1, misses: 0 }]));
   for (const event of ordered) {
     const { time } = event;
     days.add(dayKey(time));
-    const session = sessions.get(event.session_id) ?? { start: time, phase: event.phase, activity: event.activity };
-    sessions.set(event.session_id, session);
+    const key = event.lesson_id + ':' + event.session_id;
+    const session = sessions.get(key) ?? {
+      lessonId: event.lesson_id, start: time, phase: event.phase, activity: event.activity
+    };
+    sessions.set(key, session);
     session.last = time;
     if (event.type === 'answer') {
       const problem = problems.get(event.problem_id);
-      if (!problem) continue;
       if (!event.correct) problem.misses++;
       problem.correct = event.correct;
       if (event.note_state) problem.state = event.note_state;
@@ -53,7 +63,7 @@ export function summarize(events, lesson, now) {
       if (event.type === 'lesson_complete') session.end = event;
       if (session.phase === 'practice' && session.activity !== 'daily') {
         started.add(event.lesson_id);
-        if (session.end) completed.set(event.lesson_id, session.end);
+        if (event.type === 'lesson_complete') completed.set(event.lesson_id, event);
       }
     }
   }
@@ -96,7 +106,7 @@ function unitProgress(term, data) {
     const percent = lessons.length ? Math.round(done / lessons.length * 100) : 0;
     return `<div class="dad-row">
       <div class="dad-flex"><strong>${Number(unit.no)}. ${esc(unit.title)}</strong>
-        <span>${lessons.length ? percent + '%' : '준비 중'}</span></div>
+        <span>${lessons.length ? `${done}/${lessons.length} · ${percent}%` : '준비 중'}</span></div>
       ${lessons.length ? `<progress aria-label="${Number(unit.no)}단원 진도" value="${percent}" max="100"></progress>` : ''}
       ${lessons.map(lesson => {
         const result = data.completed.get(lesson.id);
@@ -108,10 +118,9 @@ function unitProgress(term, data) {
   }).join('');
 }
 
-function recentRecords(lesson, { recent }) {
-  return recent.slice(0, 8).map(({ start, last, end, phase, activity }) => {
-    const name = activity === 'daily' ? '오늘의 두 문제' : activity === 'retry' ? '만점 다시 도전' :
-      phase === 'review' ? '오늘의 복습' : phase === 'wrong' ? '다시 풀기' : esc(lesson.title);
+function recentRecords(lessons, { recent }) {
+  return recent.slice(0, 8).map(({ start, last, end, phase, activity, lessonId }) => {
+    const name = esc(studyTitle(lessons.get(lessonId).title, activity, phase));
     const to = dayKey(start) === dayKey(last) ? clock(last) : shortDate(last) + ' ' + clock(last);
     return `<div class="dad-row">
       <span>${shortDate(start)} ${clock(start)}${end ? ` ~ ${to} · ${minutes(end.duration_ms)}` : ''}</span>
@@ -120,14 +129,14 @@ function recentRecords(lesson, { recent }) {
   }).join('') || empty('첫 공부를 시작하면 이곳에 표시돼요.');
 }
 
-function frequentTypes({ missed }, unit) {
+function frequentTypes({ missed }, lessons) {
   return missed.map(problem => {
     const solved = problem.state === 'graduated' || (!problem.state && problem.correct);
     const status = solved ? '해결됨' : problem.state ? '복습 중' : '재도전 중';
     return `<div class="dad-row">
       <div class="dad-flex"><strong>${esc(problem.label)}</strong>
         <span class="dad-tag ${solved ? 'is-done' : ''}">${status}</span></div>
-      <span>${esc(unit.title)} · 연습 ${problem.no}번 · ${problem.misses}회</span>
+      <span>${esc(lessons.get(problem.lessonId).title)} · 연습 ${problem.no}번 · ${problem.misses}회</span>
       ${!solved && problem.hints?.length ? `<p class="dad-tip">함께 볼 힌트 · ${esc(problem.hints[0])}</p>` : ''}
     </div>`;
   }).join('') || empty('아직 다시 살펴볼 문제가 없어요.');
@@ -143,8 +152,7 @@ function calendar({ days, now }) {
   }).join('')}</div>`;
 }
 
-function reportHtml(units, lesson, data, termIndex, rewards) {
-  const unit = units.terms.flatMap(t => t.units).find(u => u.lessons.some(l => l.id === lesson.id));
+function reportHtml(units, lessons, data, termIndex, rewards) {
   return `<div data-dad-rewards></div>
     ${summaryCards(data, rewards)}
     <div class="dad-columns">
@@ -155,10 +163,10 @@ function reportHtml(units, lesson, data, termIndex, rewards) {
           </div>
           <div data-units>${unitProgress(units.terms[termIndex], data)}</div>
         </section>
-        <section class="card"><h2>최근 공부 기록</h2>${recentRecords(lesson, data)}</section>
+        <section class="card"><h2>최근 공부 기록</h2>${recentRecords(lessons, data)}</section>
       </div>
       <div>
-        <section class="card"><h2>자주 틀린 유형</h2>${frequentTypes(data, unit)}</section>
+        <section class="card"><h2>자주 틀린 유형</h2>${frequentTypes(data, lessons)}</section>
         <section class="card"><div class="dad-flex"><h2>최근 2주</h2><span class="dad-legend">공부한 날</span></div>
           ${calendar(data)}
         </section>
@@ -229,7 +237,8 @@ export function showRecovery(root, token) {
   };
 }
 
-export function showDad(root, units, lesson, wishes) {
+export function showDad(root, units, source, wishes) {
+  const lessons = asLessons(source);
   let active = true;
   let revision = 0;
   let termIndex = 0;
@@ -300,12 +309,12 @@ export function showDad(root, units, lesson, wishes) {
       })]);
       if (!active || token !== revision) return;
       if (!dadSignedIn()) return loginScreen('다시 로그인해 주세요.');
-      const data = summarize(events, lesson, new Date());
-      content.innerHTML = reportHtml(units, lesson, data, termIndex, rewards);
+      const data = summarize(events, lessons, new Date());
+      content.innerHTML = reportHtml(units, lessons, data, termIndex, rewards);
       root.querySelector('[data-last-sync]').textContent = '마지막 동기화 · 오늘 ' +
         data.now.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
       root.querySelector('.dad-tools').hidden = false;
-      mountRewards(content.querySelector('[data-dad-rewards]'), rewards, wishes, lesson, loadReport, notice, requestId);
+      mountRewards(content.querySelector('[data-dad-rewards]'), rewards, wishes, lessons, loadReport, notice, requestId);
       const terms = content.querySelectorAll('[data-term]');
       terms.forEach((button, index) => {
         button.onclick = () => {

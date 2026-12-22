@@ -65,6 +65,10 @@ svg,img {vertical-align:middle; flex-shrink:0}
 .meta span {color:var(--deep); background:#edf0ff; font-weight:700; padding:3px 11px; border-radius:8px}
 .resume h2 {font-size:var(--title); margin:13px 0 2px; letter-spacing:-.05em}
 .resume p {color:var(--sub); line-height:1.45}
+.resume p,.resume h2 {max-width:68%; text-wrap:pretty}
+.resume p strong {display:block; color:var(--deep); font-size:var(--small); margin:3px 0}
+.load-notice {margin:12px 0; padding:12px}
+.load-notice .btn {margin-top:9px}
 .resume .btn {margin-top:21px}
 .dots {display:flex; gap:6px; align-items:center; justify-content:center}
 .dots i {display:block; background:#dfe3f2; width:8px; height:8px; border-radius:50%}
@@ -122,6 +126,11 @@ svg,img {vertical-align:middle; flex-shrink:0}
 .progress progress::-webkit-progress-value {background:var(--main); border-radius:12px}
 .unit a {font-size:var(--body); min-height:52px; border-top:1px solid var(--line); margin-top:14px; padding-top:6px; gap:3px; font-weight:600}
 .unit a span {margin-left:auto; color:var(--deep); font-size:var(--small)}
+.unit-lesson a {gap:7px; line-height:1.4}
+.unit-lesson a span {flex-shrink:0}
+.unit-lesson a strong {font-weight:650; text-wrap:pretty}
+.unit .unit-retry {margin-top:5px; padding:9px; border:0; min-height:48px; border-radius:10px; background:#eef0ff; color:var(--deep); font-size:var(--small); justify-content:center}
+.page .card .new-content {margin:12px 0; padding:10px 12px; border-radius:10px; background:var(--cream); color:var(--ink)}
 .note-link {justify-content:space-between; gap:10px; background:#f0f2ff}
 .note-link strong {font-size:var(--small); color:var(--deep)}
 .calendar {margin-top:14px; display:grid; grid-template-columns:repeat(7,1fr); gap:6px; text-align:center; font-size:var(--small)}
@@ -259,6 +268,8 @@ dialog textarea {width:100%; min-height:112px; padding:10px; margin-top:12px; bo
 .result-actions {display:grid; gap:12px}
 .result-actions.has-next {grid-template-columns:1fr 1fr}
 .result-actions .primary {grid-column:1/-1}
+.result-actions .onward {grid-column:1/-1; text-wrap:balance}
+.lesson-caption {position:relative; width:fit-content; margin:0 auto 12px; padding:8px 15px; color:var(--deep); font-size:var(--small); font-weight:700; background:#fff; border:1px solid var(--line); border-radius:20px}
 .result-actions.has-next>.btn:not(.primary) {padding-inline:7px; font-size:var(--body)}
 @media (max-width:519px) {
   .home .sky {height:191px; padding:18px 22px 0}

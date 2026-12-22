@@ -28,9 +28,17 @@ export function weekCount(state, date = today()) {
   return state.studyDays.filter(d => d >= monday && d <= date).length;
 }
 
-export function due(state, date = today()) {
+// 독립 복습과 레슨 앞 복습은 같은 대기열을 쓴다. 이미 편성한 문제를
+// 다른 레슨에서 다시 꺼내면 한도가 넘거나 같은 노트가 두 번 졸업할 수 있다.
+export function pausedReview(state) {
+  return state.extra || Object.values(state.lessons).find(p => p.resumeAt?.stage === 'review')?.resumeAt || null;
+}
+
+export function due(state, date = today(), lesson = null) {
+  if (pausedReview(state)) return [];
   const done = state.reviewDay === date ? state.reviewCount : 0;
-  return state.wrongNote.filter(n => n.nextReview <= date)
+  return state.wrongNote.filter(n => n.nextReview <= date &&
+      (!lesson || lesson.problems.some(p => p.id === n.problemId)))
     .sort((a, b) => a.nextReview.localeCompare(b.nextReview)).slice(0, Math.max(0, 2 - done));
 }
 

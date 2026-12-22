@@ -20,7 +20,20 @@ function pizza(count, x) {
 function bar(x,y,w,n,filled,color) {
   return Array.from({length:n}, (_,i) => `<rect x="${x+i*w/n}" y="${y}" width="${w/n-2}" height="30" rx="3" fill="${i<filled?color:'#dde1f5'}"/>`).join('');
 }
-export function model(i) {
+// Keep each supplied SVG in its own image document. The height ends just
+// above its equation chip, since the card renders that equation at text size.
+const ribbons = [
+  [138, '1 m를 셋이 나눠 한 사람은 한 칸을 받아요.'],
+  [208, '두 줄에서 한 조각씩 모으면 2/3 m예요.'],
+  [190, '작은 네 조각과 큰 두 조각의 끝이 같은 곳에 있어요.'],
+  [232, '한 줄을 받고도 2/3 m가 더 있어요.']
+];
+export function model(lessonId, i) {
+  if (lessonId === 'm6-1-01-a') {
+    const [height, alt] = ribbons[i];
+    return `<div class="ribbon-model" style="aspect-ratio:320/${height}">
+      <img src="./assets/m6-1-01-a-c${i+1}.svg" alt="${alt}" draggable="false"></div>`;
+  }
   const arrow = '<path d="M139 65h23m-8-8 8 8-8 8" fill="none" stroke="#7a87de" stroke-width="4" stroke-linecap="round"/>';
   const drawings = [
     pizza(8,70) + arrow + pizza(2,228),

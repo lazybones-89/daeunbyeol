@@ -1,5 +1,5 @@
 import { takeRecoveryToken } from './recovery.js';
-import { loadData } from './data.js';
+import { loadData, recommended, dailyLesson, reviewLesson } from './data.js';
 import { fresh, load, save, backup, restore, changed } from './store.js';
 import { watchSync, lastSync, failedCount, flush, pendingCount, watchWishes, wishHistory, retryWish, flushWishes } from './sync.js';
 import { begin, grade, advance, markStudy } from './study.js';
@@ -46,11 +46,11 @@ function persist() {
 // Other windows may have finished a lesson or imported a backup while this one slept.
 function refreshState() {
   if (!changed()) return false;
-  state = load(data.lesson);
+  state = load(data.lessons);
   if (!state) { location.reload(); return true; }
   if (page === 'dad') return true;
   if (study) {
-    const other = study.mode === 'practice' ? state.lessons[data.lesson.id]?.resumeAt :
+    const other = study.mode === 'practice' ? state.lessons[study.lessonId]?.resumeAt :
       study.mode === 'daily' ? state.dailySession : state.extra;
     if (other?.id !== study.id) {
       study = null;
@@ -80,10 +80,10 @@ function render() {
   if (page === 'dad' && location.hash === '#/dad/recovery') {
     leaveDad = showRecovery(root, takeRecoveryToken());
   }
-  else if (page === 'dad') leaveDad = showDad(root, data.units, data.lesson, data.wishes);
+  else if (page === 'dad') leaveDad = showDad(root, data.units, data.lessons, data.wishes);
   else if (page === 'wishes') root.innerHTML = location.hash === '#/wishes/history' ?
     receiptsPage(data) : wishesPage(data, state, wishFrom);
-  else if (study) root.innerHTML = lessonView(data.lesson, study);
+  else if (study) root.innerHTML = lessonView(data.lessons.get(study.lessonId), study);
   else root.innerHTML = pages[page](data, state, term);
   status();
 }
@@ -92,7 +92,7 @@ function route() {
   if (dialog.open) dialog.close();
   if (leaveDad) { leaveDad(); leaveDad = null; }
   if (study) { tick(); persist(); study = null; }
-  if (changed()) state = load(data.lesson);
+  if (changed()) state = load(data.lessons);
   if (!state) { location.reload(); return; }
   clock = null;
   const [path, search] = location.hash.slice(2).split('?');
@@ -103,14 +103,16 @@ function route() {
     history.replaceState({wishFrom}, '', location.hash);
   }
   page = name;
-  if (page==='lesson' && [data.lesson.id,'6-1-1'].includes(id)) {
+  // Old printed links must still reach the original fraction lesson.
+  const lesson = data.lessons.get(id === '6-1-1' ? 'm6-1-01-b' : id);
+  if (page === 'lesson' && lesson) {
     const params = new URLSearchParams(search);
     let mode = params.get('mode');
     if (!['review','wrong','retry','daily'].includes(mode)) mode = 'practice';
-    const paused = state.lessons[data.lesson.id]?.resumeAt;
+    const paused = state.lessons[lesson.id]?.resumeAt;
     if (mode !== 'daily' && paused?.stage==='review') mode = 'practice';
     if (['review','wrong'].includes(mode) && state.extra) mode = state.extra.mode;
-    study = begin(state,data.lesson,mode,params.get('problem'),params.get('other') === '1');
+    study = begin(state,lesson,mode,params.get('problem'),params.get('other') === '1');
     if (study) {
       clock = document.hidden ? null : performance.now();
       persist();
@@ -120,7 +122,7 @@ function route() {
     page='home';
     history.replaceState(null,'','#/home');
   }
-  document.title = (page==='dad'?'아빠 보기 · ':study?data.unit.title + ' · ':'') + '다은별';
+  document.title = (page==='dad'?'아빠 보기 · ':study?data.lessons.get(study.lessonId).title + ' · ':'') + '다은별';
   render();
   window.scrollTo(0,0);
 }
@@ -185,7 +187,8 @@ function replaceState(next) {
 }
 const actions = {
   sync() { void flush(); void flushWishes(); },
-  daily() { openDaily(dialog, state, data.lesson); },
+  daily() { openDaily(dialog, state, dailyLesson(data), recommended(data, state)); },
+  reload() { location.reload(); },
   share,
   async backup() {
     const code = await backup(state);
@@ -197,7 +200,7 @@ const actions = {
     showModal('진도 불러오기','백업 코드를 붙여 넣어 주세요.',[
       ['코드 확인', async box => {
         try {
-          const next = await restore(box.value, data.lesson);
+          const next = await restore(box.value, data.lessons);
           if (box.isConnected && dialog.open) showModal('진도를 바꿀까요?',
             '이 기기의 진도를 백업으로 바꿔요. 백업의 예상 별은 '+ next.stars +'개예요.',[['불러오기', () => replaceState(next)]]);
         } catch { dialog.querySelector('[role=alert]').textContent = '백업 코드를 다시 확인해 주세요.'; }
@@ -212,12 +215,17 @@ const actions = {
       ])]
     ]);
   },
-  review() { location.hash = '#/lesson/' + data.lesson.id + '?mode=review'; }
+  review() {
+    const lesson = reviewLesson(data, state);
+    if (lesson) location.hash = '#/lesson/' + lesson.id + '?mode=review';
+    else render();
+  }
 };
 
 function studyAction(button) {
   const { action, field, key, choice } = button.dataset;
-  const {lesson,unit} = data;
+  const lesson = data.lessons.get(study.lessonId);
+  const unit = data.unitOf.get(lesson.id);
   tick();
   markStudy(state, study);
   let warning;
@@ -231,13 +239,13 @@ function studyAction(button) {
     if (study.stage==='example') {
       const e = lesson.examples[study.index];
       if (study.steps===e.blankStep && e.choices[choice] !== e.steps[e.blankStep]) {
-        study.message = '÷2는 × 1/2과 같아요. 한 번 더 골라 봐요.';
+        study.message = (study.message ? e.feedback : e.hint) || '÷2는 × 1/2과 같아요. 한 번 더 골라 봐요.';
         persist();
         return render();
       }
       study.message = '';
     }
-    if (advance(state,lesson,study,unit.id)) {
+    if (advance(state,lesson,study,unit.id,unit.lessons)) {
       persist();
       study = null;
       history.replaceState(null,'','#/result');
@@ -268,7 +276,8 @@ function handleClick(event) {
   }
   if (action) return actions[action]();
   if (note) {
-    location.hash = '#/lesson/' + data.lesson.id + '?mode=wrong&problem=' + note;
+    const owner = data.ownerOf.get(note);
+    if (owner) location.hash = '#/lesson/' + owner.id + '?mode=wrong&problem=' + note;
     return;
   }
   if (index !== undefined) term = Number(index);
@@ -313,11 +322,12 @@ function bind() {
 
 async function open() {
   data = await loadData();
-  state = load(data.lesson);
+  state = load(data.lessons);
   if (!state) {
-    root.innerHTML = '<div class="page"><h1>진도를 읽지 못했어요.</h1><p>기존 기록은 그대로 두었어요. 백업 코드를 불러오거나 초기화할 수 있어요.</p><button class="btn primary">백업으로 복구하기</button><button class="reset">이 기기 진도 초기화</button></div>';
+    root.innerHTML = '<div class="page"><h1>진도를 읽지 못했어요.</h1><p>기존 기록은 그대로 두었어요. 백업 코드를 불러오거나 초기화할 수 있어요.</p><button class="btn primary">백업으로 복구하기</button><button class="btn retry-load">다시 열기</button><button class="reset">이 기기 진도 초기화</button></div>';
     root.querySelector('.btn').onclick = actions.import;
     root.querySelector('.reset').onclick = actions.reset;
+    root.querySelector('.retry-load').onclick = () => location.reload();
     return;
   }
   bind();
@@ -328,5 +338,6 @@ async function open() {
 }
 open().catch(err => {
   console.error(err);
-  root.innerHTML = '<div class="page"><h1>다은별을 열지 못했어요.</h1><p>인터넷에 연결한 뒤 새로고침해 주세요.</p></div>';
+  root.innerHTML = '<div class="page"><h1>다은별을 열지 못했어요.</h1><p>진도는 그대로 두었어요. 인터넷에 연결한 뒤 다시 시도해 주세요.</p><button class="btn primary">다시 열기</button></div>';
+  root.querySelector('button').onclick = () => location.reload();
 });
