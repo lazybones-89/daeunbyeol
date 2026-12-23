@@ -9,6 +9,12 @@ const prose = message => escape(message).replace(/(\d+) (\d+\/\d+)/g,'$1&nbsp;$2
   .replace(/(\d) (m|L)/g,'$1&nbsp;$2');
 const hint = message => `<div class="bubble" role="status">${buddy('hint',38)}<span>${prose(message)}</span></div>`;
 
+// 길이와 양을 읽을 때 단위만 다음 줄로 넘어가지 않게 한다.
+function wordMath(text) {
+  return text.split(/((?:\d+ )?\d+\/\d+ [mL]|\d+ [mL])/g)
+    .map((part, i) => i % 2 ? `<span class="measure">${math(part)}</span>` : math(part)).join('');
+}
+
 function concept(lesson, t) {
   const c = lesson.concept[t.index];
   return `<div class="reading">
@@ -18,6 +24,7 @@ function concept(lesson, t) {
       <p>${prose(c.text)}</p>
       <div class="equation">${math(c.equation)}</div>
       ${c.tip ? `<p class="tip">${prose(c.tip)}</p>` : ''}
+      ${c.prompt ? hint(c.prompt) : ''}
     </article>
     <div class="turn">
       <button class="btn" data-action="prev" ${t.index===0?'disabled':''}>이전</button>
@@ -32,7 +39,7 @@ function example(lesson,t) {
   return `<div class="reading">
     <article class="card example">
       <h1>한 줄씩 함께 풀어 봐요</h1>
-      <div class="equation">${math(e.question)}</div>
+      ${e.word ? `<div class="word">${wordMath(e.question)}</div>` : `<div class="equation">${math(e.question)}</div>`}
       ${e.steps.slice(0,t.steps).map((s,i) => `<div class="step"><b>${i+1}</b><span>${math(s)}</span></div>`).join('')}
       ${choose ? hint(t.message || '다음 줄은 뭘까요? 알맞은 식을 골라 봐요.') +
         e.choices.map((s,i) => `<button class="choice" data-choice="${i}">${math(s)}</button>`).join('') : ''}
@@ -43,7 +50,7 @@ function example(lesson,t) {
 }
 
 function question(p) {
-  if (p.params.word) return `<h1 class="word">${math(p.question)}</h1>`;
+  if (p.params.word) return `<h1 class="word">${wordMath(p.question)}</h1>`;
   const expression = p.question.split(/[가-힣]/, 1)[0].trimEnd();
   const instruction = p.question.slice(expression.length).trimStart();
   return `<h1 class="sum"><span>${math(expression)}</span><small>${escape(instruction)}</small></h1>`;

@@ -16,6 +16,10 @@
 .concept {touch-action:pan-y; user-select:none}
 .ribbon-model {overflow:hidden; width:100%; max-width:355px; margin:14px auto; border-radius:14px; background:#fafbfd; border-bottom:1px solid var(--line)}
 .ribbon-model img {display:block; width:100%; height:auto}
+.water-model {display:block; width:100%; max-width:440px; height:auto; margin:14px auto; border-radius:14px}
+.concept:has(.water-model) .bubble {background:#f0f2ff; color:var(--deep)}
+.measure {white-space:nowrap}
+.example .word {margin-top:14px; padding:12px; border-radius:12px; background:#f3f5ff; color:var(--deep)}
 .concept:has(.ribbon-model) p {text-wrap:pretty}
 .concept-title,.turn,.step,.bubble,.equation,.choice {display:flex; align-items:center; gap:10px}
 .concept-title h1,.example h1 {font-size:var(--heading); text-wrap:balance}
@@ -99,6 +103,17 @@
   .word {line-height:1.45}
 }
 @media(max-height:680px) {
+  .reading:has(.water-model) {padding-block:9px; gap:9px}
+  .water-model {margin:7px auto; max-width:288px}
+  .reading .concept:has(.water-model) {padding:12px}
+  .concept:has(.water-model) p {line-height:1.4; text-wrap:pretty}
+  .concept:has(.water-model) .equation {margin-top:5px; padding:2px 0}
+  .concept:has(.water-model) :is(.tip,.bubble) {margin-top:6px; padding:6px 9px; line-height:1.35}
+  .concept:has(.water-model) .bubble img {width:30px; height:30px}
+  .example:has(.word) .step {margin-top:6px; padding:6px 0 2px}
+  .example .word {margin-top:10px; padding:8px}
+  .task .word {line-height:1.35; padding:0}
+  .task .word .fraction {font-size:.93em}
   .reading:has(.ribbon-model) {padding-top:8px; gap:8px}
   .ribbon-model {margin:7px auto; max-width:286px}
   .reading .concept:has(.ribbon-model) {padding:13px}

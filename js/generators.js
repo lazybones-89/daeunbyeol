@@ -71,9 +71,9 @@ export function fracDivNat(params, seed, exclude = '') {
   };
 }
 
-// 자연수 레슨은 검수한 순서를 그대로 쓴다. 0~3은 재도전, 4·5는
+// 자연수와 활용 레슨은 검수한 순서를 그대로 쓴다. 0~3은 재도전, 4·5는
 // 복습 전용이다. 도전 자료가 없는 기기에서도 이 구분은 유지한다.
-const naturalReviews = [4, 5];
+const fixedReviews = [4, 5];
 function naturalPool({ pairs, rule, word }) {
   const invalid = () => { throw new RangeError('자연수 나눗셈의 숫자와 유형을 확인해 주세요.'); };
   if (!Array.isArray(pairs) || pairs.length !== 6 || word !== (rule === 'ribbon')) invalid();
@@ -138,7 +138,35 @@ export function natDivNat(params, seed) {
   };
 }
 
+// 한 몫을 찾는 나눗셈을 기준으로 비교한다. 먼저 덜었다면 남은 양,
+// 처음 양을 되찾는 문제라면 역산에서 나누는 양(한 몫 × 개수)을 쓴다.
+function applicationPool({ variants, rule, word }) {
+  const invalid = () => { throw new RangeError('활용 문제의 수량과 풀이를 확인해 주세요.'); };
+  if (!word || !['share','mixed','before','after','restore'].includes(rule) ||
+      !Array.isArray(variants) || variants.length !== 6) invalid();
+  return variants.map(item => {
+    if (!item.question || !item.solution?.length || !item.hints?.length ||
+        !item.commonMistakes?.length || !item.answer?.value || !['m','L'].includes(item.answer.unit)) invalid();
+    const [x,k,z] = item.amounts;
+    const [a,b=1] = x.split('/').map(Number);
+    const [c,e=1] = z.split('/').map(Number);
+    if (![a,b,c,e,k].every(Number.isSafeInteger) || a<=0 || b<=0 || c<0 || e<=0 || k<=0) invalid();
+    const n = rule === 'before' ? a*e-b*c : rule === 'restore' ? a*k : a;
+    const d = rule === 'before' ? b*e : b;
+    if (!Number.isSafeInteger(n) || !Number.isSafeInteger(d) || n<=0) invalid();
+    const g = gcd(n,d);
+    return { n:n/g, d:d/g, k };
+  });
+}
+
 export function generateReview(problem, seed) {
+  if (problem.generator === 'application') {
+    if (!Number.isSafeInteger(seed) || seed < 0) throw new RangeError('복습 번호를 확인해 주세요.');
+    const { variants } = problem.params;
+    const { amounts, question, answer, solution, hints, commonMistakes } = variants[seed % variants.length];
+    return { ...problem, type:'generated', seed, question, answer, solution, hints, commonMistakes,
+      params: { ...problem.params, amounts } };
+  }
   if (problem.generator === 'natDivNat') return { ...problem, ...natDivNat(problem.params, seed) };
   if (problem.generator !== 'fracDivNat') throw new Error('복습 문제 유형을 확인해 주세요.');
   return { ...problem, ...fracDivNat(problem.params, seed, problem.question) };
@@ -153,9 +181,13 @@ export function registerChallenges(lesson, catalog) {
   const days = new Set();
   const reserved = new Set();
   const key = ({ n, d, k }) => `${n}/${d}÷${k}`;
-  const pools = new Map(lesson.problems.map(p => [p.id, p.generator === 'natDivNat'
-    ? { pool: naturalPool(p.params), reviewOnly: naturalReviews }
-    : { pool: orderedPool(p.params, p.question) }]));
+  const pools = new Map();
+  for (const p of lesson.problems) {
+    if (p.generator === 'fracDivNat') pools.set(p.id, { pool: orderedPool(p.params, p.question) });
+    else if (p.generator === 'natDivNat') pools.set(p.id, { pool: naturalPool(p.params), reviewOnly: fixedReviews });
+    else if (p.generator === 'application') pools.set(p.id, { pool: applicationPool(p.params), reviewOnly: fixedReviews });
+    else invalid();
+  }
   for (const activity of ['retry', 'daily']) {
     for (const set of catalog[activity]) {
       if (typeof set.id !== 'string' || !/^[a-z0-9_-]{1,96}$/.test(set.id) || ids.has(set.id) ||
@@ -194,6 +226,6 @@ export function registerChallenges(lesson, catalog) {
 // 이어서 풀던 복습 문제와 이미 읽었던 힌트가 바뀌지 않는다.
 export function reviewItem(lesson, { problemId, seed }) {
   const allowed = lesson.reviewSeeds?.get(problemId) ??
-    (lesson.problems.find(p => p.id === problemId)?.generator === 'natDivNat' ? naturalReviews : null);
+    (['natDivNat','application'].includes(lesson.problems.find(p => p.id === problemId)?.generator) ? fixedReviews : null);
   return { problemId, seed: allowed ? allowed[seed % allowed.length] : seed };
 }

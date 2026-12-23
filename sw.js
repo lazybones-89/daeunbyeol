@@ -1,6 +1,6 @@
 // Bump the version for new content. Limit cache access to this Pages subdirectory.
 const prefix = 'daeunbyeol:' + self.registration.scope + ':';
-const version = prefix + 'v0.3-r1';
+const version = prefix + 'v0.4-r1';
 const files = [
   'index.html', 'config.js', 'css/style.css', 'css/lesson.css', 'css/dad.css',
   'js/wishes.js', 'js/rewards.js', 'js/dad-rewards.js', 'data/wishes.json', 'data/math/challenges.json',
@@ -8,6 +8,8 @@ const files = [
   'js/josa.js', 'js/keypad.js', 'js/lesson.js', 'js/pages.js', 'js/recovery.js', 'js/review.js', 'js/store.js', 'js/study.js', 'js/sync.js', 'js/ui.js',
   'data/subjects.json', 'data/math/units.json', 'data/math/lessons/m6-1-01-b.json',
   'data/math/lessons/m6-1-01-a.json', 'data/math/challenges-a.json',
+  'data/math/lessons/m6-1-01-c.json', 'data/math/challenges-c.json',
+  'assets/m6-1-01-c-c1.svg','assets/m6-1-01-c-c2.svg','assets/m6-1-01-c-c3.svg','assets/m6-1-01-c-c4.svg',
   'assets/m6-1-01-a-c1.svg','assets/m6-1-01-a-c2.svg','assets/m6-1-01-a-c3.svg','assets/m6-1-01-a-c4.svg',
   'assets/star_default.svg','assets/star_hint.svg','assets/star_cheer.svg','assets/star_celebrate.svg',
   'assets/full.svg','assets/empty.svg','assets/shine.svg','assets/book.svg','assets/sky.svg'

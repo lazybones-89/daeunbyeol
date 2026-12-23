@@ -31,7 +31,7 @@ function catalogWarning(data) {
 
 function addedLesson(unit, s) {
   return s.badges.includes(unit.id + '-done') && done(unit,s) < unit.lessons.length ?
-    '<p class="new-content">공부할 내용이 하나 더 생겼어요. 전에 마친 공부는 그대로예요.</p>' : '';
+    '<p class="new-content">새로 열린 공부가 있어요. 전에 마친 공부는 그대로예요.</p>' : '';
 }
 
 export function home(data, s) {

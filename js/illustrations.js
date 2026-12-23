@@ -28,7 +28,17 @@ const ribbons = [
   [190, '작은 네 조각과 큰 두 조각의 끝이 같은 곳에 있어요.'],
   [232, '한 줄을 받고도 2/3 m가 더 있어요.']
 ];
+const water = [
+  '물 4 L를 다섯 병에 나누니 한 병에 4/5 L씩 들어 있어요.',
+  '컵 하나에 반 리터를 덜고 다섯 병에 7/10 L씩 담았어요.',
+  '병마다 반 리터씩 덜었더니 한 병에 3/10 L가 남았어요.',
+  '다섯 병에 든 물과 컵에 든 물을 합치면 처음의 4 L예요.'
+];
 export function model(lessonId, i) {
+  if (lessonId === 'm6-1-01-c') {
+    return `<img class="water-model" src="./assets/m6-1-01-c-c${i+1}.svg"
+      width="360" height="238" alt="${water[i]}" draggable="false">`;
+  }
   if (lessonId === 'm6-1-01-a') {
     const [height, alt] = ribbons[i];
     return `<div class="ribbon-model" style="aspect-ratio:320/${height}">
