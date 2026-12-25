@@ -1,3 +1,4 @@
+import { validatePrisms } from './prism.js';
 import { registerChallenges } from './generators.js';
 import { rewardDay } from './rewards.js';
 import { pausedReview, due } from './review.js';
@@ -32,6 +33,17 @@ export async function loadData() {
   for (const {unit,ref,lesson,catalog} of entries) {
     if (!ref.id || lesson.id !== ref.id || lessons.has(ref.id) || lesson.title !== ref.title ||
         !lesson.concept.length || !lesson.examples.length || lesson.problems.length !== 5) invalid();
+    if (unit.completionLessonIds) {
+      const ids = unit.completionLessonIds;
+      if (!Array.isArray(ids) || new Set(ids).size !== ids.length ||
+          !ids.every(id => typeof id === 'string' && id.startsWith(unit.id + '-')) ||
+          !unit.lessons.every(l => ids.includes(l.id))) invalid();
+      lesson.completionLessonIds = ids;
+    }
+    if (lesson.id === 'm6-1-02-a') {
+      if (!lesson.completionLessonIds) invalid();
+      validatePrisms(lesson);
+    }
     lessons.set(ref.id, lesson);
     unitOf.set(ref.id, unit);
     for (const p of lesson.problems) {

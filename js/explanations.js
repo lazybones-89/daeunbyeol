@@ -1,3 +1,4 @@
+import { prismSolution } from './prism.js';
 import { equalFractions, gcd, reduce } from './fraction.js';
 import { josa } from './josa.js';
 
@@ -5,6 +6,7 @@ import { josa } from './josa.js';
 // Also check the fractional part of a mixed number as a separate token.
 export function displayHint(problem) {
   const hint = problem.hints[0];
+  if (problem.generator === 'prism') return hint;
   const reveals = [...hint.matchAll(/(?:(\d+) )?(\d+\/\d+)/g)].some(([full, whole, part]) =>
     equalFractions(full, problem.answer.value) || (whole && equalFractions(part, problem.answer.value)));
   if (!reveals) return hint;
@@ -216,6 +218,7 @@ function application({params, seed, answer}, {add, check, y}) {
 
 // Presentation only. Never save the steps, infer operands from prose or reselect a seed.
 export function detailedSolution(problem) {
+  if (problem.generator === 'prism') return prismSolution(problem);
   const {value:y, unit} = problem.answer;
   const suffix = unit ? ' ' + unit : '';
   const mixed = reduce(y,true);

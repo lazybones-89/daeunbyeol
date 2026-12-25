@@ -1,6 +1,6 @@
 import { icon, buddy, heading, syncLabel, star, dots } from './ui.js';
 import { today, shift, weekCount, pausedReview } from './review.js';
-import { badgeNames, earned } from './study.js';
+import { badgeNames, earned, unitFinished } from './study.js';
 import { sticker } from './illustrations.js';
 import { dailyCard, starsCard } from './wishes.js';
 import { retryAvailable, dailyStatus } from './rewards.js';
@@ -20,7 +20,7 @@ const rack = ids => `<div class="badges">${ids.map(id => `<span>${star('shine',2
 const done = (u,s) => u.lessons.filter(l=>s.lessons[l.id]?.done).length;
 function progress(u,s) {
   return `<div class="progress"><progress value="${done(u,s)}" max="${u.lessons.length}" aria-label="${u.title} 진도"></progress>
-    <small>진행 ${done(u,s)}/${u.lessons.length}</small></div>`;
+    <small>${u.completionLessonIds ? '공개 레슨' : '진행'} ${done(u,s)}/${u.lessons.length}</small></div>`;
 }
 
 function catalogWarning(data) {
@@ -83,7 +83,7 @@ export function units(data, s, term) {
     units.terms[term].units.map(u => {
       const title = `<b class="unit-no">${u.no}</b><h2>${u.title}</h2>`;
       return !u.lessons.length ? `<div class="card unit soon">${title}<small>준비 중</small></div>` :
-        `<details class="card unit" open><summary><div>${title}${done(u,s)===u.lessons.length?star('shine',22):''}${icon('down')}</div>${progress(u,s)}</summary>
+        `<details class="card unit" open><summary><div>${title}${unitFinished(s,u.lessons,u.completionLessonIds)?star('shine',22):''}${icon('down')}</div>${progress(u,s)}</summary>
         ${addedLesson(u,s)}
         ${u.lessons.map(l => {
           const p = s.lessons[l.id];

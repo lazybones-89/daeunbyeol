@@ -20,7 +20,13 @@
             { "id": "m6-1-01-c", "title": "분수의 나눗셈 활용 문제", "file": "lessons/m6-1-01-c.json", "challengeFile": "challenges-c.json" }
           ]
         },
-        { "id": "m6-1-02", "no": 2, "title": "각기둥과 각뿔", "status": "soon", "lessons": [] },
+        {
+          "id": "m6-1-02", "no": 2, "title": "각기둥과 각뿔", "status": "open",
+          "completionLessonIds": ["m6-1-02-a", "m6-1-02-b", "m6-1-02-c"],
+          "lessons": [
+            { "id": "m6-1-02-a", "title": "각기둥과 구성 요소", "file": "lessons/m6-1-02-a.json", "challengeFile": "challenges-02-a.json" }
+          ]
+        },
         { "id": "m6-1-03", "no": 3, "title": "소수의 나눗셈", "status": "soon", "lessons": [] },
         { "id": "m6-1-04", "no": 4, "title": "비와 비율", "status": "soon", "lessons": [] },
         { "id": "m6-1-05", "no": 5, "title": "여러 가지 그래프", "status": "soon", "lessons": [] },

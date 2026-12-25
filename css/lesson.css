@@ -247,3 +247,113 @@
   .solution-check {grid-column:2; margin:0}
 }
 
+/* 각기둥. SVG와 입력부는 독립적으로 배치해 힌트를 열어도 숫자 키가 움직이지 않는다. */
+.prism-svg {display:block; width:100%; max-width:312px; height:auto; margin-inline:auto; flex:none}
+.prism-svg text {font-size:15px; letter-spacing:normal}
+.large .prism-svg text {font-size:18px}
+.prism-lesson .prism-switch {
+  display:flex; align-items:center; justify-content:center; gap:6px; margin:4px auto 10px;
+}
+.prism-switch button,.diagram-help {
+  min-height:48px; padding:5px 12px; font-weight:700; border-radius:13px;
+  color:var(--deep); background:var(--paper); border:1px solid #d9def9
+}
+.prism-switch button[aria-pressed=true] {background:var(--deep); border-color:var(--deep); color:white}
+.prism-lesson .concept,.prism-lesson .example {padding:14px 8px}
+.prism-lesson .concept p,.prism-lesson .concept-title {padding-inline:6px}
+.prism-lesson .concept .equation {
+  font-size:var(--body); line-height:1.4; text-align:center; text-wrap:balance;
+  background:#f3f5ff; padding:7px; margin-top:8px
+}
+.prism-lesson .concept .bubble,.prism-lesson .example .bubble {margin-top:8px; padding:8px}
+.prism-lesson .example .word {margin:6px 0; padding:7px}
+.prism-lesson .example .step {padding:5px; margin-top:3px; font-weight:600}
+.prism-lesson .example .choice {min-height:48px; margin-top:6px; display:inline-flex; width:49%}
+.prism-lesson .example .choice + .choice {margin-left:2%}
+.prism-lesson .word,.prism-lesson .solution-top .bubble span {text-wrap:balance}
+.prism-lesson .example .step>span,.prism-lesson .solution-check>div {text-wrap:pretty}
+.prism-lesson .explanation .prism-svg {margin:7px auto}
+.prism-lesson .solution-step>div {text-wrap:pretty}
+.prism-lesson .solution-answer>span {white-space:normal; text-align:center}
+.prism-lesson .solution-check {font-size:var(--body)}
+.prism-lesson .solution-top .bubble {font-size:var(--body)}
+.prism-lesson .prism-solve {padding-top:10px; gap:8px; padding-bottom:max(10px,var(--safe))}
+.prism-solve .task {
+  padding:8px; gap:4px; min-width:0; justify-content:space-evenly;
+  display:flex; flex-direction:column
+}
+.prism-solve .hint-row {gap:4px; flex:none; width:100%; justify-content:space-between; align-self:center}
+.prism-solve .hint-row>span {flex:none; color:var(--deep); font-weight:700; white-space:nowrap}
+.prism-solve .hint-toggle,.diagram-help {
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  white-space:nowrap; padding:4px 10px; min-height:48px; font-size:var(--small)
+}
+.diagram-help {color:var(--sub); background:white; border-color:transparent}
+.prism-solve .word {padding:0; line-height:1.4; text-wrap:pretty; width:100%}
+.prism-controls {display:flex; flex-direction:column; justify-content:center; min-width:0}
+.prism-controls .answer-row {min-height:40px; font-weight:700; line-height:1.25}
+.integer-value,.pick-value {display:flex; gap:9px; align-items:center; color:var(--deep)}
+.integer-value b {
+  display:grid; place-items:center; min-width:82px; height:36px; line-height:1; border-radius:10px;
+  background:#fff; border:2px solid var(--main); font-size:var(--title); font-variant-numeric:tabular-nums
+}
+.integer-value b:empty::before {content:""; height:22px; width:2px; background:var(--main)}
+.pick-value {font-size:var(--body)}
+.prism-controls .feedback {display:grid; place-items:center; min-height:58px; line-height:1.35; font-size:var(--body)}
+.prism-controls .input-warning:not(:empty)+#problem-hint {display:none}
+.prism-controls .hint-bubble {
+  padding:5px 8px; margin:0; line-height:1.35; font-size:var(--body); gap:6px
+}
+.prism-controls .hint-bubble span {min-width:0}
+.prism-controls .integer-pad,.pick-pad {
+  --key:clamp(48px,calc(12dvh - 29px),66px); --key-gap:clamp(4px,calc(4dvh - 22px),9px);
+  position:static; display:grid; gap:var(--key-gap); padding:0; margin:0; background:none; box-shadow:none;
+  grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(4,var(--key))
+}
+.integer-pad [data-key=submit] {grid-area:auto; flex-direction:row}
+.integer-pad [data-key=del] {font-size:var(--body)}
+.pick-pad {grid-template-columns:minmax(0,1fr); grid-template-rows:auto var(--key)}
+.pick-grid {display:grid; gap:var(--key-gap); grid-template-rows:repeat(3,var(--key))}
+.pick-grid.four {
+  grid-template-columns:1fr 1fr; grid-template-rows:repeat(2,1fr);
+  min-height:calc(3 * var(--key) + 2 * var(--key-gap))
+}
+.pick-pad button {
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  color:var(--ink); background:white; min-width:48px; min-height:48px;
+  font-size:var(--btn); font-weight:700; border:2px solid #dfe3f3; border-radius:12px
+}
+.pick-pad [aria-checked=true] {background:#eef0ff; border-color:var(--deep); color:var(--deep)}
+.pick-pad [data-key=submit],.integer-pad [data-key=submit] {
+  background:var(--deep); color:white; border-color:var(--deep); box-shadow:0 2px 0 #363e90
+}
+@media (max-height:700px) and (max-width:767px) {
+  .prism-lesson .reading {padding-block:8px max(10px,var(--safe)); gap:10px}
+  .prism-lesson .reading .card {padding:9px 7px}
+  .prism-lesson .lesson-bar {min-height:48px}
+  .prism-lesson .reading .example .word {padding:4px; margin:4px 0; line-height:1.33}
+  .prism-lesson .reading .example .step {padding:3px; margin-top:1px; line-height:1.35}
+  .prism-lesson .reading .example .bubble {margin-top:5px; padding:5px 8px; line-height:1.35}
+  .prism-lesson .track,.prism-lesson .track span {height:4px}
+  .prism-lesson .prism-solve {padding-top:4px; padding-bottom:max(8px,var(--safe)); gap:4px}
+  .prism-solve .task {padding:2px 6px; gap:0}
+  .prism-solve .task .word {line-height:26px; padding:0; text-wrap:balance}
+  .prism-controls .answer-row {min-height:36px}
+  .prism-controls .feedback {min-height:52px; line-height:26px}
+  .prism-controls .hint-bubble {font-size:var(--body); padding:1px 6px; gap:5px; line-height:21px; text-wrap:balance}
+  .prism-controls .hint-bubble img {width:26px; height:26px}
+}
+@media (min-width:768px) and (orientation:landscape) {
+  .prism-lesson .prism-solve {gap:0; padding:18px 0; grid-template-columns:55% 45%; align-items:stretch}
+  .prism-solve .task {padding:12px 18px 20px; gap:16px; margin-right:20px}
+  .prism-solve .prism-svg {max-width:480px}
+  .prism-solve .word {font-size:var(--heading); text-wrap:balance}
+  .prism-controls .integer-pad,.pick-pad {--key:clamp(56px,10dvh,80px); --key-gap:9px}
+  .prism-controls .feedback {min-height:78px}
+  .prism-controls .answer-row {min-height:52px}
+  .integer-value b {height:48px; min-width:120px}
+  .prism-lesson:has(.concept,.example) {max-width:880px}
+  .prism-lesson .concept,.prism-lesson .example {padding:18px 30px}
+  .prism-lesson .example .step {padding:4px}
+}
+

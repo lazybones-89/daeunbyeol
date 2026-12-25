@@ -1,7 +1,8 @@
 // Bump the version for new content. Limit cache access to this Pages subdirectory.
 const prefix = 'daeunbyeol:' + self.registration.scope + ':';
-const version = prefix + 'v0.6-r1';
+const version = prefix + 'v0.7-r1';
 const files = [
+  'js/prism.js', 'js/prism-svg.js', 'data/math/lessons/m6-1-02-a.json', 'data/math/challenges-02-a.json',
   'css/tutor.css', 'js/tutor.js', 'js/tutor-intent.js', 'js/tutor-safety.js',
   'data/math/tutor/steps.json', 'data/math/tutor/cards.json',
   'index.html', 'config.js', 'css/style.css', 'css/lesson.css', 'css/dad.css',

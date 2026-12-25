@@ -3,10 +3,12 @@ import { loadData, recommended, dailyLesson, reviewLesson } from './data.js';
 import { fresh, load, save, backup, restore, changed } from './store.js';
 import { watchSync, lastSync, failedCount, flush, pendingCount, watchWishes, wishHistory, retryWish, flushWishes } from './sync.js';
 import { begin, grade, advance, markStudy, toggleHint, currentProblem } from './study.js';
-import { press } from './keypad.js';
+import { press, pressNatural } from './keypad.js';
+import { model } from './illustrations.js';
+import { prismDescription } from './prism-svg.js';
 import { lessonView, canTutor } from './lesson.js';
 import { openTutor, closeTutor, tutorActive } from './tutor.js';
-import { icon, chime, toast } from './ui.js';
+import { icon, chime, toast, escape } from './ui.js';
 import { home, units, settings, result, wrong, records, summary, menu } from './pages.js';
 import { showDad, showRecovery } from './dad.js';
 
@@ -75,6 +77,13 @@ function tick() {
   clock = now;
 }
 
+// 아빠 리포트의 분모는 현재 공개한 레슨 수다. 공용 단원명과 저장된 제목은 유지한다.
+function reportUnits({terms}) {
+  return {terms:terms.map(term => ({...term, units:term.units.map(u =>
+    u.completionLessonIds?.some(id => !u.lessons.some(l => l.id === id)) ?
+      {...u, title:u.title + ' (공개 레슨 기준)'} : u)}))};
+}
+
 function render() {
   document.documentElement.classList.toggle('large', state.settings.fontSize==='large' && page!=='dad');
   tabs.hidden = ['lesson','dad','result','wishes'].includes(page);
@@ -82,7 +91,7 @@ function render() {
   if (page === 'dad' && location.hash === '#/dad/recovery') {
     leaveDad = showRecovery(root, takeRecoveryToken());
   }
-  else if (page === 'dad') leaveDad = showDad(root, data.units, data.lessons, data.wishes);
+  else if (page === 'dad') leaveDad = showDad(root, reportUnits(data.units), data.lessons, data.wishes);
   else if (page === 'wishes') root.innerHTML = location.hash === '#/wishes/history' ?
     receiptsPage(data) : wishesPage(data, state, wishFrom);
   else if (study) root.innerHTML = lessonView(data.lessons.get(study.lessonId), study);
@@ -227,21 +236,40 @@ const actions = {
 };
 
 function studyAction(button) {
-  const { action, field, key, choice } = button.dataset;
+  if (!root.contains(button) || dialog.open) return;
+  const { action, field, key, choice, option, view } = button.dataset;
   const lesson = data.lessons.get(study.lessonId);
   const unit = data.unitOf.get(lesson.id);
+  if (view !== undefined && study.stage === 'concept') {
+    const demo = button.closest('.prism-demo');
+    if (demo) {
+      demo.outerHTML = model(lesson.id, study.index, view === '1');
+      root.querySelector('.prism-switch [aria-pressed="true"]')?.focus({preventScroll:true});
+    }
+    return;
+  }
+  const prism = lesson.id === 'm6-1-02-a';
+  const p = prism && ['practice','review','wrong'].includes(study.stage) ? currentProblem(lesson,study) : null;
+  if (action === 'describe' && p) {
+    showModal('그림 설명', escape(prismDescription(p.figure)), []);
+    return;
+  }
+  if (option !== undefined && (!p?.options?.some(o => o.id === option) || canTutor(study))) return;
+  if (p && key && key !== 'submit' && (p.answer.kind !== 'natural' || !/^(?:\d|del)$/.test(key))) return;
   tick();
-  markStudy(state, study);
+  if (!prism) markStudy(state, study);
   let warning;
   if (action === 'hint') {
     if (!toggleHint(study)) return;
-    warning = root.querySelector('.input-warning')?.textContent;
+    if (!prism) warning = root.querySelector('.input-warning')?.textContent;
   }
+  else if (option !== undefined) study.optionId = option;
   else if (field !== undefined) study.pad.active = Number(field);
   else if (key === 'submit') {
     warning = grade(state,lesson,study);
     if (study.feedback === 'correct' && state.settings.sound) chime();
-  } else if (key) press(study.pad,key);
+  } else if (p && key) warning = pressNatural(study.pad,key);
+  else if (key) press(study.pad,key);
   else if (action==='prev' && study.stage==='concept' && study.index > 0) study.index--;
   else if (action==='next' || choice!==undefined) {
     if (study.stage==='example') {
@@ -253,7 +281,8 @@ function studyAction(button) {
       }
       study.message = '';
     }
-    if (advance(state,lesson,study,unit.id,unit.lessons)) {
+    if (prism) markStudy(state,study);
+    if (advance(state,lesson,study,unit.id,unit.lessons,unit.completionLessonIds)) {
       persist();
       study = null;
       history.replaceState(null,'','#/result');
@@ -262,10 +291,13 @@ function studyAction(button) {
     }
     window.scrollTo(0,0);
   }
+  if (prism && !warning && action !== 'next' && choice === undefined) markStudy(state,study);
   persist();
   render();
   const box = root.querySelector('.input-warning');
   if (warning && box) box.textContent = warning;
+  if (option !== undefined) root.querySelector('[data-option][aria-checked="true"]')?.focus({preventScroll:true});
+  if (p && key && (key !== 'submit' || warning)) root.querySelector(`[data-key="${key}"]`)?.focus({preventScroll:true});
   if (action === 'hint') {
     root.querySelector('[data-action="hint"]')?.focus({ preventScroll:true });
   } else if (key === 'submit' && !warning) {
@@ -325,9 +357,17 @@ function bind() {
     if (!refreshState() && study && !document.hidden && !tutorActive() && clock == null) clock = performance.now();
   });
   root.addEventListener('click',handleClick);
+  root.addEventListener('keydown', e => {
+    if (!e.target.matches('[data-option]') || !study || tutorActive()) return;
+    const step = {ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const group = [...root.querySelectorAll('[data-option]')];
+    group[(group.indexOf(e.target) + step + group.length) % group.length].click();
+  });
   let start;
   root.addEventListener('touchstart', e => {
-    start = e.target.closest('[data-swipe]') ? e.touches[0] : null;
+    start = !e.target.closest('button') && e.target.closest('[data-swipe]') ? e.touches[0] : null;
   }, {passive:true});
   root.addEventListener('touchend', e => {
     if (!start || study?.stage!=='concept') return;

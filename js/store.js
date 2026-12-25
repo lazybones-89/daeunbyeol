@@ -1,3 +1,4 @@
+import { prismSession } from './prism.js';
 import { day } from './review.js';
 import { emptyReward } from './rewards.js';
 
@@ -118,6 +119,7 @@ function validate(s, lessons) {
             item.seed === set.items[i].seed)) return false;
       }
     }
+    if (lesson.problems[0]?.generator === 'prism' && !prismSession(lesson, t)) return false;
     return t.stage === 'practice' ? t.index < (count || lesson.problems.length) :
       t.stage === 'concept' ? t.index < lesson.concept.length :
       t.stage === 'example' ? t.index < lesson.examples.length && t.steps <= lesson.examples[t.index].steps.length :

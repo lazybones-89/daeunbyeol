@@ -1,3 +1,5 @@
+import { prismSvg } from './prism-svg.js';
+
 // Small subject stickers and fraction models. All artwork is local.
 const stickers = {
   math: `<g transform="rotate(-12 32 31)"><rect x="12" y="8" width="36" height="46" rx="7" fill="#5665c9"/><rect x="12" y="5" width="36" height="46" rx="7" fill="#8696fa"/>
@@ -34,7 +36,17 @@ const water = [
   '병마다 반 리터씩 덜었더니 한 병에 3/10 L가 남았어요.',
   '다섯 병에 든 물과 컵에 든 물을 합치면 처음의 4 L예요.'
 ];
-export function model(lessonId, i) {
+export function model(lessonId, i, alternate = false) {
+  if (lessonId === 'm6-1-02-a') {
+    const modes = i === 0 ? ['세워 보기','눕혀 보기'] : i === 3 ? ['점 보기','선 보기'] : null;
+    const figure = prismSvg(null, {concept:i+1, alternate});
+    if (!modes) return figure;
+    return `<div class="prism-demo">
+      <div aria-live="polite">${figure}</div>
+      <div class="prism-switch" role="group" aria-label="그림 바꿔 보기">
+        ${modes.map((label,j) => `<button type="button" data-view="${j}" aria-pressed="${Boolean(j) === alternate}">${label}</button>`).join('')}
+      </div></div>`;
+  }
   if (lessonId === 'm6-1-01-c') {
     return `<img class="water-model" src="./assets/m6-1-01-c-c${i+1}.svg"
       width="360" height="238" alt="${water[i]}" draggable="false">`;

@@ -2,13 +2,18 @@ import { buddy, dots, escape, icon, math, star, syncLabel } from './ui.js';
 import { detailedSolution, displayHint } from './explanations.js';
 import { model } from './illustrations.js';
 import { currentProblem } from './study.js';
-import { fields, keypad } from './keypad.js';
+import { fields, keypad, prismField, prismPad } from './keypad.js';
+import { prismSvg } from './prism-svg.js';
 
 const names = { concept:'개념', example:'예제', practice:'연습', review:'복습', wrong:'다시 풀기' };
 const next = text => `<button class="btn primary" data-action="next">${text} ${icon('arrow')}</button>`;
 const prose = message => escape(message).replace(/(\d+) (\d+\/\d+)/g,'$1&nbsp;$2')
-  .replace(/(\d) (m|L)/g,'$1&nbsp;$2');
+  .replace(/(\d) (cm|m|L)/g,'$1&nbsp;$2');
 const hint = message => `<div class="bubble" role="status">${buddy('hint',38)}<span>${prose(message)}</span></div>`;
+
+// 도형 풀이 속 짧은 계산은 등호나 숫자 한 개만 다음 줄에 남지 않게 묶는다.
+const prismText = text => prose(text).replace(/\d+(?: [−+÷×=] \d+)+/g,
+  sum => `<span class="measure">${sum}</span>`);
 
 // 길이와 양을 읽을 때 단위만 다음 줄로 넘어가지 않게 한다.
 function wordMath(text) {
@@ -36,14 +41,17 @@ function concept(lesson, t) {
 
 function example(lesson,t) {
   const e = lesson.examples[t.index];
+  const prism = lesson.id === 'm6-1-02-a';
   const choose = e.blankStep === t.steps;
   return `<div class="reading">
     <article class="card example">
       <h1>한 줄씩 함께 풀어 봐요</h1>
       ${e.word ? `<div class="word">${wordMath(e.question)}</div>` : `<div class="equation">${math(e.question)}</div>`}
-      ${e.steps.slice(0,t.steps).map((s,i) => `<div class="step"><b>${i+1}</b><span>${math(s)}</span></div>`).join('')}
-      ${choose ? hint(t.message || '다음 줄은 뭘까요? 알맞은 식을 골라 봐요.') +
+      ${prism ? prismSvg(null,{example:t.index+1, steps:t.steps}) : ''}
+      ${e.steps.slice(0,t.steps).map((s,i) => `<div class="step"><b>${i+1}</b><span>${prism ? prismText(s) : math(s)}</span></div>`).join('')}
+      ${choose ? hint(t.message || e.prompt || '다음 줄은 뭘까요? 알맞은 식을 골라 봐요.') +
         e.choices.map((s,i) => `<button class="choice" data-choice="${i}">${math(s)}</button>`).join('') : ''}
+      ${prism && t.steps === e.steps.length ? `<div class="solution-check"><b>확인</b><div>${prismText(e.check)}</div></div>` : ''}
     </article>
     ${choose ? '' : next(t.steps !== e.steps.length ? '다음 풀이 보기' :
       t.index + 1 < lesson.examples.length ? '다음 예제로' : '연습 시작하기')}
@@ -51,6 +59,7 @@ function example(lesson,t) {
 }
 
 function question(p) {
+  if (p.generator === 'prism') return `<h1 class="word">${prose(p.question)}</h1>`;
   if (p.params.word) return `<h1 class="word">${wordMath(p.question)}</h1>`;
   const expression = p.question.split(/[가-힣]/, 1)[0].trimEnd();
   const instruction = p.question.slice(expression.length).trimStart();
@@ -71,12 +80,14 @@ export function canTutor(t) {
 function explanation(p, t) {
   const right = t.feedback === 'correct';
   const {steps, answer, check} = detailedSolution(p);
-  const line = ([text,eq]) => `<div><p>${prose(text)}</p>${eq ?
+  const renderText = p.generator === 'prism' ? prismText : prose;
+  const line = ([text,eq]) => `<div><p>${renderText(text)}</p>${eq ?
     `<div class="work" role="math" aria-label="${escape(eq)}">${formula(eq)}</div>` : ''}</div>`;
   return `<div class="reading explanation">
     <article class="card detailed-solution">
       <header class="solution-top">
         ${question(p)}
+        ${p.generator === 'prism' ? prismSvg(p.figure) : ''}
         <div class="bubble ${right?'good':''}" role="status">${buddy(right?'cheer':'hint',42)}
           <span>${prose(t.message)}</span></div>
       </header>
@@ -94,9 +105,39 @@ function explanation(p, t) {
   </div>`;
 }
 
+function prismExercise(p, t) {
+  const open = t.feedback === 'hint';
+  const label = open ? '힌트 접기' : t.hintBeforeSubmit ? '힌트 다시 보기' : '힌트 보기';
+  const reminder = t.attempt === 2 ? '<span class="retry-note">다시 한번 생각해 볼까요?</span>' :
+    t.index === 0 && !t.hintBeforeSubmit ? '처음에 힌트 없이 맞히면 혼자 해결!' : '';
+  return `<div class="solve prism-solve">
+    <article class="card task question-card">
+      <div class="hint-row">
+        <button type="button" class="diagram-help" data-action="describe" aria-haspopup="dialog">${icon('book',18)} 그림 설명</button>
+        <span id="hint-status">${t.hintBeforeSubmit ? '✓ 힌트 봄' : ''}</span>
+        <button class="hint-toggle" data-action="hint" aria-expanded="${open}" aria-controls="problem-hint"
+          aria-describedby="${open ? 'problem-hint' : 'hint-status'}">${icon(open?'close':'info',18)} ${label}</button>
+      </div>
+      ${question(p)}
+      ${prismSvg(p.figure)}
+    </article>
+    <section class="prism-controls">
+      <div class="answer-row">${prismField(p,t)}</div>
+      <div class="feedback">
+        <div class="input-warning" role="alert"></div>
+        <div id="problem-hint" role="status">${open ?
+          `<div class="bubble hint-bubble">${buddy('hint',30)}<span>${prose(displayHint(p))}</span></div>` :
+          reminder}</div>
+      </div>
+      ${prismPad(p,t)}
+    </section>
+  </div>`;
+}
+
 function exercise(lesson,t) {
   const p = currentProblem(lesson,t);
   if (t.feedback === 'correct' || t.feedback === 'solution') return explanation(p,t);
+  if (p.generator === 'prism') return prismExercise(p,t);
   const open = t.feedback === 'hint';
   const label = open ? '힌트 접기' : t.hintBeforeSubmit ? '힌트 다시 보기' : '힌트 보기';
   const retry = t.attempt === 2;
@@ -134,7 +175,7 @@ export function lessonView(lesson,t) {
     review:t.review.length,wrong:t.review.length}[t.stage];
   const percent = 100*(t.index+1)/count;
   const body = t.stage==='concept'?concept(lesson,t):t.stage==='example'?example(lesson,t):exercise(lesson,t);
-  return `<div class="lesson">
+  return `<div class="lesson${lesson.id === 'm6-1-02-a' ? ' prism-lesson' : ''}">
     <div class="lesson-head">
       <div class="lesson-bar"><a href="#/${t.mode==='wrong'?'wrong':'home'}" aria-label="나가기">${icon('close',26)}</a>
         <strong>${t.mode==='daily'?'오늘':names[t.stage]} &nbsp;${t.index+1}/${count}</strong>${syncLabel()}</div>

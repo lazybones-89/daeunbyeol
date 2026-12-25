@@ -1,3 +1,4 @@
+import { prismGrade } from './prism.js';
 import { today, weekCount, due, pausedReview, updateNote } from './review.js';
 import { checkAnswer } from './fraction.js';
 import { generateReview, reviewItem } from './generators.js';
@@ -6,7 +7,7 @@ import { awardCompletion, dailySet, dailyStatus, retryAvailable, rewardDay } fro
 export { earned } from './rewards.js';
 
 export const badgeNames = {
-  'first-lesson': '첫 공부', 'm6-1-01-done': '분수의 나눗셈', 'three-days': '한 주에 3일', 'ten-solved': '10문제 졸업'
+  'first-lesson': '첫 공부', 'm6-1-01-done': '분수의 나눗셈', 'm6-1-02-done': '각기둥과 각뿔', 'three-days': '한 주에 3일', 'ten-solved': '10문제 졸업'
 };
 const freshPad = () => ({ mixed: false, active: 1, values: ['', '', ''] });
 
@@ -23,6 +24,7 @@ export function markStudy(state, t) {
 }
 
 function enter(t, stage, index = 0) {
+  delete t.optionId;
   Object.assign(t, { stage, index, steps: 0, pad: freshPad(), questionMs: 0,
     message: '', feedback: '', attempt: 1, hintBeforeSubmit: false });
 }
@@ -116,17 +118,22 @@ export function toggleHint(t) {
   return true;
 }
 
+function gradeFraction(p, t) {
+  const [whole, n, d] = t.pad.values;
+  const input = (t.pad.mixed && whole ? whole + ' ' : '') + n + '/' + d;
+  const result = checkAnswer(input, p);
+  if (!result.valid) {
+    t.pad.active = !n ? 1 : 2;
+    if (d && Number(d) === 0) t.pad.values[2] = '';
+  }
+  return result;
+}
+
 export function grade(state, lesson, t) {
   if (!acceptingAnswer(t)) return;
   const p = currentProblem(lesson, t);
-  const [whole, n, d] = t.pad.values;
-  const input = (t.pad.mixed && whole ? whole + ' ' : '') + n + '/' + d;
-  const {valid, correct, message} = checkAnswer(input, p);
-  if (!valid) {
-    t.pad.active = !n ? 1 : 2;
-    if (d && Number(d) === 0) t.pad.values[2] = '';
-    return message;
-  }
+  const {valid, correct, message} = p.generator === 'prism' ? prismGrade(p, t) : gradeFraction(p, t);
+  if (!valid) return message;
 
   const {attempt} = t;
   const review = t.stage !== 'practice';
@@ -136,6 +143,7 @@ export function grade(state, lesson, t) {
     t.feedback = '';
     t.attempt = 2;
     t.pad = freshPad();
+    delete t.optionId;
   } else {
     note_state = updateNote(state, p.id, review, correct, attempt);
     if (correct) {
@@ -164,7 +172,12 @@ export function grade(state, lesson, t) {
   t.questionMs = 0;
 }
 
-export function advance(state, lesson, t, unitId, unitLessons = [lesson]) {
+export function unitFinished(state, lessons, required) {
+  const ids = required ?? lessons.map(ref => ref.id);
+  return ids.length > 0 && ids.every(id => lessons.some(ref => ref.id === id) && state.lessons[id]?.done);
+}
+
+export function advance(state, lesson, t, unitId, unitLessons = [lesson], required = lesson.completionLessonIds) {
   if (t.completed) return;
   const {stage, index} = t;
   if (stage === 'concept') {
@@ -195,7 +208,7 @@ export function advance(state, lesson, t, unitId, unitLessons = [lesson]) {
     const progress = state.lessons[lesson.id];
     Object.assign(progress, { done: true, best: Math.max(score,progress.best), last: score, resumeAt: null });
     badge(state, t, 'first-lesson');
-    if (unitLessons.every(ref => state.lessons[ref.id]?.done)) badge(state, t, unitId + '-done');
+    if (unitFinished(state, unitLessons, required)) badge(state, t, unitId + '-done');
   } else if (t.mode === 'daily') state.dailySession = null;
   else state.extra = null;
   state.result = { lessonId: lesson.id, mode: t.mode, activity: t.activity, score, solo: t.solo, total, reward,

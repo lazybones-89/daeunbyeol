@@ -1,4 +1,4 @@
-import { icon } from './ui.js';
+import { escape, icon } from './ui.js';
 
 const labels = ['자연수','분자','분모'];
 export function fields(pad, unit = '') {
@@ -30,5 +30,46 @@ export function press(pad, key) {
     pad.values[pad.active] = pad.values[pad.active].slice(0, -1);
   } else if (/^\d$/.test(key) && pad.values[pad.active].length < 4) {
     pad.values[pad.active] += key;
+  }
+}
+
+const circled = '①②③④';
+
+export function prismField(p,t) {
+  if (p.answer.kind === 'choice') {
+    const i = p.options.findIndex(o => o.id === t.optionId);
+    return `<output class="pick-value" aria-live="polite">${i < 0 ? '보기 선택' : circled[i] + ' 선택'}</output>`;
+  }
+  return `<output class="integer-value" aria-label="입력한 답" aria-live="polite">
+    <b>${escape(t.pad.values[1])}</b> ${escape(p.answer.unit)}</output>`;
+}
+
+export function prismPad(p,t) {
+  const submit = `<button data-key="submit">확인 ${icon('check',21)}</button>`;
+  if (p.answer.kind === 'choice') {
+    const items = p.options.map(({id,label},i) => {
+      const selected = id === t.optionId;
+      return `<button type="button" role="radio" aria-checked="${selected}" data-option="${id}"
+        tabindex="${selected || (!t.optionId && i === 0) ? 0 : -1}">
+        <span>${circled[i]} ${escape(label)}</span>${selected ? icon('check',21) : ''}</button>`;
+    });
+    return `<section class="pick-pad">
+      <div role="radiogroup" aria-label="보기" class="pick-grid ${items.length === 4 ? 'four' : ''}">${items.join('')}</div>
+      ${submit}</section>`;
+  }
+  const digit = n => `<button data-key="${n}">${n}</button>`;
+  return `<section aria-label="숫자 패드" class="pad integer-pad">
+    ${[1,2,3,4,5,6,7,8,9].map(digit).join('')}
+    <button data-key="del" aria-label="지우기">${icon('delete',24)} 지우기</button>
+    ${digit(0)}${submit}</section>`;
+}
+
+export function pressNatural(pad,key) {
+  const digits = pad.values[1];
+  if (key === 'del') pad.values[1] = digits.slice(0,-1);
+  else if (/^\d$/.test(key)) {
+    if (!digits && key === '0') return '1부터 시작해요.';
+    if (digits.length >= 2) return '두 자리까지 써요.';
+    pad.values[1] += key;
   }
 }
