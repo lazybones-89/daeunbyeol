@@ -1,0 +1,113 @@
+/* 기기 도움말. 문서 스크롤을 잠그고 대화창 내부에서만 움직인다. */
+html:has(#tutor[open]),body:has(#tutor[open]) {overflow:hidden; overscroll-behavior:none}
+#tutor {
+  position:fixed; inset:var(--view-y,0px) auto auto var(--view-x,0px);
+  width:var(--view-w,100vw); height:var(--view-h,100dvh); max-width:none; max-height:none;
+  margin:0; background:var(--paper); border:0; border-radius:0; padding:env(safe-area-inset-top) 0 var(--safe);
+  overflow:hidden; overscroll-behavior:contain; container-type:inline-size; line-height:1.45; color:var(--ink);
+}
+#tutor[open] {display:flex; flex-direction:column}
+#tutor::backdrop {background:var(--paper)}
+#tutor p {margin:0; color:inherit; font-size:inherit}
+#tutor button {
+  color:var(--deep); min-width:48px; min-height:48px; border-radius:14px;
+  padding:6px 10px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:6px;
+}
+#tutor :focus-visible {outline:3px solid var(--deep); outline-offset:-3px}
+#tutor .tutor-head,#tutor footer {
+  flex:none; display:flex; align-items:center; background:white; padding:4px 16px;
+  border-bottom:1px solid var(--line); gap:5px;
+}
+#tutor .tutor-head h2 {flex:1; font-size:var(--body); white-space:nowrap}
+#tutor .tutor-head button {font-size:var(--small); padding:4px}
+#tutor [data-tutor=close] {color:var(--ink)}
+#tutor [data-tutor=help] {text-decoration:underline; text-underline-offset:4px}
+#tutor footer {justify-content:center; border-top:1px solid var(--line); border-bottom:none}
+#tutor [data-tutor=resume] {width:min(100%,480px)}
+#tutor .tutor-pick,#tutor .tutor-safety {
+  width:min(100%,540px); margin:0 auto; min-height:0; flex:auto; padding:18px 16px;
+  overflow-y:auto; overscroll-behavior:contain;
+}
+.tutor-welcome,.tutor-prompt,.tutor-line-title,.tutor-line-title h3,#tutor .tutor-safety h3 {
+  display:flex; align-items:center; gap:10px;
+}
+#tutor .tutor-local {font-size:var(--small); line-height:1.5; color:var(--sub); margin:0 0 12px}
+#tutor .tutor-pick .tutor-local {margin:8px 0 16px}
+#tutor [data-step],#tutor [data-question] {
+  text-align:left; background:white; width:100%; padding:10px 14px; justify-content:flex-start;
+  border:1px solid #d5daf5; box-shadow:0 2px 6px #393e7907;
+}
+#tutor [data-step] {min-height:54px; gap:12px; color:var(--ink); margin-top:8px}
+#tutor [data-step] svg {margin-left:auto; color:var(--deep); flex:none}
+.tutor-num {
+  flex:none; width:29px; height:29px; display:inline-grid; place-items:center; background:#eef0ff;
+  color:var(--deep); border-radius:10px; font-size:var(--body); font-weight:750;
+}
+.tutor-panel,.tutor-chat {display:flex; flex:1; flex-direction:column; min-height:0; min-width:0}
+.tutor-context {
+  padding:4px 16px 12px; background:white; border-bottom:1px solid var(--line);
+  max-height:38%; flex-shrink:0; overflow:auto; overscroll-behavior:contain;
+}
+.tutor-line-title {justify-content:space-between}
+.tutor-line-title h3 {font-size:var(--body); color:var(--deep)}
+#tutor [data-tutor=steps] {flex:none; padding-inline:3px; font-size:var(--small)}
+.tutor-prev,#tutor [data-tutor=expand] {display:none}
+.tutor-line,.tutor-prev {font-size:var(--body)}
+.tutor-scroll {padding:14px 16px 8px; overflow:auto; min-height:0; overscroll-behavior:contain; flex:1}
+.tutor-options {display:grid; gap:8px; padding:10px 0 4px}
+#tutor [data-question] {display:block; overflow-wrap:anywhere}
+#tutor .tutor-label {margin:12px 0 6px auto; width:fit-content; background:white; color:var(--deep);
+  border-radius:14px 14px 4px 14px; padding:8px 12px; border:1px solid var(--line); max-width:94%}
+.tutor-response {
+  padding:12px 14px; background:var(--cream); border-radius:4px 16px 16px 16px;
+  line-height:1.6; margin-top:6px; font-weight:550;
+}
+#tutor [data-tutor=answer] {margin-top:6px; background:white}
+.tutor-controls {padding:4px 16px 8px; flex:none}
+#tutor [data-tutor=write] {background:#e6eaff; width:100%}
+#tutor textarea {
+  display:block; margin:0; min-height:48px; max-height:calc(4.2em + 20px); resize:none;
+  padding:9px 12px; background:white; border:1px solid #a6aee0; border-radius:14px;
+  font-size:var(--body); line-height:1.4;
+}
+#tutor textarea::placeholder {color:var(--sub)}
+.tutor-compose>div {margin-top:4px; display:flex; align-items:center; justify-content:space-between}
+#tutor [data-tutor=cancel] {font-size:var(--small)}
+#tutor [data-tutor=send] {background:var(--deep); color:white; padding-inline:14px}
+#tutor [data-tutor=send]:focus-visible {outline-color:white}
+#tutor-count {color:var(--sub)}
+#tutor-count.over {color:#99301d; font-weight:750}
+#tutor .tutor-safety h3 {margin-bottom:16px}
+#tutor .tutor-safety p {padding:12px 16px; background:white; margin-top:8px; border-radius:14px; line-height:1.6}
+#tutor .tutor-safety p:nth-of-type(2) {border-left:4px solid var(--deep); font-weight:700}
+#tutor .tutor-panel.writing .tutor-options,
+#tutor.compact .tutor-panel.writing .tutor-prev,
+#tutor.compact .tutor-context:not(.expanded) .tutor-line,
+#tutor.compact .tutor-panel .tutor-line-title h3,
+#tutor.compact .tutor-panel + footer {display:none}
+#tutor.compact .tutor-context {padding-block:0; max-height:40%}
+#tutor.compact .tutor-line-title {float:right}
+#tutor.compact [data-tutor=expand] {display:flex; padding-inline:0}
+#tutor.compact .tutor-scroll {padding-block:5px}
+#tutor.compact .writing .tutor-thread>div:last-child .tutor-response {padding:7px 10px; line-height:1.45}
+#tutor.compact textarea {max-height:calc(2.8em + 20px)}
+#tutor.compact .tutor-controls {padding-block:2px}
+#tutor.short .writing .tutor-compose {display:flex; align-items:center; gap:4px}
+#tutor.short .writing textarea {min-width:0; max-height:52px}
+#tutor.short .writing .tutor-compose>div {margin:0; flex:none; gap:5px}
+#tutor.short .writing [data-tutor=send] {padding-inline:6px}
+#tutor.short .writing [data-tutor=cancel] span {display:none}
+@container (min-width: 760px) {
+  .tutor-panel {display:grid; grid-template-columns:45% 55%; grid-template-rows:minmax(0,1fr)}
+  .tutor-context {max-height:none; height:100%; border:0; border-right:1px solid var(--line); padding:18px 24px}
+  .tutor-prev {display:block; color:var(--sub); margin:20px 0}
+  .tutor-prev small {display:block; font-weight:700; margin-bottom:8px}
+  .tutor-line {margin-top:16px; border-left:4px solid var(--deep); background:var(--paper); padding:18px; border-radius:10px}
+  .tutor-scroll {padding:22px 24px 12px}
+  .tutor-controls {padding:8px 24px 16px}
+  #tutor.compact .tutor-context {max-height:100%}
+  #tutor.compact .tutor-context:not(.expanded) .tutor-line {display:block}
+  #tutor.compact [data-tutor=expand] {display:none}
+  #tutor.compact .tutor-panel .tutor-line-title h3 {display:flex}
+  #tutor.compact .tutor-line-title {float:none}
+}

@@ -100,6 +100,14 @@ function validate(s, lessons) {
         ![0,1,2].includes(t.pad.active) || typeof t.pad.mixed !== 'boolean' ||
         t.pad.values.length !== 3 || !t.pad.values.every(v => typeof v === 'string' && /^\d{0,4}$/.test(v)) ||
         !['','hint','correct','solution'].includes(t.feedback) || typeof t.message !== 'string') return false;
+    // v0.4까지는 첫 오답에 힌트가 자동으로 열렸다. 이미 본 사실만 남기고
+    // 입력 중인 숫자와 시도는 보존한다. 새 버전의 무힌트 재시도는 feedback이 비어 있다.
+    if (t.feedback === 'hint' && !t.hintBeforeSubmit) {
+      if (t.attempt !== 2) return false;
+      t.hintBeforeSubmit = true;
+      t.feedback = '';
+      t.message = '';
+    }
     if (count) {
       // 자료가 없는 동안에는 원래 회차를 보관한다. 등록 자료를 읽었다면
       // 문제 순서와 실제 seed까지 일치하는 세트만 복원한다.

@@ -1,5 +1,5 @@
 import { today, weekCount, due, pausedReview, updateNote } from './review.js';
-import { checkAnswer, equalFractions } from './fraction.js';
+import { checkAnswer } from './fraction.js';
 import { generateReview, reviewItem } from './generators.js';
 import { enqueue, newId } from './sync.js';
 import { awardCompletion, dailySet, dailyStatus, retryAvailable, rewardDay } from './rewards.js';
@@ -31,7 +31,7 @@ function record(lesson, t, fields) {
   // 이전 버전으로 시작한 세션은 끝까지 v1로 보낸다. 별 지급량은 보내지 않는다.
   const meta = t.activity === 'legacy' ? { reward_version: 1 } : {
     reward_version: 2, activity: t.activity, set_id: t.setId,
-    hint_before_submit: fields.type === 'answer' ? t.hintBeforeSubmit || fields.attempt === 2 : null
+    hint_before_submit: fields.type === 'answer' ? t.hintBeforeSubmit : null
   };
   enqueue({ session_id: t.id, lesson_id: lesson.id, stars: 0,
     phase: t.mode === 'daily' ? 'practice' : t.mode, ...meta, ...fields });
@@ -102,16 +102,22 @@ export function currentProblem(lesson, t) {
   return generateReview(lesson.problems.find(p => p.id === problemId), seed);
 }
 
-const praise = [
-  '맞았어요! 풀이 흐름이 아주 깔끔하네요.',
-  '정확해요. 다음 문제도 이 감각 그대로 가 볼까요?',
-  '좋아요! 분자·분모 자리를 정확하게 잡았어요.',
-  '깔끔하게 해결했어요.',
-  '끝까지 포기 안 하고 풀어낸 거 정말 멋져요.'
-];
+function acceptingAnswer(t) {
+  return !t.completed && ['practice','review','wrong'].includes(t.stage) &&
+    (t.feedback === '' || t.feedback === 'hint');
+}
+
+// 보이는지와 이미 본 적이 있는지를 구분한다. 사용 기록은 enter에서만 초기화한다.
+export function toggleHint(t) {
+  if (!acceptingAnswer(t)) return false;
+  t.feedback = t.feedback === 'hint' ? '' : 'hint';
+  t.message = '';
+  t.hintBeforeSubmit = true;
+  return true;
+}
 
 export function grade(state, lesson, t) {
-  if (['correct', 'solution'].includes(t.feedback)) return;
+  if (!acceptingAnswer(t)) return;
   const p = currentProblem(lesson, t);
   const [whole, n, d] = t.pad.values;
   const input = (t.pad.mixed && whole ? whole + ' ' : '') + n + '/' + d;
@@ -126,8 +132,8 @@ export function grade(state, lesson, t) {
   const review = t.stage !== 'practice';
   let note_state = null;
   if (!correct && attempt === 1) {
-    t.message = p.commonMistakes.find(x => equalFractions(x.value, input))?.feedback || p.hints[0];
-    t.feedback = 'hint';
+    t.message = '';
+    t.feedback = '';
     t.attempt = 2;
     t.pad = freshPad();
   } else {
@@ -138,13 +144,12 @@ export function grade(state, lesson, t) {
       // 레슨 앞의 복습은 다섯 문제의 독립 정답 수에 들어가지 않는다.
       if (attempt === 1 && !t.hintBeforeSubmit && (!review || t.mode !== 'practice')) t.solo++;
       t.feedback = 'correct';
-      t.message = message || (attempt === 2 ? '다시 생각해서 맞혔어요. 이게 진짜 내 실력이에요!' :
-        review ? '예전에 헷갈렸던 문제를 깔끔하게 넘겼어요!' : praise[t.index % praise.length]);
+      t.message = message || (attempt === 2 ? '다시 생각해서 맞혔어요!' : '맞았어요! 한 줄씩 확인해 봐요.');
       if (note_state === 'graduated') t.message += ' 두 번 연속 맞혀서 졸업했어요!';
       if (state.graduated >= 10) badge(state, t, 'ten-solved');
     } else {
       t.feedback = 'solution';
-      t.message = '이번 문제는 조금 까다로웠죠. 풀이를 한 줄씩 같이 보고 넘어가요.';
+      t.message = '한 줄씩 함께 풀어 봐요.';
     }
     if (t.stage === 'review') {
       if (state.reviewDay !== today()) {

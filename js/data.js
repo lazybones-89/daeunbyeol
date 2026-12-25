@@ -9,8 +9,11 @@ async function json(url) {
 }
 
 export async function loadData() {
-  const [{ subjects }, units, wishes] = await Promise.all([
-    json('subjects.json'), json('math/units.json'), json('wishes.json')
+  // Static lesson material only. No lookup or request when a question is asked.
+  const [{ subjects }, units, wishes, tutor] = await Promise.all([
+    json('subjects.json'), json('math/units.json'), json('wishes.json'),
+    Promise.all([json('math/tutor/steps.json'), json('math/tutor/cards.json')])
+      .then(([steps, cards]) => ({steps, cards})).catch(() => null)
   ]);
   const refs = units.terms.flatMap(t => t.units.flatMap(unit => unit.lessons.map(ref => ({unit, ref}))));
   // Complete the required index before reading any saved progress. A failed
@@ -62,7 +65,7 @@ export async function loadData() {
     }
     for (const set of lesson.challenges.daily) dailyByDay.set(set.day, lesson);
   }
-  return { subjects, units, wishes, lessons, unitOf, ownerOf, dailyByDay, unavailable };
+  return { subjects, units, wishes, lessons, unitOf, ownerOf, dailyByDay, unavailable, tutor };
 }
 
 export function recommended({lessons}, state) {

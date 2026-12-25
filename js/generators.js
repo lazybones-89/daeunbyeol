@@ -63,7 +63,7 @@ export function fracDivNat(params, seed, exclude = '') {
     if (raw !== value) solution.push(`${raw} = ${value}`);
   }
   return {
-    type: 'generated', seed, question, solution, hints: [hint],
+    type: 'generated', seed, question, solution, hints: [hint], operands: [n, d, k],
     answer: { kind: 'fraction', value, ...(params.word ? { unit: 'L' } : {}) },
     commonMistakes: [
       { value: reduce(`${n * k}/${d}`), feedback: '똑같이 나누면 한 몫은 처음보다 작아져요.' }
@@ -132,7 +132,7 @@ export function natDivNat(params, seed) {
       break;
   }
   return {
-    type: 'generated', seed, question, solution, hints: [hint],
+    type: 'generated', seed, question, solution, hints: [hint], operands: [n, 1, k],
     answer: { kind: 'fraction', value, ...(params.word ? { unit: 'm' } : {}) },
     commonMistakes: [{ value: `${k}/${n}`, feedback }]
   };

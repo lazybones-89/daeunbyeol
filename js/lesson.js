@@ -1,4 +1,5 @@
 import { buddy, dots, escape, icon, math, star, syncLabel } from './ui.js';
+import { detailedSolution, displayHint } from './explanations.js';
 import { model } from './illustrations.js';
 import { currentProblem } from './study.js';
 import { fields, keypad } from './keypad.js';
@@ -56,29 +57,72 @@ function question(p) {
   return `<h1 class="sum"><span>${math(expression)}</span><small>${escape(instruction)}</small></h1>`;
 }
 
-function exercise(lesson, t) {
-  const p = currentProblem(lesson,t);
+// Keep a mixed number and its unit together. A long equation may wrap at '='.
+function formula(expression) {
+  return expression.split(' = ').map((part,i) =>
+    `<span>${i ? '= ' : ''}${wordMath(part)}</span>`).join(' ');
+}
+
+export function canTutor(t) {
+  return !t?.completed && ['practice','review','wrong'].includes(t?.stage) &&
+    ['correct','solution'].includes(t.feedback);
+}
+
+function explanation(p, t) {
   const right = t.feedback === 'correct';
-  if (right || t.feedback === 'solution') {
-    return `<div class="reading explanation">
-      <article class="card">
+  const {steps, answer, check} = detailedSolution(p);
+  const line = ([text,eq]) => `<div><p>${prose(text)}</p>${eq ?
+    `<div class="work" role="math" aria-label="${escape(eq)}">${formula(eq)}</div>` : ''}</div>`;
+  return `<div class="reading explanation">
+    <article class="card detailed-solution">
+      <header class="solution-top">
         ${question(p)}
-        <div class="bubble ${right?'good':''}" role="status">${buddy(right?'cheer':'hint',44)}
-          <span>${escape(t.message)}</span></div>
-        ${right ? '' : p.solution.map((s,i)=> `<div class="step"><b>${i+1}</b><span>${math(s)}</span></div>`).join('')}
-        <div class="equation"><small>정답</small> ${math(p.answer.value)} ${p.answer.unit || ''}</div>
-      </article>
+        <div class="bubble ${right?'good':''}" role="status">${buddy(right?'cheer':'hint',42)}
+          <span>${prose(t.message)}</span></div>
+      </header>
+      <ol class="solution-steps" aria-label="한 줄씩 풀이">
+        ${steps.map((s,i) => `<li class="solution-step"><b aria-hidden="true">${i+1}</b>${line(s)}</li>`).join('')}
+      </ol>
+      <div class="equation solution-answer" role="math" aria-label="답 ${escape(answer)}"><small>답</small> ${formula(answer)}</div>
+      <div class="solution-check"><b>확인</b>${line(check)}</div>
+    </article>
+    <div class="solution-actions">
+      ${canTutor(t) ? `<button type="button" class="btn tutor-open" aria-haspopup="dialog"
+        aria-controls="tutor" data-action="tutor">${icon('book',20)} 이 줄이 궁금해요</button>` : ''}
       ${next(right ? '다음으로' : '이해했어요 · 다음으로')}
-    </div>`;
-  }
+    </div>
+  </div>`;
+}
+
+function exercise(lesson,t) {
+  const p = currentProblem(lesson,t);
+  if (t.feedback === 'correct' || t.feedback === 'solution') return explanation(p,t);
+  const open = t.feedback === 'hint';
+  const label = open ? '힌트 접기' : t.hintBeforeSubmit ? '힌트 다시 보기' : '힌트 보기';
+  const retry = t.attempt === 2;
+  const reminder = !retry && t.index === 0 ? '처음에 힌트 없이 맞히면 혼자 해결!' : '';
   return `<div class="solve">
-    <article class="card task">
+    <article class="card task question-card">
+      <div class="hint-row">
+        <span id="hint-status">${t.hintBeforeSubmit ? icon('check',16) + ' 힌트 봄' : reminder}</span>
+        <button class="hint-toggle" data-action="hint" aria-expanded="${open}" aria-controls="problem-hint"
+          aria-describedby="${open ? 'problem-hint' : 'hint-status'}">
+          ${icon(open ? 'close' : 'info',18)} ${label}
+        </button>
+      </div>
       ${question(p)}
-      ${fields(t.pad, p.answer.unit)}
-      <div class="feedback" aria-live="polite">
-        ${t.feedback==='hint' ? hint(t.message) : t.pad.mixed ?
-          '<span>자연수 → 분자 → 분모 순서로 입력해요.</span>' :
-          '<span>분자부터 입력하고 <strong>다음 칸</strong>을 눌러요.</span>'}
+      <div class="answer-row">
+        ${fields(t.pad, p.answer.unit)}
+        <div class="input-warning" role="alert"></div>
+      </div>
+      <div class="feedback">
+        <div id="problem-hint">${open ?
+          `<div class="bubble hint-bubble">${buddy('hint',34)}<span>${prose(displayHint(p))}</span></div>` :
+          retry ? '<span class="retry-note">다시 한번 생각해 볼까요?</span>' : ''}
+        </div>
+        ${open || retry ? '' : `<span class="pad-help">${t.pad.mixed ?
+          '자연수 → 분자 → 분모 순서로 입력해요.' :
+          '분자부터 입력하고 <strong>다음 칸</strong>을 눌러요.'}</span>`}
       </div>
     </article>
     ${keypad(t.pad)}

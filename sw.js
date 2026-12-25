@@ -1,10 +1,12 @@
 // Bump the version for new content. Limit cache access to this Pages subdirectory.
 const prefix = 'daeunbyeol:' + self.registration.scope + ':';
-const version = prefix + 'v0.4-r1';
+const version = prefix + 'v0.6-r1';
 const files = [
+  'css/tutor.css', 'js/tutor.js', 'js/tutor-intent.js', 'js/tutor-safety.js',
+  'data/math/tutor/steps.json', 'data/math/tutor/cards.json',
   'index.html', 'config.js', 'css/style.css', 'css/lesson.css', 'css/dad.css',
   'js/wishes.js', 'js/rewards.js', 'js/dad-rewards.js', 'data/wishes.json', 'data/math/challenges.json',
-  'js/app.js', 'js/data.js', 'js/dad.js', 'js/fraction.js', 'js/generators.js', 'js/illustrations.js',
+  'js/app.js', 'js/data.js', 'js/dad.js', 'js/explanations.js', 'js/fraction.js', 'js/generators.js', 'js/illustrations.js',
   'js/josa.js', 'js/keypad.js', 'js/lesson.js', 'js/pages.js', 'js/recovery.js', 'js/review.js', 'js/store.js', 'js/study.js', 'js/sync.js', 'js/ui.js',
   'data/subjects.json', 'data/math/units.json', 'data/math/lessons/m6-1-01-b.json',
   'data/math/lessons/m6-1-01-a.json', 'data/math/challenges-a.json',

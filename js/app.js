@@ -2,9 +2,10 @@ import { takeRecoveryToken } from './recovery.js';
 import { loadData, recommended, dailyLesson, reviewLesson } from './data.js';
 import { fresh, load, save, backup, restore, changed } from './store.js';
 import { watchSync, lastSync, failedCount, flush, pendingCount, watchWishes, wishHistory, retryWish, flushWishes } from './sync.js';
-import { begin, grade, advance, markStudy } from './study.js';
+import { begin, grade, advance, markStudy, toggleHint, currentProblem } from './study.js';
 import { press } from './keypad.js';
-import { lessonView } from './lesson.js';
+import { lessonView, canTutor } from './lesson.js';
+import { openTutor, closeTutor, tutorActive } from './tutor.js';
 import { icon, chime, toast } from './ui.js';
 import { home, units, settings, result, wrong, records, summary, menu } from './pages.js';
 import { showDad, showRecovery } from './dad.js';
@@ -46,6 +47,7 @@ function persist() {
 // Other windows may have finished a lesson or imported a backup while this one slept.
 function refreshState() {
   if (!changed()) return false;
+  closeTutor(true);
   state = load(data.lessons);
   if (!state) { location.reload(); return true; }
   if (page === 'dad') return true;
@@ -65,7 +67,7 @@ function refreshState() {
 }
 
 function tick() {
-  if (!study || clock == null) return;
+  if (!study || clock == null || tutorActive()) return;
   const now = performance.now();
   const delta = Math.max(0,Math.round(now-clock));
   study.elapsed += delta;
@@ -89,6 +91,7 @@ function render() {
 }
 
 function route() {
+  closeTutor(true);
   if (dialog.open) dialog.close();
   if (leaveDad) { leaveDad(); leaveDad = null; }
   if (study) { tick(); persist(); study = null; }
@@ -178,6 +181,7 @@ async function share() {
   await copy(text);
 }
 function replaceState(next) {
+  closeTutor(true);
   if (!save(next)) return showModal('저장 공간 확인', '이 기기에 저장할 공간이 부족해요.',[]);
   localError = false;
   state = next;
@@ -229,7 +233,11 @@ function studyAction(button) {
   tick();
   markStudy(state, study);
   let warning;
-  if (field !== undefined) study.pad.active = Number(field);
+  if (action === 'hint') {
+    if (!toggleHint(study)) return;
+    warning = root.querySelector('.input-warning')?.textContent;
+  }
+  else if (field !== undefined) study.pad.active = Number(field);
   else if (key === 'submit') {
     warning = grade(state,lesson,study);
     if (study.feedback === 'correct' && state.settings.sound) chime();
@@ -256,17 +264,40 @@ function studyAction(button) {
   }
   persist();
   render();
-  if (warning) {
-    const box = root.querySelector('.feedback');
-    box.textContent = warning;
-    box.classList.add('warning');
+  const box = root.querySelector('.input-warning');
+  if (warning && box) box.textContent = warning;
+  if (action === 'hint') {
+    root.querySelector('[data-action="hint"]')?.focus({ preventScroll:true });
+  } else if (key === 'submit' && !warning) {
+    window.scrollTo(0,0);
+    const message = root.querySelector('.retry-note, .solution-top .bubble');
+    if (message) {
+      message.tabIndex = -1;
+      message.focus({ preventScroll:true });
+    }
   }
+}
+
+// Device help owns no study state. Freeze both clocks before entering it.
+function explainLine(button) {
+  if (page !== 'lesson' || document.hidden || dialog.open || !canTutor(study) ||
+      button !== root.querySelector('.explanation [data-action="tutor"]') ||
+      !button.getClientRects().length || !root.querySelector('.detailed-solution')?.getClientRects().length) return;
+  const session = study;
+  const problem = currentProblem(data.lessons.get(session.lessonId),session);
+  tick();
+  clock = null;
+  const resume = () => {
+    if (study === session && !document.hidden && !changed()) clock = performance.now();
+  };
+  if (!openTutor(button, problem, data.tutor, resume)) resume();
 }
 
 function handleClick(event) {
   const button = event.target.closest('button');
-  if (!button || page==='dad') return;
+  if (!button || page==='dad' || tutorActive()) return;
   if (refreshState()) return;
+  if (button.dataset.action === 'tutor') return explainLine(button);
   if (study) return studyAction(button);
   const {action,term: index, note,font,sound} = button.dataset;
   if (page === 'wishes') {
@@ -290,7 +321,9 @@ function handleClick(event) {
 function bind() {
   window.addEventListener('hashchange',route);
   window.addEventListener('storage', refreshState);
-  window.addEventListener('pageshow', refreshState);
+  window.addEventListener('pageshow', () => {
+    if (!refreshState() && study && !document.hidden && !tutorActive() && clock == null) clock = performance.now();
+  });
   root.addEventListener('click',handleClick);
   let start;
   root.addEventListener('touchstart', e => {
@@ -305,13 +338,14 @@ function bind() {
     start=null;
   }, {passive:true});
   const pause = () => {
+    closeTutor();
     if (study && !changed()) { tick(); persist(); clock = null; }
   };
   window.addEventListener('pagehide', pause);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pause();
     else if (refreshState()) return;
-    else if (study) clock = performance.now();
+    else if (study && !tutorActive()) clock = performance.now();
     else if (page==='home' || page==='records' || page==='wrong') render();
   });
   watchSync(status);

@@ -154,6 +154,7 @@ export function settings(data, s) {
 
 function scoreText(r) {
   if (!r.score) return '다섯 문제를 끝까지 살펴봤어요.';
+  if (!r.solo) return `끝까지 ${r.score}개 해결!`;
   if (r.solo === r.total) return '혼자 5개 모두 해결!';
   if (r.solo === r.score) return `혼자 ${r.solo}개 해결!`;
   return `혼자 ${r.solo}개, 끝까지 ${r.score}개 해결!`;
@@ -195,7 +196,7 @@ export function result(data,s) {
       '<a class="btn onward" href="#/units">단원 보기</a>';
     const extra = r.score - r.solo;
     info = !r.score ? '다음엔 한 문제씩 같이 풀어 봐요.' :
-      extra > 0 ? `힌트를 보고 ${extra === 1?'한 문제':extra+'문제'}를 더 풀었어요.` :
+      extra > 0 && r.solo > 0 ? `끝까지 생각해서 ${extra === 1?'한 문제':extra+'문제'}를 더 해결했어요.` :
       r.activity==='retry' && r.solo===5 ? '숫자가 바뀌어도 척척 풀었어요.' : '차분하게 끝까지 해냈어요.';
     detail = lessonStars(r,level);
     if (level===4) {

@@ -1,6 +1,7 @@
 import { isConfigured, loginDad, getDadEvents, getDadRewards, logoutDad, dadSignedIn, updateDadPassword } from './sync.js';
 import { escape as esc, toast } from './ui.js';
 import { mountRewards, studyTitle } from './dad-rewards.js';
+import { displayHint } from './explanations.js';
 
 const dayKey = date => date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
 const dayOffset = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
@@ -137,7 +138,7 @@ function frequentTypes({ missed }, lessons) {
       <div class="dad-flex"><strong>${esc(problem.label)}</strong>
         <span class="dad-tag ${solved ? 'is-done' : ''}">${status}</span></div>
       <span>${esc(lessons.get(problem.lessonId).title)} · 연습 ${problem.no}번 · ${problem.misses}회</span>
-      ${!solved && problem.hints?.length ? `<p class="dad-tip">함께 볼 힌트 · ${esc(problem.hints[0])}</p>` : ''}
+      ${!solved && problem.hints?.length ? `<p class="dad-tip">대표 문제 힌트 · ${esc(displayHint(problem))}</p>` : ''}
     </div>`;
   }).join('') || empty('아직 다시 살펴볼 문제가 없어요.');
 }
