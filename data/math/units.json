@@ -24,10 +24,20 @@
           "id": "m6-1-02", "no": 2, "title": "각기둥과 각뿔", "status": "open",
           "completionLessonIds": ["m6-1-02-a", "m6-1-02-b", "m6-1-02-c"],
           "lessons": [
-            { "id": "m6-1-02-a", "title": "각기둥과 구성 요소", "file": "lessons/m6-1-02-a.json", "challengeFile": "challenges-02-a.json" }
+            { "id": "m6-1-02-a", "title": "각기둥과 구성 요소", "file": "lessons/m6-1-02-a.json", "challengeFile": "challenges-02-a.json" },
+            { "id": "m6-1-02-b", "title": "각기둥의 전개도", "file": "lessons/m6-1-02-b.json", "challengeFile": "challenges-02-b.json" },
+            { "id": "m6-1-02-c", "title": "각뿔과 구성 요소·각기둥과 비교", "file": "lessons/m6-1-02-c.json", "challengeFile": "challenges-02-c.json" }
           ]
         },
-        { "id": "m6-1-03", "no": 3, "title": "소수의 나눗셈", "status": "soon", "lessons": [] },
+        {
+          "id": "m6-1-03", "no": 3, "title": "소수의 나눗셈", "status": "open",
+          "completionLessonIds": ["m6-1-03-a", "m6-1-03-b", "m6-1-03-c"],
+          "lessons": [
+            { "id": "m6-1-03-a", "title": "(소수)÷(자연수)의 원리와 세로셈", "file": "lessons/m6-1-03-a.json", "challengeFile": "challenges-03-a.json" },
+            { "id": "m6-1-03-b", "title": "몫에 0이 필요할 때", "file": "lessons/m6-1-03-b.json", "challengeFile": "challenges-03-b.json" },
+            { "id": "m6-1-03-c", "title": "몫을 어림하고 생활 속에서 나누기", "file": "lessons/m6-1-03-c.json", "challengeFile": "challenges-03-c.json" }
+          ]
+        },
         { "id": "m6-1-04", "no": 4, "title": "비와 비율", "status": "soon", "lessons": [] },
         { "id": "m6-1-05", "no": 5, "title": "여러 가지 그래프", "status": "soon", "lessons": [] },
         { "id": "m6-1-06", "no": 6, "title": "직육면체의 겉넓이와 부피", "status": "soon", "lessons": [] }

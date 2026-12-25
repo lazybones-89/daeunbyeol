@@ -1,4 +1,5 @@
-import { validatePrisms } from './prism.js';
+import { isPrismLesson, validatePrisms } from './prism.js';
+import { isDecimalLesson, validateDecimals } from './decimal.js';
 import { registerChallenges } from './generators.js';
 import { rewardDay } from './rewards.js';
 import { pausedReview, due } from './review.js';
@@ -40,7 +41,11 @@ export async function loadData() {
           !unit.lessons.every(l => ids.includes(l.id))) invalid();
       lesson.completionLessonIds = ids;
     }
-    if (lesson.id === 'm6-1-02-a') {
+    if (isDecimalLesson(lesson)) {
+      if (unit.id!=='m6-1-03' || lesson.completionLessonIds?.join()!=='m6-1-03-a,m6-1-03-b,m6-1-03-c') invalid();
+      validateDecimals(lesson);
+    } else if (lesson.problems.some(p => p.generator==='decimalDivNat')) invalid();
+    if (isPrismLesson(lesson)) {
       if (!lesson.completionLessonIds) invalid();
       validatePrisms(lesson);
     }

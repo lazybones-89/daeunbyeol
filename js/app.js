@@ -3,9 +3,14 @@ import { loadData, recommended, dailyLesson, reviewLesson } from './data.js';
 import { fresh, load, save, backup, restore, changed } from './store.js';
 import { watchSync, lastSync, failedCount, flush, pendingCount, watchWishes, wishHistory, retryWish, flushWishes } from './sync.js';
 import { begin, grade, advance, markStudy, toggleHint, currentProblem } from './study.js';
-import { press, pressNatural } from './keypad.js';
+import { press, pressNatural, pressDecimal } from './keypad.js';
+import { isDecimalLesson } from './decimal.js';
+import { decimalDescription } from './decimal-svg.js';
 import { model } from './illustrations.js';
 import { prismDescription } from './prism-svg.js';
+import { isPrismLesson } from './prism.js';
+import { netDescription } from './net-svg.js';
+import { pyramidDescription } from './pyramid-svg.js';
 import { lessonView, canTutor } from './lesson.js';
 import { openTutor, closeTutor, tutorActive } from './tutor.js';
 import { icon, chime, toast, escape } from './ui.js';
@@ -243,32 +248,41 @@ function studyAction(button) {
   if (view !== undefined && study.stage === 'concept') {
     const demo = button.closest('.prism-demo');
     if (demo) {
-      demo.outerHTML = model(lesson.id, study.index, view === '1');
+      const card = lesson.concept[study.index];
+      demo.outerHTML = model(lesson.id, study.index, Number(view), card);
+      if (card.after) root.querySelector('.concept .bubble span').textContent =
+        view === '1' ? card.after : card.prompt;
       root.querySelector('.prism-switch [aria-pressed="true"]')?.focus({preventScroll:true});
     }
     return;
   }
-  const prism = lesson.id === 'm6-1-02-a';
-  const p = prism && ['practice','review','wrong'].includes(study.stage) ? currentProblem(lesson,study) : null;
+  const prism = isPrismLesson(lesson);
+  const decimal = isDecimalLesson(lesson);
+  const single = prism || decimal;
+  const p = single && ['practice','review','wrong'].includes(study.stage) ? currentProblem(lesson,study) : null;
   if (action === 'describe' && p) {
-    showModal('그림 설명', escape(prismDescription(p.figure)), []);
+    const describe = p.params.diagram === 'pyramid' ? pyramidDescription :
+      p.params.diagram === 'net' ? netDescription : prismDescription;
+    showModal('그림 설명', escape(decimal ? decimalDescription(p) : describe(p.figure)), []);
     return;
   }
   if (option !== undefined && (!p?.options?.some(o => o.id === option) || canTutor(study))) return;
-  if (p && key && key !== 'submit' && (p.answer.kind !== 'natural' || !/^(?:\d|del)$/.test(key))) return;
+  if (decimal && (field!==undefined || (key && (!p || canTutor(study) || !/^(?:\d|\.|del|submit)$/.test(key))))) return;
+  if (prism && p && key && key !== 'submit' && (p.answer.kind !== 'natural' || !/^(?:\d|del)$/.test(key))) return;
   tick();
-  if (!prism) markStudy(state, study);
+  if (!single) markStudy(state, study);
+    const prefixZero = decimal && key==='.' && study.pad.values[1]==='';
   let warning;
   if (action === 'hint') {
     if (!toggleHint(study)) return;
-    if (!prism) warning = root.querySelector('.input-warning')?.textContent;
+    if (!single) warning = root.querySelector('.input-warning')?.textContent;
   }
   else if (option !== undefined) study.optionId = option;
   else if (field !== undefined) study.pad.active = Number(field);
   else if (key === 'submit') {
     warning = grade(state,lesson,study);
     if (study.feedback === 'correct' && state.settings.sound) chime();
-  } else if (p && key) warning = pressNatural(study.pad,key);
+  } else if (p && key) warning = decimal ? pressDecimal(study.pad,key) : pressNatural(study.pad,key);
   else if (key) press(study.pad,key);
   else if (action==='prev' && study.stage==='concept' && study.index > 0) study.index--;
   else if (action==='next' || choice!==undefined) {
@@ -281,7 +295,7 @@ function studyAction(button) {
       }
       study.message = '';
     }
-    if (prism) markStudy(state,study);
+    if (single) markStudy(state,study);
     if (advance(state,lesson,study,unit.id,unit.lessons,unit.completionLessonIds)) {
       persist();
       study = null;
@@ -291,11 +305,12 @@ function studyAction(button) {
     }
     window.scrollTo(0,0);
   }
-  if (prism && !warning && action !== 'next' && choice === undefined) markStudy(state,study);
+  if (single && !warning && action !== 'next' && choice === undefined) markStudy(state,study);
   persist();
   render();
   const box = root.querySelector('.input-warning');
   if (warning && box) box.textContent = warning;
+    if (prefixZero && !warning && box) box.textContent = '0을 앞에 붙였어요. 점 뒤를 채워요.';
   if (option !== undefined) root.querySelector('[data-option][aria-checked="true"]')?.focus({preventScroll:true});
   if (p && key && (key !== 'submit' || warning)) root.querySelector(`[data-key="${key}"]`)?.focus({preventScroll:true});
   if (action === 'hint') {
@@ -350,7 +365,27 @@ function handleClick(event) {
   render();
 }
 
+// 화면 버튼과 같은 저장 상태 확인 경로를 거친다. 대화창·상담의 키 입력은 가로채지 않는다.
+function decimalKey(e) {
+  if (!study || e.defaultPrevented || document.hidden || e.isComposing || e.keyCode===229 ||
+      e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || dialog.open || tutorActive() ||
+      e.target.closest('input,textarea,select,[contenteditable],dialog') || !root.querySelector('.decimal-pad')) return;
+  if (e.key==='Enter' && e.target.closest('button,a')) {
+    if (e.repeat) e.preventDefault();
+    return;
+  }
+  const key = e.code==='NumpadDecimal' ? '.' : e.key==='Backspace' ? 'del' :
+    e.key==='Enter' ? 'submit' : /^[0-9.]$/.test(e.key) ? e.key : '';
+  if (!key) return;
+  e.preventDefault();
+  if (e.repeat && key==='submit') return;
+  root.querySelector(`.decimal-pad [data-key="${key}"]`)?.click();
+  if (key!=='submit' || root.querySelector('.input-warning:not(:empty)'))
+    root.querySelector('.decimal-value')?.focus({preventScroll:true});
+}
+
 function bind() {
+  document.addEventListener('keydown',decimalKey);
   window.addEventListener('hashchange',route);
   window.addEventListener('storage', refreshState);
   window.addEventListener('pageshow', () => {

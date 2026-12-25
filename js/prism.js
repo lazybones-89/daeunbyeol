@@ -1,3 +1,9 @@
+import { netLessonId, validateNets } from './net.js';
+import { pyramidLessonId, validatePyramids } from './pyramid.js';
+
+export const isPrismLesson = lesson => lesson.id === 'm6-1-02-a' ||
+  lesson.id === netLessonId || lesson.id === pyramidLessonId;
+
 // 직각기둥은 식을 추론하지 않고 검수된 문장, 도면, 선택지, 풀이를 함께 고른다.
 const natural = /^[1-9]\d?$/;
 const draw = /^(?:[UMR][3-6]·[NK]|U6·[SZ]|M5·T|R3·I|[UMR]3·D\(4,7\)|R4·D\(5,9\))$/;
@@ -21,10 +27,16 @@ function validateItem(p, index) {
 }
 
 export function validatePrisms(lesson) {
+  if (lesson.id === pyramidLessonId) return validatePyramids(lesson);
+  // 세 레슨이 같은 생성기를 쓴다. 다른 레슨의 그림으로 조용히 대체하지 않는다.
+  const pyramid = item => item.diagram === 'pyramid' || item.params?.diagram === 'pyramid';
+  if (lesson.concept?.some(pyramid) || lesson.examples?.some(pyramid) ||
+      lesson.problems.some(p => pyramid(p) || p.params?.variants?.some(pyramid))) invalid();
+  if (lesson.id === netLessonId) return validateNets(lesson);
   const used = new Set();
   lesson.problems.forEach((problem,i) => {
     const variants = problem.params?.variants;
-    if (problem.id !== lesson.id + '-p' + (i+1) || problem.generator !== 'prism' ||
+    if (problem.id !== lesson.id + '-p' + (i+1) || problem.generator !== 'prism' || problem.params?.diagram === 'net' ||
         !Array.isArray(variants) || variants.length !== 6) invalid();
     for (const item of [problem, ...variants]) {
       validateItem(item, i);

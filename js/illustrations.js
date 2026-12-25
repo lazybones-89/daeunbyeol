@@ -1,4 +1,61 @@
 import { prismSvg } from './prism-svg.js';
+import { netSVG } from './net-svg.js';
+import { netLessonId } from './net.js';
+import { pyramidLessonId } from './pyramid.js';
+import { pyramidSVG } from './pyramid-svg.js';
+import { escape } from './ui.js';
+import { isDecimalLesson } from './decimal.js';
+import { decimalSVG } from './decimal-svg.js';
+
+export const decimalPicture = (item,view=0) =>
+  decimalSVG(item, !!globalThis.document?.documentElement?.classList.contains('large'), view);
+
+function decimalModel(card,view) {
+  return `<div class="prism-demo decimal-demo">
+    <div aria-live="polite">${decimalPicture(card,view)}</div>
+    <div class="prism-switch" role="group" aria-label="그림 바꿔 보기">
+      ${card.views.map((s,i)=>`<button type="button" data-view="${i}" aria-pressed="${view===i}">${escape(s)}</button>`).join('')}
+    </div></div>`;
+}
+
+export const pyramidPicture = (figure, view = 0) =>
+  pyramidSVG(figure, !!globalThis.document?.documentElement?.classList.contains('large'), view);
+
+function pyramidModel(card, view) {
+  const pair = card.comparison?.[view];
+  // C6의 옆면 모양 요약은 ‘면’ 보기에서 보여 준다. 다른 탭은 해당 비교에 집중한다.
+  const line = pair && view !== 0 ? '' : card.equations?.[view] ?? card.equation;
+  const buttons = card.views.map((label,i) =>
+    `<button type="button" data-view="${i}" aria-pressed="${i === view}">${escape(label)}</button>`);
+  return `<div class="prism-demo" data-card="${card.figure}">
+    ${pyramidPicture(card.figure,view)}
+    <div class="prism-switch" role="group" aria-label="그림 바꿔 보기">${buttons.join('')}</div>
+    <div aria-live="polite">
+      ${pair ? `<div class="pyramid-pair">
+        <div><b>가 · 오각기둥</b>${escape(pair[0])}</div>
+        <div><b>나 · 오각뿔</b>${escape(pair[1])}</div>
+      </div>` : ''}
+      <p>${escape(card.text)}</p>
+      ${line ? `<div class="equation">${escape(line)}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+export const netPicture = (figure, answered = false) =>
+  netSVG(figure, !!globalThis.document?.documentElement?.classList.contains('large'), answered);
+
+function netModel(index, view, card) {
+  const phases = index === 2 ? ['C2-1','C2-2','C2'] : index === 3 ? ['C3가','C3나'] : null;
+  if (!phases) return netPicture(card?.figure ?? ['C1','C2',null,null,'C4','C5'][index]);
+  const labels = index === 2 ? ['띠 보기','밑면 붙이기','선 확인'] : ['옮기기 전','옮긴 뒤'];
+  const note = index === 2 ? card?.drawing[view] : '';
+  return `<div class="prism-demo">
+    <div aria-live="polite">${netPicture(phases[view])}
+      ${note ? `<p class="net-instruction">${escape(note)}</p>` : ''}</div>
+    <div class="prism-switch" role="group" aria-label="그림 바꿔 보기">
+      ${labels.map((label,j) => `<button type="button" data-view="${j}" aria-pressed="${j === view}">${label}</button>`).join('')}
+    </div></div>`;
+}
 
 // Small subject stickers and fraction models. All artwork is local.
 const stickers = {
@@ -36,8 +93,12 @@ const water = [
   '병마다 반 리터씩 덜었더니 한 병에 3/10 L가 남았어요.',
   '다섯 병에 든 물과 컵에 든 물을 합치면 처음의 4 L예요.'
 ];
-export function model(lessonId, i, alternate = false) {
+export function model(lessonId, i, view = 0, card) {
+  if (isDecimalLesson({id:lessonId})) return decimalModel(card,Number(view));
+  if (lessonId === pyramidLessonId) return pyramidModel(card, Number(view));
+  if (lessonId === netLessonId) return netModel(i, Number(view), card);
   if (lessonId === 'm6-1-02-a') {
+    const alternate = Boolean(view);
     const modes = i === 0 ? ['세워 보기','눕혀 보기'] : i === 3 ? ['점 보기','선 보기'] : null;
     const figure = prismSvg(null, {concept:i+1, alternate});
     if (!modes) return figure;

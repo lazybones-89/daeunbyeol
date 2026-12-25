@@ -73,3 +73,39 @@ export function pressNatural(pad,key) {
     pad.values[1] += key;
   }
 }
+
+// 소수는 편집하는 동안 소수점과 끝자리 0을 지우지 않는다.
+export function pressDecimal(pad,key) {
+  const raw = pad.values[1];
+  if (key === 'del') pad.values[1] = raw.slice(0,-1);
+  else if (key === '.') {
+    if (raw.includes('.')) return '소수점은 한 번만 찍어요.';
+    pad.values[1] = (raw || '0') + '.';
+  } else if (/^[0-9]$/.test(key)) {
+    if (raw === '0') return '0 다음에는 점을 찍거나 0을 지워요.';
+    const [whole, part] = raw.split('.');
+    if (part === undefined && whole.length >= 2) return '점 앞은 두 자리까지 써요.';
+    if (part?.length >= 3) return '점 뒤는 세 자리까지 써요.';
+    pad.values[1] += key;
+  } else return '숫자와 소수점만 써 주세요.';
+}
+
+export function decimalField(p,t) {
+  const raw = t.pad.values[1], unit = p.answer.unit;
+  const words = {m:'미터',cm:'센티미터',L:'리터',kg:'킬로그램',g:'그램',km:'킬로미터'};
+  const [whole,part] = raw.split('.');
+  const value = part === undefined ? whole : whole+' 점 '+(part ? [...part].map(d=>'영일이삼사오육칠팔구'[d]).join(' ') : '입력 중');
+  const label = '답, '+(value || '빈칸')+' '+(words[unit] || '');
+  return `<output class="decimal-value" tabindex="0" aria-live="polite" aria-atomic="true"
+    aria-label="${escape(label)}"><b aria-hidden="true">${raw ? escape(raw) : '<small>답을 입력해요</small>'}</b>
+    ${unit ? `<span aria-hidden="true">${escape(unit)}</span>` : ''}</output>`;
+}
+
+export function decimalPad() {
+  return `<section class="decimal-pad" aria-label="소수 입력 패드">
+    ${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button type="button" data-key="${n}">${n}</button>`).join('')}
+    <button type="button" data-key="." aria-label="소수점">.</button>
+    <button type="button" data-key="del">${icon('delete',22)}지우기</button>
+    <button type="button" data-key="submit">${icon('check',24)}확인</button>
+  </section>`;
+}

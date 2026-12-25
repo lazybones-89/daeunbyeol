@@ -1,4 +1,5 @@
 import { prismGrade } from './prism.js';
+import { decimalGrade } from './decimal.js';
 import { today, weekCount, due, pausedReview, updateNote } from './review.js';
 import { checkAnswer } from './fraction.js';
 import { generateReview, reviewItem } from './generators.js';
@@ -7,6 +8,7 @@ import { awardCompletion, dailySet, dailyStatus, retryAvailable, rewardDay } fro
 export { earned } from './rewards.js';
 
 export const badgeNames = {
+  'm6-1-03-done': '소수의 나눗셈',
   'first-lesson': '첫 공부', 'm6-1-01-done': '분수의 나눗셈', 'm6-1-02-done': '각기둥과 각뿔', 'three-days': '한 주에 3일', 'ten-solved': '10문제 졸업'
 };
 const freshPad = () => ({ mixed: false, active: 1, values: ['', '', ''] });
@@ -132,7 +134,8 @@ function gradeFraction(p, t) {
 export function grade(state, lesson, t) {
   if (!acceptingAnswer(t)) return;
   const p = currentProblem(lesson, t);
-  const {valid, correct, message} = p.generator === 'prism' ? prismGrade(p, t) : gradeFraction(p, t);
+  const {valid, correct, message} = p.generator === 'decimalDivNat' ? decimalGrade(p,t) :
+    p.generator === 'prism' ? prismGrade(p, t) : gradeFraction(p, t);
   if (!valid) return message;
 
   const {attempt} = t;

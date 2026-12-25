@@ -357,3 +357,175 @@
   .prism-lesson .example .step {padding:4px}
 }
 
+/* 전개도는 치수·기호를 포함한 312×144 도면 전체를 같은 비율로 맞춘다. */
+.net-svg {display:block; flex:none; width:100%; max-width:312px; height:auto; margin-inline:auto}
+.net-svg text {letter-spacing:normal; font-size:15px}
+.large .net-svg text {font-size:18px}
+.net-lesson .solution-top .net-svg {margin-block:7px}
+.net-lesson .concept .net-svg {margin-block:8px}
+.net-lesson .concept p {text-wrap:pretty}
+.net-lesson .prism-switch button {padding-inline:9px; font-size:var(--body)}
+.net-lesson .prism-switch {flex-wrap:wrap}
+.net-lesson .net-instruction {margin-block:6px; font-weight:600}
+.net-lesson .concept .tip {margin-top:8px; padding:7px 10px; background:#f4f6ff}
+.net-lesson .example .choice {font-size:var(--btn)}
+.net-lesson .pick-grid button {padding:0 4px; line-height:1.15}
+.net-lesson .example .step, .net-lesson .solution-step {font-variant-numeric:tabular-nums}
+@media (max-width:420px) {
+  .net-lesson .reading .card {padding-inline:7px}
+  .net-lesson .prism-solve .task {padding-inline:6px}
+  .net-lesson .concept p {line-height:1.4}
+  .net-lesson .example .step {gap:6px}
+  .net-lesson .reading .example .word {text-wrap:pretty}
+  .net-lesson .solution-check, .net-lesson .solution-step {line-height:1.45}
+}
+@media (max-height:700px) and (max-width:767px) {
+  .net-lesson .concept .net-svg {margin-block:4px}
+  .net-lesson .concept .equation {padding-block:5px; margin-top:5px}
+  .net-lesson .concept .bubble {margin-top:5px; padding:6px 8px}
+  .net-lesson .concept .tip {padding-block:5px; margin-top:5px}
+  .net-lesson .reading .example:has(.solution-check) h1 {display:none}
+  .net-lesson .reading .example:has(.solution-check) .step {padding-block:1px; line-height:1.26}
+  .net-lesson .example .solution-check {margin-top:6px; padding:6px; line-height:1.3}
+  .net-lesson .reading .example:has(.solution-check) .word {margin-top:0}
+}
+@media (min-width:768px) and (orientation:landscape) {
+  .net-lesson .prism-solve .net-svg {max-width:480px}
+  .net-lesson .concept .net-svg {max-width:390px}
+  .net-lesson .example {padding-block:10px}
+  .net-lesson .example .step {padding-block:3px; margin-top:1px}
+  .net-lesson .reading:has(.example) {padding-block:8px; gap:10px}
+  .net-lesson .reading:has(.concept) {padding-block:8px; gap:8px}
+}
+
+/* 각뿔의 표식과 치수까지 312×144 안에 넣고, 두 모형은 같은 비율로 확대한다. */
+.pyramid-svg {display:block; flex:none; width:100%; max-width:312px; height:auto; margin-inline:auto}
+.pyramid-svg text {font-size:15px; letter-spacing:normal}
+.large .pyramid-svg text {font-size:18px}
+.pyramid-lesson .solution-top .pyramid-svg {margin-block:7px}
+.pyramid-lesson .concept p {text-wrap:pretty}
+.pyramid-lesson .prism-switch {flex-wrap:wrap; gap:4px; margin:5px auto 7px}
+.pyramid-lesson .prism-switch button {min-width:48px; padding:4px 9px; font-size:var(--body)}
+.pyramid-pair {display:grid; grid-template-columns:1fr 1fr; text-align:center; margin-bottom:6px; line-height:1.32}
+.pyramid-pair>div {padding-inline:4px; text-wrap:balance}
+.pyramid-pair>div+div {border-left:1px solid var(--line)}
+.pyramid-pair b {display:block; color:var(--deep)}
+.pyramid-lesson .example .choice {font-size:var(--btn); line-height:1.18; padding:0 4px; text-wrap:balance}
+.pyramid-lesson .pick-grid button {padding:0 4px; line-height:1.15}
+.pyramid-lesson .example .step,.pyramid-lesson .solution-step {font-variant-numeric:tabular-nums}
+@media (max-width:767px) {
+  .pyramid-lesson [data-card="C2"] .prism-switch {display:grid; grid-template-columns:1fr 1fr}
+  .pyramid-lesson .reading .card {padding-inline:7px}
+  .pyramid-lesson .prism-solve .task {padding-inline:7px}
+  .pyramid-lesson .concept p {line-height:1.4}
+  .pyramid-lesson .example .step {gap:6px}
+  .pyramid-lesson .reading .example .word {text-wrap:pretty}
+}
+@media (max-height:700px) and (max-width:767px) {
+  .pyramid-lesson .reading:has(.concept) {padding-block:5px max(6px,var(--safe)); gap:6px}
+  .pyramid-lesson .reading .concept {padding-block:6px}
+  .pyramid-lesson .concept-title .buddy {width:32px; height:32px}
+  .pyramid-lesson .concept-title h1 {line-height:1.24}
+  .pyramid-lesson .concept p {line-height:1.32}
+  .pyramid-lesson .concept .equation {line-height:1.28; padding-block:4px; margin-top:5px}
+  .pyramid-lesson .concept .bubble {margin-top:5px; padding:5px 8px; line-height:1.32}
+  .pyramid-lesson .pyramid-pair {line-height:1.25; margin-bottom:4px}
+  .pyramid-lesson .reading .example:has(.solution-check) h1 {display:none}
+  .pyramid-lesson .reading .example:has(.solution-check) .word {margin-top:0}
+  .pyramid-lesson .reading .example:has(.solution-check) .step {padding-block:1px; line-height:1.3}
+  .pyramid-lesson .example .solution-check {margin-top:6px; padding:6px; line-height:1.3}
+}
+@media (min-width:768px) and (orientation:landscape) {
+  .pyramid-lesson .prism-solve .pyramid-svg {max-width:480px}
+  .pyramid-lesson .concept .pyramid-svg {max-width:350px}
+  .pyramid-lesson .concept:has(.pyramid-pair) {padding-block:6px}
+  .pyramid-lesson .concept:has(.pyramid-pair) .pyramid-svg {max-width:312px}
+  .pyramid-lesson .example {padding-block:10px}
+  .pyramid-lesson .example .step {padding-block:3px; margin-top:1px}
+  .pyramid-lesson .reading:has(.example,.concept) {padding-block:8px; gap:8px}
+}
+
+/* 한 줄로 편집하는 소수 답칸. 단위와 입력 숫자를 분리하고 점도 숫자와 같은 키로 둔다. */
+.decimal-svg {display:block; flex:none; width:100%; max-width:312px; height:auto; margin-inline:auto}
+.decimal-svg text {letter-spacing:normal}
+.decimal-lesson .reading {padding-block:10px max(10px,var(--safe)); gap:10px}
+.decimal-lesson .reading .card {padding:12px 7px}
+.decimal-lesson .word {line-height:1.4; text-wrap:balance; padding:0}
+.decimal-lesson .concept-title,.decimal-lesson .concept p {padding-inline:5px}
+.decimal-lesson .concept p {line-height:1.45; text-wrap:pretty}
+.decimal-demo .prism-switch {display:flex; gap:5px; justify-content:center; margin:6px auto 9px; flex-wrap:wrap}
+.decimal-demo button {font-size:var(--body); padding:3px 8px; min-width:48px}
+.decimal-lesson .concept .equation {font-size:var(--heading); margin:7px 0 0; padding:6px 3px; text-wrap:balance}
+.decimal-lesson .concept .bubble,.decimal-lesson .example .bubble {padding:7px 9px; line-height:1.36; margin-top:6px}
+.decimal-lesson .example .word {padding:6px; margin:7px 0}
+.decimal-lesson .example .step {padding:4px 2px; margin:2px 0 0; gap:7px; line-height:1.4; font-weight:600}
+.decimal-lesson .example .choice {display:inline-flex; width:49%; min-height:48px; font-size:var(--btn); margin-top:6px}
+.decimal-lesson .choice+.choice {margin-left:2%}
+.decimal-lesson .solution-check,.decimal-lesson .solution-top .bubble {font-size:var(--body)}
+.decimal-lesson .solution-step>div {text-wrap:pretty}
+.decimal-lesson .work {line-height:1.35}
+.decimal-lesson .decimal-solve {padding-block:10px max(10px,var(--safe)); gap:8px}
+.decimal-solve .task {display:flex; flex-direction:column; justify-content:space-evenly; gap:4px; padding:4px 7px 10px; min-width:0}
+.decimal-solve .hint-row {gap:3px; flex:none; align-self:center}
+.decimal-solve .hint-toggle,.decimal-solve .diagram-help {
+  display:flex; justify-content:center; align-items:center; gap:4px; padding:3px 9px; white-space:nowrap
+}
+.decimal-solve .hint-row>span {font-weight:700; color:var(--deep); white-space:nowrap}
+.decimal-solve .word {text-align:center; width:100%; line-height:1.5; text-wrap:balance}
+.decimal-sum span {white-space:nowrap; font-weight:800; color:var(--deep); font-size:var(--title); line-height:1.3}
+.decimal-lesson .track {margin-inline:9px}
+.decimal-controls {display:flex; flex-direction:column; justify-content:center; min-width:0}
+.decimal-value {display:flex; align-items:center; gap:10px; line-height:1; color:var(--deep); font-weight:750; border-radius:12px}
+.decimal-value:focus-visible {outline:3px solid var(--main); outline-offset:2px}
+.decimal-value b {
+  border-radius:12px; background:white; min-width:162px; min-height:48px;
+  display:grid; place-items:center; padding:3px 12px; font-size:var(--math); letter-spacing:.03em; border:2px solid var(--main)
+}
+.decimal-value small {font-size:var(--body); color:var(--sub); font-weight:500; letter-spacing:-.03em}
+.decimal-controls .feedback {display:grid; place-items:center; min-height:64px; font-size:var(--body); line-height:1.3}
+.decimal-controls .input-warning:not(:empty)+#problem-hint {display:none}
+.decimal-controls .hint-bubble {padding:4px 8px; font-size:var(--body); line-height:1.3; text-wrap:balance}
+.decimal-pad {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(82px,1.08fr);
+  grid-template-rows:repeat(4,clamp(48px,8dvh,68px)); gap:6px}
+.decimal-pad button {
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; min-width:48px; min-height:48px;
+  border-radius:13px; border:1px solid #dce1f2; background:white; box-shadow:0 2px 0 #d7dcef;
+  font-weight:750; font-size:var(--btn)
+}
+.decimal-pad [data-key="0"] {grid-area:4 / 1 / 5 / 3}
+.decimal-pad [data-key="."] {grid-area:4 / 3; font-size:var(--math); line-height:1; padding-bottom:10px; color:var(--deep)}
+.decimal-pad [data-key="del"] {grid-area:1 / 4 / 3 / 5; color:var(--deep); background:#edf0ff}
+.decimal-pad [data-key="submit"] {grid-area:3 / 4 / 5 / 5; background:var(--deep); color:white; border:0; box-shadow:0 2px 0 #343d88}
+@media (max-height:700px) and (max-width:767px) {
+  .decimal-lesson .lesson-bar {min-height:48px}
+  .decimal-lesson .track,.decimal-lesson .track span {height:4px}
+  .decimal-lesson .decimal-solve {padding-block:4px max(9px,var(--safe)); gap:6px}
+  .decimal-solve .task {padding-block:2px 4px; gap:0}
+  .decimal-solve .word {line-height:26px}
+  .decimal-controls .feedback {min-height:54px}
+  .decimal-controls .hint-bubble {gap:6px; padding:2px 6px; line-height:22px}
+  .decimal-pad {grid-template-rows:repeat(4,48px)}
+  .decimal-lesson .reading {padding-block:6px max(7px,var(--safe)); gap:7px}
+  .decimal-lesson .reading .card {padding-block:7px}
+  .decimal-lesson .concept-title img {width:32px; height:32px}
+  .decimal-lesson .concept p {line-height:1.32}
+  .decimal-demo .prism-switch {margin:3px auto 6px; gap:4px}
+  .decimal-demo button {padding-inline:5px}
+  .decimal-lesson .concept .equation {margin-top:4px; padding:3px; font-size:var(--body)}
+  .decimal-lesson .example .word {margin:4px 0; line-height:1.3; padding:4px}
+  .decimal-lesson .example .step {line-height:1.3; padding-block:2px; margin-top:1px}
+  .decimal-lesson .example:has(.solution-check) h1 {display:none}
+  .decimal-lesson .example .solution-check {margin-top:4px; padding:5px; line-height:1.3}
+}
+@media (min-width:768px) and (orientation:landscape) {
+  .decimal-lesson .decimal-solve {gap:0; padding:16px 0; grid-template-columns:55% 45%; align-items:stretch}
+  .decimal-solve .task {padding:12px 16px 20px; gap:16px}
+  .decimal-solve .word {font-size:var(--heading)}
+  .decimal-solve .decimal-svg {max-width:480px}
+  .decimal-controls .feedback {min-height:78px}
+  .decimal-pad {grid-template-rows:repeat(4,clamp(56px,10dvh,80px)); gap:9px}
+  .decimal-lesson:has(.concept,.example) {max-width:880px}
+  .decimal-lesson .reading .card {padding:12px 22px}
+  .decimal-lesson .concept .decimal-svg {max-width:364px}
+}
+

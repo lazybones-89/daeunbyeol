@@ -1,4 +1,5 @@
 import { prismVariant, registerPrisms } from './prism.js';
+import { isDecimalLesson, decimalVariant, registerDecimals } from './decimal.js';
 import { gcd, reduce } from './fraction.js';
 import { josa } from './josa.js';
 
@@ -161,6 +162,7 @@ function applicationPool({ variants, rule, word }) {
 }
 
 export function generateReview(problem, seed) {
+  if (problem.generator === 'decimalDivNat') return decimalVariant(problem, seed);
   if (problem.generator === 'prism') return prismVariant(problem, seed);
   if (problem.generator === 'application') {
     if (!Number.isSafeInteger(seed) || seed < 0) throw new RangeError('복습 번호를 확인해 주세요.');
@@ -179,6 +181,7 @@ export function generateReview(problem, seed) {
 export function registerChallenges(lesson, catalog) {
   const invalid = () => { throw new Error('검수한 도전 세트와 등록 번호를 확인해 주세요.'); };
   if (catalog.lessonId !== lesson.id || !Array.isArray(catalog.daily) || !Array.isArray(catalog.retry)) invalid();
+  if (isDecimalLesson(lesson)) return registerDecimals(lesson,catalog);
   if (lesson.problems[0]?.generator === 'prism') return registerPrisms(lesson, catalog);
   const ids = new Set(['original']);
   const days = new Set();
@@ -229,6 +232,6 @@ export function registerChallenges(lesson, catalog) {
 // 이어서 풀던 복습 문제와 이미 읽었던 힌트가 바뀌지 않는다.
 export function reviewItem(lesson, { problemId, seed }) {
   const allowed = lesson.reviewSeeds?.get(problemId) ??
-    (['natDivNat','application','prism'].includes(lesson.problems.find(p => p.id === problemId)?.generator) ? fixedReviews : null);
+    (['natDivNat','application','prism','decimalDivNat'].includes(lesson.problems.find(p => p.id === problemId)?.generator) ? fixedReviews : null);
   return { problemId, seed: allowed ? allowed[seed % allowed.length] : seed };
 }

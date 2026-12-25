@@ -1,14 +1,18 @@
 import { buddy, dots, escape, icon, math, star, syncLabel } from './ui.js';
 import { detailedSolution, displayHint } from './explanations.js';
-import { model } from './illustrations.js';
+import { model, netPicture, pyramidPicture, decimalPicture } from './illustrations.js';
+import { isDecimalLesson } from './decimal.js';
+import { pyramidLessonId } from './pyramid.js';
+import { isPrismLesson } from './prism.js';
+import { netLessonId } from './net.js';
 import { currentProblem } from './study.js';
-import { fields, keypad, prismField, prismPad } from './keypad.js';
+import { fields, keypad, prismField, prismPad, decimalField, decimalPad } from './keypad.js';
 import { prismSvg } from './prism-svg.js';
 
 const names = { concept:'개념', example:'예제', practice:'연습', review:'복습', wrong:'다시 풀기' };
 const next = text => `<button class="btn primary" data-action="next">${text} ${icon('arrow')}</button>`;
 const prose = message => escape(message).replace(/(\d+) (\d+\/\d+)/g,'$1&nbsp;$2')
-  .replace(/(\d) (cm|m|L)/g,'$1&nbsp;$2');
+  .replace(/(\d) (cm|km|kg|g|m|L)/g,'$1&nbsp;$2');
 const hint = message => `<div class="bubble" role="status">${buddy('hint',38)}<span>${prose(message)}</span></div>`;
 
 // 도형 풀이 속 짧은 계산은 등호나 숫자 한 개만 다음 줄에 남지 않게 묶는다.
@@ -26,9 +30,10 @@ function concept(lesson, t) {
   return `<div class="reading">
     <article class="card concept" data-swipe>
       <div class="concept-title">${buddy('default',40)}<h1>${c.title}</h1></div>
-      ${model(lesson.id, t.index)}
-      <p>${prose(c.text)}</p>
-      <div class="equation">${math(c.equation)}</div>
+      ${model(lesson.id, t.index, 0, c)}
+      ${lesson.id === pyramidLessonId ? '' : `
+        ${c.drawing ? '' : `<p>${prose(c.text)}</p>`}
+        <div class="equation">${math(c.equation)}</div>`}
       ${c.tip ? `<p class="tip">${prose(c.tip)}</p>` : ''}
       ${c.prompt ? hint(c.prompt) : ''}
     </article>
@@ -41,24 +46,39 @@ function concept(lesson, t) {
 
 function example(lesson,t) {
   const e = lesson.examples[t.index];
-  const prism = lesson.id === 'm6-1-02-a';
+  const decimal = isDecimalLesson(lesson);
+  const prism = isPrismLesson(lesson);
+  const net = lesson.id === netLessonId;
   const choose = e.blankStep === t.steps;
   return `<div class="reading">
     <article class="card example">
       <h1>한 줄씩 함께 풀어 봐요</h1>
       ${e.word ? `<div class="word">${wordMath(e.question)}</div>` : `<div class="equation">${math(e.question)}</div>`}
-      ${prism ? prismSvg(null,{example:t.index+1, steps:t.steps}) : ''}
-      ${e.steps.slice(0,t.steps).map((s,i) => `<div class="step"><b>${i+1}</b><span>${prism ? prismText(s) : math(s)}</span></div>`).join('')}
+      ${decimal ? decimalPicture(e,t.steps) :
+        lesson.id === pyramidLessonId ? pyramidPicture(e.figure, Number(t.steps > e.blankStep)) :
+        net ? netPicture(e.figure, t.steps > e.blankStep) :
+        prism ? prismSvg(null,{example:t.index+1, steps:t.steps}) : ''}
+      ${e.steps.slice(0,t.steps).map((s,i) => `<div class="step"><b>${i+1}</b><span>${decimal ? prose(s) : prism ? prismText(s) : math(s)}</span></div>`).join('')}
       ${choose ? hint(t.message || e.prompt || '다음 줄은 뭘까요? 알맞은 식을 골라 봐요.') +
         e.choices.map((s,i) => `<button class="choice" data-choice="${i}">${math(s)}</button>`).join('') : ''}
-      ${prism && t.steps === e.steps.length ? `<div class="solution-check"><b>확인</b><div>${prismText(e.check)}</div></div>` : ''}
+      ${(decimal || prism) && t.steps === e.steps.length ? `<div class="solution-check"><b>확인</b><div>${decimal ? prose(e.check) : prismText(e.check)}</div></div>` : ''}
     </article>
     ${choose ? '' : next(t.steps !== e.steps.length ? '다음 풀이 보기' :
       t.index + 1 < lesson.examples.length ? '다음 예제로' : '연습 시작하기')}
   </div>`;
 }
 
+function diagram(p) {
+  if (p.params.diagram === 'pyramid') return pyramidPicture(p.figure);
+  return p.params.diagram === 'net' ? netPicture(p.figure) : prismSvg(p.figure);
+}
+
 function question(p) {
+  if (p.generator === 'decimalDivNat') {
+    if (p.diagram === 'story') return `<h1 class="word">${prose(p.question)}</h1>`;
+    const expression = p.dividend + ' ÷ ' + p.divisor;
+    return `<h1 class="word decimal-sum"><span>${escape(expression)}</span>${prose(p.question.slice(expression.length))}</h1>`;
+  }
   if (p.generator === 'prism') return `<h1 class="word">${prose(p.question)}</h1>`;
   if (p.params.word) return `<h1 class="word">${wordMath(p.question)}</h1>`;
   const expression = p.question.split(/[가-힣]/, 1)[0].trimEnd();
@@ -87,7 +107,8 @@ function explanation(p, t) {
     <article class="card detailed-solution">
       <header class="solution-top">
         ${question(p)}
-        ${p.generator === 'prism' ? prismSvg(p.figure) : ''}
+        ${p.generator === 'prism' ? diagram(p) : ''}
+        ${p.generator === 'decimalDivNat' && p.diagram==='vertical' ? decimalPicture(p,1) : ''}
         <div class="bubble ${right?'good':''}" role="status">${buddy(right?'cheer':'hint',42)}
           <span>${prose(t.message)}</span></div>
       </header>
@@ -105,31 +126,33 @@ function explanation(p, t) {
   </div>`;
 }
 
-function prismExercise(p, t) {
+function singleExercise(p, t) {
+  const decimal = p.generator === 'decimalDivNat';
+  const drawing = decimal ? (p.diagram==='vertical' ? decimalPicture(p) : '') : diagram(p);
   const open = t.feedback === 'hint';
   const label = open ? '힌트 접기' : t.hintBeforeSubmit ? '힌트 다시 보기' : '힌트 보기';
   const reminder = t.attempt === 2 ? '<span class="retry-note">다시 한번 생각해 볼까요?</span>' :
     t.index === 0 && !t.hintBeforeSubmit ? '처음에 힌트 없이 맞히면 혼자 해결!' : '';
-  return `<div class="solve prism-solve">
+  return `<div class="solve ${decimal?'decimal-solve':'prism-solve'}">
     <article class="card task question-card">
       <div class="hint-row">
-        <button type="button" class="diagram-help" data-action="describe" aria-haspopup="dialog">${icon('book',18)} 그림 설명</button>
+        ${drawing ? `<button type="button" class="diagram-help" data-action="describe" aria-haspopup="dialog">${icon('book',18)} 그림 설명</button>` : ''}
         <span id="hint-status">${t.hintBeforeSubmit ? '✓ 힌트 봄' : ''}</span>
         <button class="hint-toggle" data-action="hint" aria-expanded="${open}" aria-controls="problem-hint"
           aria-describedby="${open ? 'problem-hint' : 'hint-status'}">${icon(open?'close':'info',18)} ${label}</button>
       </div>
       ${question(p)}
-      ${prismSvg(p.figure)}
+      ${drawing}
     </article>
-    <section class="prism-controls">
-      <div class="answer-row">${prismField(p,t)}</div>
+    <section class="${decimal?'decimal-controls':'prism-controls'}">
+      <div class="answer-row">${decimal ? decimalField(p,t) : prismField(p,t)}</div>
       <div class="feedback">
         <div class="input-warning" role="alert"></div>
         <div id="problem-hint" role="status">${open ?
           `<div class="bubble hint-bubble">${buddy('hint',30)}<span>${prose(displayHint(p))}</span></div>` :
           reminder}</div>
       </div>
-      ${prismPad(p,t)}
+      ${decimal ? decimalPad() : prismPad(p,t)}
     </section>
   </div>`;
 }
@@ -137,7 +160,7 @@ function prismExercise(p, t) {
 function exercise(lesson,t) {
   const p = currentProblem(lesson,t);
   if (t.feedback === 'correct' || t.feedback === 'solution') return explanation(p,t);
-  if (p.generator === 'prism') return prismExercise(p,t);
+  if (p.generator === 'prism' || p.generator === 'decimalDivNat') return singleExercise(p,t);
   const open = t.feedback === 'hint';
   const label = open ? '힌트 접기' : t.hintBeforeSubmit ? '힌트 다시 보기' : '힌트 보기';
   const retry = t.attempt === 2;
@@ -175,7 +198,8 @@ export function lessonView(lesson,t) {
     review:t.review.length,wrong:t.review.length}[t.stage];
   const percent = 100*(t.index+1)/count;
   const body = t.stage==='concept'?concept(lesson,t):t.stage==='example'?example(lesson,t):exercise(lesson,t);
-  return `<div class="lesson${lesson.id === 'm6-1-02-a' ? ' prism-lesson' : ''}">
+  const kind = lesson.id === pyramidLessonId ? ' pyramid-lesson' : lesson.id === netLessonId ? ' net-lesson' : '';
+  return `<div class="lesson${isDecimalLesson(lesson) ? ' decimal-lesson' : isPrismLesson(lesson) ? ' prism-lesson' : ''}${kind}">
     <div class="lesson-head">
       <div class="lesson-bar"><a href="#/${t.mode==='wrong'?'wrong':'home'}" aria-label="나가기">${icon('close',26)}</a>
         <strong>${t.mode==='daily'?'오늘':names[t.stage]} &nbsp;${t.index+1}/${count}</strong>${syncLabel()}</div>
