@@ -1,3 +1,5 @@
+import { isDecdiv2Lesson, pressDecdiv2 } from './decdiv2.js';
+import { decdiv2Description } from './decdiv2-svg.js';
 import { isFracdivLesson } from './fracdiv.js';
 import { fracdivDescription } from './fracdiv-svg.js';
 import { isVolumeLesson, pressVolume } from './volume.js';
@@ -269,8 +271,19 @@ function studyAction(button) {
   const volume = isVolumeLesson(lesson);
   const ratio = volume || graph || isRatioLesson(lesson);
   const fracdiv = isFracdivLesson(lesson);
-  const single = prism || decimal || ratio || fracdiv;
+  const dec2 = isDecdiv2Lesson(lesson);
+  const single = prism || decimal || ratio || fracdiv || dec2;
   const p = single && ['practice','review','wrong'].includes(study.stage) ? currentProblem(lesson,study) : null;
+  if (dec2 && (field!==undefined || key)) {
+    if (!p || canTutor(study)) return;
+    if (field!==undefined && (!/^[12]$/.test(field) || p.answer.kind!=='remainder')) return;
+    if (key && (!/^(?:\d|\.|next|del|submit)$/.test(key) ||
+        (key==='next' && p.answer.kind!=='remainder'))) return;
+  }
+  if (action==='describe' && dec2) {
+    if (p) showModal('그림 설명',escape(decdiv2Description(p)),[]);
+    return;
+  }
   if (fracdiv && (field!==undefined || key)) {
     if (!p || canTutor(study)) return;
     if (field!==undefined && (!/^[012]$/.test(field) || (field==='0' && !study.pad.mixed))) return;
@@ -300,7 +313,7 @@ function studyAction(button) {
   if (prism && p && key && key !== 'submit' && (p.answer.kind !== 'natural' || !/^(?:\d|del)$/.test(key))) return;
   tick();
   if (!single) markStudy(state, study);
-  const prefixZero = (decimal || ratio) && key==='.' && study.pad.values[1]==='';
+  const prefixZero = (decimal || ratio || dec2) && key==='.' && study.pad.values[dec2?study.pad.active:1]==='';
   let warning;
   if (action === 'hint') {
     if (!toggleHint(study)) return;
@@ -312,7 +325,8 @@ function studyAction(button) {
     warning = grade(state,lesson,study);
     if (study.feedback === 'correct' && state.settings.sound) chime();
   } else if (fracdiv && key) press(study.pad,key);
-  else if (p && key) warning = volume ? pressVolume(p,study.pad,key) :
+  else if (p && key) warning = dec2 ? pressDecdiv2(p,study.pad,key) :
+    volume ? pressVolume(p,study.pad,key) :
     graph ? pressGraph(p,study.pad,key) :
     ratio ? pressRatio(p,study.pad,key) : decimal ? pressDecimal(study.pad,key) : pressNatural(study.pad,key);
   else if (key) press(study.pad,key);
@@ -342,7 +356,7 @@ function studyAction(button) {
   render();
   const box = root.querySelector('.input-warning');
   if (warning && box) box.textContent = warning;
-  if (ratio && field!==undefined) root.querySelector('.ratio-entry')?.focus({preventScroll:true});
+  if ((ratio || dec2) && field!==undefined) root.querySelector('.ratio-entry')?.focus({preventScroll:true});
   if (prefixZero && !warning && box) box.textContent = '0을 앞에 붙였어요. 점 뒤를 채워요.';
   if (option !== undefined) root.querySelector('[data-option][aria-checked="true"]')?.focus({preventScroll:true});
   if (p && key && (key !== 'submit' || warning)) root.querySelector(`[data-key="${key}"]`)?.focus({preventScroll:true});

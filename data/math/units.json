@@ -81,7 +81,15 @@
           ]
         },
         { "id": "m6-2-02", "no": 2, "title": "공간과 입체", "status": "soon", "lessons": [] },
-        { "id": "m6-2-03", "no": 3, "title": "소수의 나눗셈", "status": "soon", "lessons": [] },
+        {
+          "id": "m6-2-03", "no": 3, "title": "소수의 나눗셈", "status": "open",
+          "completionLessonIds": ["m6-2-03-a", "m6-2-03-b", "m6-2-03-c"],
+          "lessons": [
+            { "id": "m6-2-03-a", "title": "(소수)÷(소수)", "file": "lessons/m6-2-03-a.json", "challengeFile": "challenges-62-03-a.json" },
+            { "id": "m6-2-03-b", "title": "(자연수)÷(소수)와 몫의 반올림", "file": "lessons/m6-2-03-b.json", "challengeFile": "challenges-62-03-b.json" },
+            { "id": "m6-2-03-c", "title": "나누어 주고 남는 양과 활용", "file": "lessons/m6-2-03-c.json", "challengeFile": "challenges-62-03-c.json" }
+          ]
+        },
         { "id": "m6-2-04", "no": 4, "title": "비례식과 비례배분", "status": "soon", "lessons": [] },
         { "id": "m6-2-05", "no": 5, "title": "원의 둘레와 넓이", "status": "soon", "lessons": [] },
         { "id": "m6-2-06", "no": 6, "title": "원기둥, 원뿔, 구", "status": "soon", "lessons": [] }

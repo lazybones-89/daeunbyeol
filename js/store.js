@@ -1,3 +1,4 @@
+import { isDecdiv2Lesson, decdiv2Session } from './decdiv2.js';
 import { isFracdivLesson, fracdivSession } from './fracdiv.js';
 import { isVolumeLesson, volumeSession } from './volume.js';
 import { isGraphLesson } from './graph.js';
@@ -104,7 +105,8 @@ function validate(s, lessons) {
         t.score > (count || lesson.problems.length) || t.reviewScore > t.review.length ||
         !badges(t.badges) || ![1,2].includes(t.attempt) ||
         ![0,1,2].includes(t.pad.active) || typeof t.pad.mixed !== 'boolean' ||
-        (isFracdivLesson(lesson) ? !fracdivSession(lesson,t) :
+        (isDecdiv2Lesson(lesson) ? !decdiv2Session(lesson,t) :
+          isFracdivLesson(lesson) ? !fracdivSession(lesson,t) :
           isVolumeLesson(lesson) ? !volumeSession(lesson,t) :
           isGraphLesson(lesson) || isRatioLesson(lesson) ? !ratioSession(lesson,t) :
           isDecimalLesson(lesson) ? !decimalSession(lesson,t) :

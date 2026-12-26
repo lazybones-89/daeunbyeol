@@ -259,5 +259,18 @@
   "fdBoth": {"title":"두 대분수 바꾸기","cards":["fdBoth-1","fdBoth-2"]},
   "fdCount": {"title":"한 번에 쓰는 양 찾기","cards":["fdCount-1","fdCount-2"]},
   "fdExact": {"title":"개수 확인하기","cards":["fdExact-1","fdExact-2"]},
-  "fdRate": {"title":"한 단위에 해당하는 양 구하기","cards":["fdRate-1","fdRate-2"]}
+  "fdRate": {"title":"한 단위에 해당하는 양 구하기","cards":["fdRate-1","fdRate-2"]},
+  "dsPlaces": {"title":"소수 자릿수 세기","cards":["dsPlaces-1","dsPlaces-2"]},
+  "dsShift": {"title":"두 소수점 함께 옮기기","cards":["dsShift-1","dsShift-2"]},
+  "dsPad": {"title":"빈자리에 영 채우기","cards":["dsPad-1","dsPad-2"]},
+  "dsDivide": {"title":"자연수끼리 나누기","cards":["dsDivide-1","dsDivide-2"]},
+  "dsLess": {"title":"몫의 첫 자리에 영 쓰기","cards":["dsLess-1","dsLess-2"]},
+  "dsPoint": {"title":"몫의 소수점 맞추기","cards":["dsPoint-1","dsPoint-2"]},
+  "dsNat": {"title":"자연수에 소수점 표시하기","cards":["dsNat-1","dsNat-2"]},
+  "dsLarger": {"title":"몫의 크기 가늠하기","cards":["dsLarger-1","dsLarger-2"]},
+  "dsUp": {"title":"한 자리 더 보고 올리기","cards":["dsUp-1","dsUp-2"]},
+  "dsKeep": {"title":"한 자리 더 보고 버리기","cards":["dsKeep-1","dsKeep-2"]},
+  "dsScale": {"title":"한 묶음의 양으로 나누기","cards":["dsScale-1","dsScale-2"]},
+  "dsCount": {"title":"온전한 개수까지만 세기","cards":["dsCount-1","dsCount-2"]},
+  "dsRestore": {"title":"남은 양을 원래 단위로 바꾸기","cards":["dsRestore-1","dsRestore-2"]}
 }

@@ -1,3 +1,4 @@
+import { isDecdiv2Lesson, validateDecdiv2 } from './decdiv2.js';
 import { isFracdivLesson, validateFracdiv } from './fracdiv.js';
 import { isVolumeLesson, validateVolumes } from './volume.js';
 import { isGraphLesson, validateGraphs } from './graph.js';
@@ -45,6 +46,10 @@ export async function loadData() {
           !unit.lessons.every(l => ids.includes(l.id))) invalid();
       lesson.completionLessonIds = ids;
     }
+    if (isDecdiv2Lesson(lesson)) {
+      if (unit.id!=='m6-2-03' || lesson.completionLessonIds?.join()!=='m6-2-03-a,m6-2-03-b,m6-2-03-c') invalid();
+      validateDecdiv2(lesson);
+    } else if (lesson.problems.some(p => p.generator==='decdiv2')) invalid();
     if (isFracdivLesson(lesson)) {
       if (unit.id!=='m6-2-01' || lesson.completionLessonIds?.join()!=='m6-2-01-a,m6-2-01-b,m6-2-01-c') invalid();
       validateFracdiv(lesson);

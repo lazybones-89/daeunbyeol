@@ -1,10 +1,11 @@
+import { isDecdiv2Lesson, decdiv2Field, decdiv2Pad } from './decdiv2.js';
 import { isFracdivLesson } from './fracdiv.js';
 import { isVolumeLesson } from './volume.js';
 import { isGraphLesson } from './graph.js';
 import { isRatioLesson } from './ratio.js';
 import { buddy, dots, escape, icon, math, star, syncLabel } from './ui.js';
 import { detailedSolution, displayHint } from './explanations.js';
-import { model, netPicture, pyramidPicture, decimalPicture, ratioPicture, graphPicture, volumePicture, fracdivPicture } from './illustrations.js';
+import { model, netPicture, pyramidPicture, decimalPicture, ratioPicture, graphPicture, volumePicture, decdiv2Picture, fracdivPicture } from './illustrations.js';
 import { isDecimalLesson } from './decimal.js';
 import { pyramidLessonId } from './pyramid.js';
 import { isPrismLesson } from './prism.js';
@@ -53,15 +54,16 @@ function example(lesson,t) {
   const graph = isGraphLesson(lesson);
   const volume = isVolumeLesson(lesson);
   const ratio = volume || graph || isRatioLesson(lesson);
-  const decimal = isDecimalLesson(lesson) || ratio;
+  const dec2 = isDecdiv2Lesson(lesson);
+  const decimal = isDecimalLesson(lesson) || ratio || dec2;
   const prism = isPrismLesson(lesson);
   const net = lesson.id === netLessonId;
   const choose = e.blankStep === t.steps;
   return `<div class="reading">
     <article class="card example">
       <h1>한 줄씩 함께 풀어 봐요</h1>
-      ${e.word ? `<div class="word">${wordMath(e.question)}</div>` : `<div class="equation">${math(e.question)}</div>`}
-      ${fd ? fracdivPicture(e) : volume ? volumePicture(e) : graph ? graphPicture(e,t.steps===e.steps.length) : ratio ? ratioPicture(e) : decimal ? decimalPicture(e,t.steps) :
+      ${e.word ? `<div class="word">${dec2 ? prose(e.question) : wordMath(e.question)}</div>` : `<div class="equation">${math(e.question)}</div>`}
+      ${dec2 ? decdiv2Picture(e,t.steps===e.steps.length) : fd ? fracdivPicture(e) : volume ? volumePicture(e) : graph ? graphPicture(e,t.steps===e.steps.length) : ratio ? ratioPicture(e) : decimal ? decimalPicture(e,t.steps) :
         lesson.id === pyramidLessonId ? pyramidPicture(e.figure, Number(t.steps > e.blankStep)) :
         net ? netPicture(e.figure, t.steps > e.blankStep) :
         prism ? prismSvg(null,{example:t.index+1, steps:t.steps}) : ''}
@@ -82,6 +84,11 @@ function diagram(p) {
 
 function question(p) {
   if (['graph','volume'].includes(p.generator)) return `<h1 class="word">${prose(p.question)}</h1>`;
+  if (p.generator==='decdiv2') {
+    if (p.op==='remain') return `<h1 class="word">${prose(p.question)}</h1>`;
+    const expr=p.dividend+' ÷ '+p.divisor;
+    return `<h1 class="word decimal-sum"><span>${escape(expr)}</span>${escape(p.question.slice(expr.length))}</h1>`;
+  }
   if (p.generator === 'decimalDivNat') {
     if (p.diagram === 'story') return `<h1 class="word">${prose(p.question)}</h1>`;
     const expression = p.dividend + ' ÷ ' + p.divisor;
@@ -117,6 +124,7 @@ function explanation(p, t) {
     <article class="card detailed-solution">
       <header class="solution-top">
         ${question(p)}
+        ${p.generator==='decdiv2' ? decdiv2Picture(p,true) : ''}
         ${fd && p.model ? fracdivPicture(p) : ''}
         ${p.generator === 'volume' && p.model ? volumePicture(p) : ''}
         ${p.generator === 'graph' && p.model ? graphPicture(p,true) : ''}
@@ -143,8 +151,9 @@ function singleExercise(p, t) {
   const graph = p.generator === 'graph';
   const volume = p.generator === 'volume';
   const ratio = volume || graph || p.generator === 'ratio';
-  const decimal = p.generator === 'decimalDivNat' || ratio;
-  const drawing = volume && p.model ? volumePicture(p) : graph && p.model ? graphPicture(p) :
+  const dec2 = p.generator==='decdiv2';
+  const decimal = p.generator === 'decimalDivNat' || ratio || dec2;
+  const drawing = dec2 ? decdiv2Picture(p) : volume && p.model ? volumePicture(p) : graph && p.model ? graphPicture(p) :
     decimal ? (p.diagram==='vertical' ? decimalPicture(p) : '') : diagram(p);
   const open = t.feedback === 'hint';
   const label = open ? '힌트 접기' : t.hintBeforeSubmit ? '힌트 다시 보기' : '힌트 보기';
@@ -162,14 +171,14 @@ function singleExercise(p, t) {
       ${drawing}
     </article>
     <section class="${decimal?'decimal-controls':'prism-controls'}">
-      <div class="answer-row">${ratio ? ratioField(p,t) : decimal ? decimalField(p,t) : prismField(p,t)}</div>
+      <div class="answer-row">${dec2 ? decdiv2Field(p,t) : ratio ? ratioField(p,t) : decimal ? decimalField(p,t) : prismField(p,t)}</div>
       <div class="feedback">
         <div class="input-warning" role="alert"></div>
         <div id="problem-hint" role="status">${open ?
           `<div class="bubble hint-bubble">${buddy('hint',30)}<span>${prose(displayHint(p))}</span></div>` :
           reminder}</div>
       </div>
-      ${ratio ? ratioPad(p,t) : decimal ? decimalPad() : prismPad(p,t)}
+      ${dec2 ? decdiv2Pad(p) : ratio ? ratioPad(p,t) : decimal ? decimalPad() : prismPad(p,t)}
     </section>
   </div>`;
 }
@@ -177,7 +186,7 @@ function singleExercise(p, t) {
 function exercise(lesson,t) {
   const p = currentProblem(lesson,t);
   if (t.feedback === 'correct' || t.feedback === 'solution') return explanation(p,t);
-  if (['prism','decimalDivNat','ratio','graph','volume'].includes(p.generator)) return singleExercise(p,t);
+  if (['decdiv2','prism','decimalDivNat','ratio','graph','volume'].includes(p.generator)) return singleExercise(p,t);
   const open = t.feedback === 'hint';
   const label = open ? '힌트 접기' : t.hintBeforeSubmit ? '힌트 다시 보기' : '힌트 보기';
   const fd = p.generator==='fracdiv';
@@ -220,7 +229,8 @@ export function lessonView(lesson,t) {
   const percent = 100*(t.index+1)/count;
   const body = t.stage==='concept'?concept(lesson,t):t.stage==='example'?example(lesson,t):exercise(lesson,t);
   const kind = lesson.id === pyramidLessonId ? ' pyramid-lesson' : lesson.id === netLessonId ? ' net-lesson' : '';
-  const layout = isFracdivLesson(lesson) ? ' fracdiv-lesson' :
+  const layout = isDecdiv2Lesson(lesson) ? ' decimal-lesson decdiv2-lesson' :
+    isFracdivLesson(lesson) ? ' fracdiv-lesson' :
     isVolumeLesson(lesson) ? ' decimal-lesson ratio-lesson graph-lesson volume-lesson' :
     isGraphLesson(lesson) ? ' decimal-lesson ratio-lesson graph-lesson' : isRatioLesson(lesson) ? ' decimal-lesson ratio-lesson' :
     isDecimalLesson(lesson) ? ' decimal-lesson' : isPrismLesson(lesson) ? ' prism-lesson' : '';
