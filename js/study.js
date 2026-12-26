@@ -1,3 +1,4 @@
+import { volumeGrade } from './volume.js';
 import { ratioGrade } from './ratio.js';
 import { prismGrade } from './prism.js';
 import { decimalGrade } from './decimal.js';
@@ -11,6 +12,7 @@ export { earned } from './rewards.js';
 export const badgeNames = {
   'm6-1-04-done': '비와 비율',
   'm6-1-05-done': '여러 가지 그래프',
+  'm6-1-06-done': '직육면체의 겉넓이와 부피',
   'm6-1-03-done': '소수의 나눗셈',
   'first-lesson': '첫 공부', 'm6-1-01-done': '분수의 나눗셈', 'm6-1-02-done': '각기둥과 각뿔', 'three-days': '한 주에 3일', 'ten-solved': '10문제 졸업'
 };
@@ -137,7 +139,8 @@ function gradeFraction(p, t) {
 export function grade(state, lesson, t) {
   if (!acceptingAnswer(t)) return;
   const p = currentProblem(lesson, t);
-  const {valid, correct, message} = ['ratio','graph'].includes(p.generator) ? ratioGrade(p,t) :
+  const {valid, correct, message} = p.generator==='volume' ? volumeGrade(p,t) :
+    ['ratio','graph'].includes(p.generator) ? ratioGrade(p,t) :
     p.generator === 'decimalDivNat' ? decimalGrade(p,t) :
     p.generator === 'prism' ? prismGrade(p, t) : gradeFraction(p, t);
   if (!valid) return message;

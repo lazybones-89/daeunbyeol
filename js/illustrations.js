@@ -1,5 +1,7 @@
 import { graphSVG } from './graph-svg.js';
 import { ratioSVG, ratioViews } from './ratio-svg.js';
+import { isVolumeLesson } from './volume.js';
+import { volumeSVG } from './volume-svg.js';
 import { isGraphLesson } from './graph.js';
 import { isRatioLesson } from './ratio.js';
 import { prismSvg } from './prism-svg.js';
@@ -16,6 +18,9 @@ export const decimalPicture = (item,view=0) =>
 
 export const ratioPicture = (item,view=0) =>
   ratioSVG(item, !!globalThis.document?.documentElement?.classList.contains('large'), view);
+
+export const volumePicture = item =>
+  volumeSVG(item, !!globalThis.document?.documentElement?.classList.contains('large'));
 
 export const graphPicture = (item,solved=false) =>
   graphSVG(item, !!globalThis.document?.documentElement?.classList.contains('large'), solved);
@@ -115,6 +120,7 @@ const water = [
   '다섯 병에 든 물과 컵에 든 물을 합치면 처음의 4 L예요.'
 ];
 export function model(lessonId, i, view = 0, card) {
+  if (isVolumeLesson({id:lessonId})) return volumePicture(card);
   if (isGraphLesson({id:lessonId})) return graphModel(card,Number(view));
   if (isRatioLesson({id:lessonId})) return decimalModel(card,Number(view),true);
   if (isDecimalLesson({id:lessonId})) return decimalModel(card,Number(view));

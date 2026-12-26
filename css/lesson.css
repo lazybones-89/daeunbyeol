@@ -595,3 +595,17 @@
   .graph-lesson .graph-svg {max-width:380px}
 }
 
+/* 직육면체 그림은 한 화면에 들어가는 그래프용 패드와 조합한다. */
+.volume-svg {display:block; width:100%; max-width:312px; margin-inline:auto; height:auto; flex:none}
+.volume-svg text {letter-spacing:normal}
+.volume-lesson .solution-top .volume-svg {margin-block:5px}
+.volume-lesson .decimal-value {font-variant-numeric:tabular-nums; line-height:1.25}
+.volume-lesson .decimal-value b {font-size:clamp(22px,7.4vw,30px); line-height:1.25}
+.volume-lesson .decimal-value span,.volume-lesson .solution-answer {line-height:1.35}
+.volume-lesson .work {line-height:1.4}
+.volume-lesson .pick-grid button {padding:0 4px; line-height:1.38}
+.volume-lesson .word {word-break:keep-all}
+@media (min-width:768px) and (orientation:landscape) {
+  .volume-lesson .volume-svg {max-width:376px}
+}
+

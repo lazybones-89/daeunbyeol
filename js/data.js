@@ -1,3 +1,4 @@
+import { isVolumeLesson, validateVolumes } from './volume.js';
 import { isGraphLesson, validateGraphs } from './graph.js';
 import { isRatioLesson, validateRatios } from './ratio.js';
 import { isPrismLesson, validatePrisms } from './prism.js';
@@ -43,6 +44,10 @@ export async function loadData() {
           !unit.lessons.every(l => ids.includes(l.id))) invalid();
       lesson.completionLessonIds = ids;
     }
+    if (isVolumeLesson(lesson)) {
+      if (unit.id!=='m6-1-06' || lesson.completionLessonIds?.join()!=='m6-1-06-a,m6-1-06-b,m6-1-06-c') invalid();
+      validateVolumes(lesson);
+    } else if (lesson.problems.some(p => p.generator==='volume')) invalid();
     if (isGraphLesson(lesson)) {
       if (unit.id!=='m6-1-05' || lesson.completionLessonIds?.join()!=='m6-1-05-a,m6-1-05-b,m6-1-05-c') invalid();
       validateGraphs(lesson);

@@ -1,3 +1,5 @@
+import { isVolumeLesson, pressVolume } from './volume.js';
+import { volumeDescription } from './volume-svg.js';
 import { isGraphLesson, pressGraph } from './graph.js';
 import { graphDescription } from './graph-svg.js';
 import { isRatioLesson, paired, pressRatio } from './ratio.js';
@@ -262,7 +264,8 @@ function studyAction(button) {
   const prism = isPrismLesson(lesson);
   const decimal = isDecimalLesson(lesson);
   const graph = isGraphLesson(lesson);
-  const ratio = graph || isRatioLesson(lesson);
+  const volume = isVolumeLesson(lesson);
+  const ratio = volume || graph || isRatioLesson(lesson);
   const single = prism || decimal || ratio;
   const p = single && ['practice','review','wrong'].includes(study.stage) ? currentProblem(lesson,study) : null;
   if (ratio && (field!==undefined || key)) {
@@ -270,8 +273,8 @@ function studyAction(button) {
     if (field!==undefined && (!paired(p) || !/^[12]$/.test(field))) return;
     if (key && (key!=='submit' && p.answer.kind==='choice' || !/^(?:\d|\.|del|next|submit)$/.test(key))) return;
   }
-  if (action === 'describe' && graph && p?.model) {
-    showModal('그림 설명', escape(graphDescription(p)), []);
+  if (action === 'describe' && (graph || volume) && p?.model) {
+    showModal('그림 설명', escape(volume ? volumeDescription(p) : graphDescription(p)), []);
     return;
   }
   if (action === 'describe' && p && !ratio) {
@@ -296,7 +299,8 @@ function studyAction(button) {
   else if (key === 'submit') {
     warning = grade(state,lesson,study);
     if (study.feedback === 'correct' && state.settings.sound) chime();
-  } else if (p && key) warning = graph ? pressGraph(p,study.pad,key) :
+  } else if (p && key) warning = volume ? pressVolume(p,study.pad,key) :
+    graph ? pressGraph(p,study.pad,key) :
     ratio ? pressRatio(p,study.pad,key) : decimal ? pressDecimal(study.pad,key) : pressNatural(study.pad,key);
   else if (key) press(study.pad,key);
   else if (action==='prev' && study.stage==='concept' && study.index > 0) study.index--;

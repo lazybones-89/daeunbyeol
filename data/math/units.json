@@ -56,7 +56,15 @@
             { "id": "m6-1-05-c", "title": "그래프 비교와 알맞은 그래프 고르기", "file": "lessons/m6-1-05-c.json", "challengeFile": "challenges-05-c.json" }
           ]
         },
-        { "id": "m6-1-06", "no": 6, "title": "직육면체의 겉넓이와 부피", "status": "soon", "lessons": [] }
+        {
+          "id": "m6-1-06", "no": 6, "title": "직육면체의 겉넓이와 부피", "status": "open",
+          "completionLessonIds": ["m6-1-06-a", "m6-1-06-b", "m6-1-06-c"],
+          "lessons": [
+            { "id": "m6-1-06-a", "title": "직육면체와 정육면체의 부피", "file": "lessons/m6-1-06-a.json", "challengeFile": "challenges-06-a.json" },
+            { "id": "m6-1-06-b", "title": "직육면체와 정육면체의 겉넓이", "file": "lessons/m6-1-06-b.json", "challengeFile": "challenges-06-b.json" },
+            { "id": "m6-1-06-c", "title": "겉넓이와 부피의 활용과 비교", "file": "lessons/m6-1-06-c.json", "challengeFile": "challenges-06-c.json" }
+          ]
+        }
       ]
     },
     {
