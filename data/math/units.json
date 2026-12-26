@@ -80,7 +80,15 @@
             { "id": "m6-2-01-c", "title": "대분수의 나눗셈과 활용", "file": "lessons/m6-2-01-c.json", "challengeFile": "challenges-62-01-c.json" }
           ]
         },
-        { "id": "m6-2-02", "no": 2, "title": "공간과 입체", "status": "soon", "lessons": [] },
+        {
+          "id": "m6-2-02", "no": 2, "title": "공간과 입체", "status": "open",
+          "completionLessonIds": ["m6-2-02-a", "m6-2-02-b", "m6-2-02-c"],
+          "lessons": [
+            { "id": "m6-2-02-a", "title": "쌓은 모양과 쌓기나무의 개수", "file": "lessons/m6-2-02-a.json", "challengeFile": "challenges-62-02-a.json" },
+            { "id": "m6-2-02-b", "title": "위·앞·옆에서 본 모양과 층별로 나타낸 모양", "file": "lessons/m6-2-02-b.json", "challengeFile": "challenges-62-02-b.json" },
+            { "id": "m6-2-02-c", "title": "여러 가지 모양 만들기와 공간 감각 활용", "file": "lessons/m6-2-02-c.json", "challengeFile": "challenges-62-02-c.json" }
+          ]
+        },
         {
           "id": "m6-2-03", "no": 3, "title": "소수의 나눗셈", "status": "open",
           "completionLessonIds": ["m6-2-03-a", "m6-2-03-b", "m6-2-03-c"],
@@ -90,7 +98,15 @@
             { "id": "m6-2-03-c", "title": "나누어 주고 남는 양과 활용", "file": "lessons/m6-2-03-c.json", "challengeFile": "challenges-62-03-c.json" }
           ]
         },
-        { "id": "m6-2-04", "no": 4, "title": "비례식과 비례배분", "status": "soon", "lessons": [] },
+        {
+          "id": "m6-2-04", "no": 4, "title": "비례식과 비례배분", "status": "open",
+          "completionLessonIds": ["m6-2-04-a", "m6-2-04-b", "m6-2-04-c"],
+          "lessons": [
+            { "id": "m6-2-04-a", "title": "비의 성질과 간단한 자연수의 비로 나타내기", "file": "lessons/m6-2-04-a.json", "challengeFile": "challenges-62-04-a.json" },
+            { "id": "m6-2-04-b", "title": "비례식과 비례식의 성질", "file": "lessons/m6-2-04-b.json", "challengeFile": "challenges-62-04-b.json" },
+            { "id": "m6-2-04-c", "title": "비례배분과 실생활 활용 문제", "file": "lessons/m6-2-04-c.json", "challengeFile": "challenges-62-04-c.json" }
+          ]
+        },
         { "id": "m6-2-05", "no": 5, "title": "원의 둘레와 넓이", "status": "soon", "lessons": [] },
         { "id": "m6-2-06", "no": 6, "title": "원기둥, 원뿔, 구", "status": "soon", "lessons": [] }
       ]

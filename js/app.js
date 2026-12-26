@@ -1,4 +1,8 @@
+import { isSpaceLesson, pressSpace } from './space.js';
+import { isPropLesson, pressProp } from './prop.js';
 import { isDecdiv2Lesson, pressDecdiv2 } from './decdiv2.js';
+import { spaceDescription } from './space-svg.js';
+import { propDescription } from './prop-svg.js';
 import { decdiv2Description } from './decdiv2-svg.js';
 import { isFracdivLesson } from './fracdiv.js';
 import { fracdivDescription } from './fracdiv-svg.js';
@@ -272,8 +276,20 @@ function studyAction(button) {
   const ratio = volume || graph || isRatioLesson(lesson);
   const fracdiv = isFracdivLesson(lesson);
   const dec2 = isDecdiv2Lesson(lesson);
-  const single = prism || decimal || ratio || fracdiv || dec2;
+  const space = isSpaceLesson(lesson), prop = isPropLesson(lesson);
+  const single = prism || decimal || ratio || fracdiv || dec2 || space || prop;
   const p = single && ['practice','review','wrong'].includes(study.stage) ? currentProblem(lesson,study) : null;
+  if ((space || prop) && (field!==undefined || key)) {
+    if (!p || canTutor(study)) return;
+    const two = ['ratio','share'].includes(p.answer.kind);
+    if (field!==undefined && (!two || !/^[12]$/.test(field))) return;
+    if (key && key!=='submit' && (p.answer.kind==='choice' ||
+        (!/^(?:\d|del)$/.test(key) && !(key==='next' && two)))) return;
+  }
+  if (action==='describe' && (space || prop)) {
+    if (p) showModal('그림 설명',escape(space ? spaceDescription(p) : propDescription(p)),[]);
+    return;
+  }
   if (dec2 && (field!==undefined || key)) {
     if (!p || canTutor(study)) return;
     if (field!==undefined && (!/^[12]$/.test(field) || p.answer.kind!=='remainder')) return;
@@ -325,7 +341,8 @@ function studyAction(button) {
     warning = grade(state,lesson,study);
     if (study.feedback === 'correct' && state.settings.sound) chime();
   } else if (fracdiv && key) press(study.pad,key);
-  else if (p && key) warning = dec2 ? pressDecdiv2(p,study.pad,key) :
+  else if (p && key) warning = space ? pressSpace(p,study.pad,key) :
+    prop ? pressProp(p,study.pad,key) : dec2 ? pressDecdiv2(p,study.pad,key) :
     volume ? pressVolume(p,study.pad,key) :
     graph ? pressGraph(p,study.pad,key) :
     ratio ? pressRatio(p,study.pad,key) : decimal ? pressDecimal(study.pad,key) : pressNatural(study.pad,key);
@@ -356,7 +373,7 @@ function studyAction(button) {
   render();
   const box = root.querySelector('.input-warning');
   if (warning && box) box.textContent = warning;
-  if ((ratio || dec2) && field!==undefined) root.querySelector('.ratio-entry')?.focus({preventScroll:true});
+  if ((ratio || dec2 || prop) && field!==undefined) root.querySelector('.ratio-entry')?.focus({preventScroll:true});
   if (prefixZero && !warning && box) box.textContent = '0을 앞에 붙였어요. 점 뒤를 채워요.';
   if (option !== undefined) root.querySelector('[data-option][aria-checked="true"]')?.focus({preventScroll:true});
   if (p && key && (key !== 'submit' || warning)) root.querySelector(`[data-key="${key}"]`)?.focus({preventScroll:true});

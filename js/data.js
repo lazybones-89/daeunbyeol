@@ -1,3 +1,5 @@
+import { isSpaceLesson, validateSpace } from './space.js';
+import { isPropLesson, validateProp } from './prop.js';
 import { isDecdiv2Lesson, validateDecdiv2 } from './decdiv2.js';
 import { isFracdivLesson, validateFracdiv } from './fracdiv.js';
 import { isVolumeLesson, validateVolumes } from './volume.js';
@@ -46,6 +48,14 @@ export async function loadData() {
           !unit.lessons.every(l => ids.includes(l.id))) invalid();
       lesson.completionLessonIds = ids;
     }
+    if (isSpaceLesson(lesson)) {
+      if (unit.id!=='m6-2-02' || lesson.completionLessonIds?.join()!=='m6-2-02-a,m6-2-02-b,m6-2-02-c') invalid();
+      validateSpace(lesson);
+    } else if (lesson.problems.some(p => p.generator==='space')) invalid();
+    if (isPropLesson(lesson)) {
+      if (unit.id!=='m6-2-04' || lesson.completionLessonIds?.join()!=='m6-2-04-a,m6-2-04-b,m6-2-04-c') invalid();
+      validateProp(lesson);
+    } else if (lesson.problems.some(p => p.generator==='prop')) invalid();
     if (isDecdiv2Lesson(lesson)) {
       if (unit.id!=='m6-2-03' || lesson.completionLessonIds?.join()!=='m6-2-03-a,m6-2-03-b,m6-2-03-c') invalid();
       validateDecdiv2(lesson);

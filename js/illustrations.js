@@ -1,6 +1,10 @@
 import { graphSVG } from './graph-svg.js';
 import { ratioSVG, ratioViews } from './ratio-svg.js';
+import { isSpaceLesson } from './space.js';
+import { isPropLesson } from './prop.js';
 import { isDecdiv2Lesson } from './decdiv2.js';
+import { spaceSvg } from './space-svg.js';
+import { propSvg } from './prop-svg.js';
 import { decdiv2Svg } from './decdiv2-svg.js';
 import { isFracdivLesson } from './fracdiv.js';
 import { isVolumeLesson } from './volume.js';
@@ -23,6 +27,8 @@ export const decimalPicture = (item,view=0) =>
 export const ratioPicture = (item,view=0) =>
   ratioSVG(item, !!globalThis.document?.documentElement?.classList.contains('large'), view);
 
+export const spacePicture = (item,reveal=false) => spaceSvg(item,reveal);
+export const propPicture = (item,reveal=false) => propSvg(item,reveal);
 export const decdiv2Picture = (item,reveal=false) => decdiv2Svg(item,reveal);
 export const fracdivPicture = item =>
   fracdivSVG(item, !!globalThis.document?.documentElement?.classList.contains('large'));
@@ -128,6 +134,8 @@ const water = [
   '다섯 병에 든 물과 컵에 든 물을 합치면 처음의 4 L예요.'
 ];
 export function model(lessonId, i, view = 0, card) {
+  if (isSpaceLesson({id:lessonId})) return spacePicture(card,true);
+  if (isPropLesson({id:lessonId})) return propPicture(card,true);
   if (isDecdiv2Lesson({id:lessonId})) return decdiv2Picture(card,true);
   if (isFracdivLesson({id:lessonId})) return fracdivPicture(card);
   if (isVolumeLesson({id:lessonId})) return volumePicture(card);

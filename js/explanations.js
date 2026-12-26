@@ -1,3 +1,5 @@
+import { spaceSolution } from './space.js';
+import { propSolution } from './prop.js';
 import { decdiv2Solution } from './decdiv2.js';
 import { fracdivSolution } from './fracdiv.js';
 import { volumeSolution } from './volume.js';
@@ -10,7 +12,7 @@ import { josa } from './josa.js';
 // Also check the fractional part of a mixed number as a separate token.
 export function displayHint(problem) {
   const hint = problem.hints[0];
-  if (['decdiv2','fracdiv','volume','graph','ratio','prism','decimalDivNat'].includes(problem.generator)) return hint;
+  if (['space','prop','decdiv2','fracdiv','volume','graph','ratio','prism','decimalDivNat'].includes(problem.generator)) return hint;
   const reveals = [...hint.matchAll(/(?:(\d+) )?(\d+\/\d+)/g)].some(([full, whole, part]) =>
     equalFractions(full, problem.answer.value) || (whole && equalFractions(part, problem.answer.value)));
   if (!reveals) return hint;
@@ -222,6 +224,8 @@ function application({params, seed, answer}, {add, check, y}) {
 
 // Presentation only. Never save the steps, infer operands from prose or reselect a seed.
 export function detailedSolution(problem) {
+  if (problem.generator==='space') return spaceSolution(problem);
+  if (problem.generator==='prop') return propSolution(problem);
   if (problem.generator==='decdiv2') return decdiv2Solution(problem);
   if (problem.generator==='fracdiv') return fracdivSolution(problem);
   if (problem.generator==='volume') return volumeSolution(problem);
