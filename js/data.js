@@ -1,3 +1,4 @@
+import { isGraphLesson, validateGraphs } from './graph.js';
 import { isRatioLesson, validateRatios } from './ratio.js';
 import { isPrismLesson, validatePrisms } from './prism.js';
 import { isDecimalLesson, validateDecimals } from './decimal.js';
@@ -42,6 +43,10 @@ export async function loadData() {
           !unit.lessons.every(l => ids.includes(l.id))) invalid();
       lesson.completionLessonIds = ids;
     }
+    if (isGraphLesson(lesson)) {
+      if (unit.id!=='m6-1-05' || lesson.completionLessonIds?.join()!=='m6-1-05-a,m6-1-05-b,m6-1-05-c') invalid();
+      validateGraphs(lesson);
+    } else if (lesson.problems.some(p => p.generator==='graph')) invalid();
     if (isRatioLesson(lesson)) {
       if (unit.id!=='m6-1-04' || lesson.completionLessonIds?.join()!=='m6-1-04-a,m6-1-04-b,m6-1-04-c') invalid();
       validateRatios(lesson);

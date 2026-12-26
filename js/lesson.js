@@ -1,7 +1,8 @@
+import { isGraphLesson } from './graph.js';
 import { isRatioLesson } from './ratio.js';
 import { buddy, dots, escape, icon, math, star, syncLabel } from './ui.js';
 import { detailedSolution, displayHint } from './explanations.js';
-import { model, netPicture, pyramidPicture, decimalPicture, ratioPicture } from './illustrations.js';
+import { model, netPicture, pyramidPicture, decimalPicture, ratioPicture, graphPicture } from './illustrations.js';
 import { isDecimalLesson } from './decimal.js';
 import { pyramidLessonId } from './pyramid.js';
 import { isPrismLesson } from './prism.js';
@@ -47,7 +48,8 @@ function concept(lesson, t) {
 
 function example(lesson,t) {
   const e = lesson.examples[t.index];
-  const ratio = isRatioLesson(lesson);
+  const graph = isGraphLesson(lesson);
+  const ratio = graph || isRatioLesson(lesson);
   const decimal = isDecimalLesson(lesson) || ratio;
   const prism = isPrismLesson(lesson);
   const net = lesson.id === netLessonId;
@@ -56,7 +58,7 @@ function example(lesson,t) {
     <article class="card example">
       <h1>한 줄씩 함께 풀어 봐요</h1>
       ${e.word ? `<div class="word">${wordMath(e.question)}</div>` : `<div class="equation">${math(e.question)}</div>`}
-      ${ratio ? ratioPicture(e) : decimal ? decimalPicture(e,t.steps) :
+      ${graph ? graphPicture(e,t.steps===e.steps.length) : ratio ? ratioPicture(e) : decimal ? decimalPicture(e,t.steps) :
         lesson.id === pyramidLessonId ? pyramidPicture(e.figure, Number(t.steps > e.blankStep)) :
         net ? netPicture(e.figure, t.steps > e.blankStep) :
         prism ? prismSvg(null,{example:t.index+1, steps:t.steps}) : ''}
@@ -76,6 +78,7 @@ function diagram(p) {
 }
 
 function question(p) {
+  if (p.generator === 'graph') return `<h1 class="word">${prose(p.question)}</h1>`;
   if (p.generator === 'decimalDivNat') {
     if (p.diagram === 'story') return `<h1 class="word">${prose(p.question)}</h1>`;
     const expression = p.dividend + ' ÷ ' + p.divisor;
@@ -110,6 +113,7 @@ function explanation(p, t) {
     <article class="card detailed-solution">
       <header class="solution-top">
         ${question(p)}
+        ${p.generator === 'graph' && p.model ? graphPicture(p,true) : ''}
         ${p.generator === 'prism' ? diagram(p) : ''}
         ${p.generator === 'decimalDivNat' && p.diagram==='vertical' ? decimalPicture(p,1) : ''}
         <div class="bubble ${right?'good':''}" role="status">${buddy(right?'cheer':'hint',42)}
@@ -130,9 +134,10 @@ function explanation(p, t) {
 }
 
 function singleExercise(p, t) {
-  const ratio = p.generator === 'ratio';
+  const graph = p.generator === 'graph';
+  const ratio = graph || p.generator === 'ratio';
   const decimal = p.generator === 'decimalDivNat' || ratio;
-  const drawing = decimal ? (p.diagram==='vertical' ? decimalPicture(p) : '') : diagram(p);
+  const drawing = graph && p.model ? graphPicture(p) : decimal ? (p.diagram==='vertical' ? decimalPicture(p) : '') : diagram(p);
   const open = t.feedback === 'hint';
   const label = open ? '힌트 접기' : t.hintBeforeSubmit ? '힌트 다시 보기' : '힌트 보기';
   const reminder = t.attempt === 2 ? '<span class="retry-note">다시 한번 생각해 볼까요?</span>' :
@@ -164,7 +169,7 @@ function singleExercise(p, t) {
 function exercise(lesson,t) {
   const p = currentProblem(lesson,t);
   if (t.feedback === 'correct' || t.feedback === 'solution') return explanation(p,t);
-  if (['prism','decimalDivNat','ratio'].includes(p.generator)) return singleExercise(p,t);
+  if (['prism','decimalDivNat','ratio','graph'].includes(p.generator)) return singleExercise(p,t);
   const open = t.feedback === 'hint';
   const label = open ? '힌트 접기' : t.hintBeforeSubmit ? '힌트 다시 보기' : '힌트 보기';
   const retry = t.attempt === 2;
@@ -203,7 +208,7 @@ export function lessonView(lesson,t) {
   const percent = 100*(t.index+1)/count;
   const body = t.stage==='concept'?concept(lesson,t):t.stage==='example'?example(lesson,t):exercise(lesson,t);
   const kind = lesson.id === pyramidLessonId ? ' pyramid-lesson' : lesson.id === netLessonId ? ' net-lesson' : '';
-  return `<div class="lesson${isRatioLesson(lesson) ? ' decimal-lesson ratio-lesson' : isDecimalLesson(lesson) ? ' decimal-lesson' : isPrismLesson(lesson) ? ' prism-lesson' : ''}${kind}">
+  return `<div class="lesson${isGraphLesson(lesson) ? ' decimal-lesson ratio-lesson graph-lesson' : isRatioLesson(lesson) ? ' decimal-lesson ratio-lesson' : isDecimalLesson(lesson) ? ' decimal-lesson' : isPrismLesson(lesson) ? ' prism-lesson' : ''}${kind}">
     <div class="lesson-head">
       <div class="lesson-bar"><a href="#/${t.mode==='wrong'?'wrong':'home'}" aria-label="나가기">${icon('close',26)}</a>
         <strong>${t.mode==='daily'?'오늘':names[t.stage]} &nbsp;${t.index+1}/${count}</strong>${syncLabel()}</div>

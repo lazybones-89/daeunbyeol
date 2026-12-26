@@ -47,7 +47,15 @@
             { "id": "m6-1-04-c", "title": "백분율(%)과 활용 문제", "file": "lessons/m6-1-04-c.json", "challengeFile": "challenges-04-c.json" }
           ]
         },
-        { "id": "m6-1-05", "no": 5, "title": "여러 가지 그래프", "status": "soon", "lessons": [] },
+        {
+          "id": "m6-1-05", "no": 5, "title": "여러 가지 그래프", "status": "open",
+          "completionLessonIds": ["m6-1-05-a", "m6-1-05-b", "m6-1-05-c"],
+          "lessons": [
+            { "id": "m6-1-05-a", "title": "그림그래프와 띠그래프", "file": "lessons/m6-1-05-a.json", "challengeFile": "challenges-05-a.json" },
+            { "id": "m6-1-05-b", "title": "원그래프 읽기와 활용", "file": "lessons/m6-1-05-b.json", "challengeFile": "challenges-05-b.json" },
+            { "id": "m6-1-05-c", "title": "그래프 비교와 알맞은 그래프 고르기", "file": "lessons/m6-1-05-c.json", "challengeFile": "challenges-05-c.json" }
+          ]
+        },
         { "id": "m6-1-06", "no": 6, "title": "직육면체의 겉넓이와 부피", "status": "soon", "lessons": [] }
       ]
     },

@@ -7,7 +7,7 @@ import { josa } from './josa.js';
 // Also check the fractional part of a mixed number as a separate token.
 export function displayHint(problem) {
   const hint = problem.hints[0];
-  if (['ratio','prism','decimalDivNat'].includes(problem.generator)) return hint;
+  if (['graph','ratio','prism','decimalDivNat'].includes(problem.generator)) return hint;
   const reveals = [...hint.matchAll(/(?:(\d+) )?(\d+\/\d+)/g)].some(([full, whole, part]) =>
     equalFractions(full, problem.answer.value) || (whole && equalFractions(part, problem.answer.value)));
   if (!reveals) return hint;
@@ -219,7 +219,7 @@ function application({params, seed, answer}, {add, check, y}) {
 
 // Presentation only. Never save the steps, infer operands from prose or reselect a seed.
 export function detailedSolution(problem) {
-  if (problem.generator==='ratio') return ratioSolution(problem);
+  if (['graph','ratio'].includes(problem.generator)) return ratioSolution(problem);
   if (problem.generator === 'decimalDivNat') {
     const {value,unit} = problem.answer;
     return {steps:problem.solution, stepKeys:problem.stepKeys, check:problem.check,

@@ -1,3 +1,5 @@
+import { isGraphLesson, pressGraph } from './graph.js';
+import { graphDescription } from './graph-svg.js';
 import { isRatioLesson, paired, pressRatio } from './ratio.js';
 import { takeRecoveryToken } from './recovery.js';
 import { loadData, recommended, dailyLesson, reviewLesson } from './data.js';
@@ -259,13 +261,18 @@ function studyAction(button) {
   }
   const prism = isPrismLesson(lesson);
   const decimal = isDecimalLesson(lesson);
-  const ratio = isRatioLesson(lesson);
+  const graph = isGraphLesson(lesson);
+  const ratio = graph || isRatioLesson(lesson);
   const single = prism || decimal || ratio;
   const p = single && ['practice','review','wrong'].includes(study.stage) ? currentProblem(lesson,study) : null;
   if (ratio && (field!==undefined || key)) {
     if (!p || canTutor(study)) return;
     if (field!==undefined && (!paired(p) || !/^[12]$/.test(field))) return;
     if (key && (key!=='submit' && p.answer.kind==='choice' || !/^(?:\d|\.|del|next|submit)$/.test(key))) return;
+  }
+  if (action === 'describe' && graph && p?.model) {
+    showModal('그림 설명', escape(graphDescription(p)), []);
+    return;
   }
   if (action === 'describe' && p && !ratio) {
     const describe = p.params.diagram === 'pyramid' ? pyramidDescription :
@@ -289,7 +296,8 @@ function studyAction(button) {
   else if (key === 'submit') {
     warning = grade(state,lesson,study);
     if (study.feedback === 'correct' && state.settings.sound) chime();
-  } else if (p && key) warning = ratio ? pressRatio(p,study.pad,key) : decimal ? pressDecimal(study.pad,key) : pressNatural(study.pad,key);
+  } else if (p && key) warning = graph ? pressGraph(p,study.pad,key) :
+    ratio ? pressRatio(p,study.pad,key) : decimal ? pressDecimal(study.pad,key) : pressNatural(study.pad,key);
   else if (key) press(study.pad,key);
   else if (action==='prev' && study.stage==='concept' && study.index > 0) study.index--;
   else if (action==='next' || choice!==undefined) {
@@ -379,9 +387,9 @@ function exerciseKey(e) {
       e.ctrlKey || e.metaKey || e.altKey || (e.shiftKey && e.key!==':') || dialog.open || tutorActive() ||
       e.target.closest('input,textarea,select,[contenteditable],dialog') || !root.querySelector('.decimal-pad,.ratio-pad')) return;
   const pad=root.querySelector('.ratio-pad') || root.querySelector('.decimal-pad');
-  if (pad.querySelector('[data-option]') && /^[12]$/.test(e.key)) {
+  if (pad.querySelector('[data-option]') && /^[123]$/.test(e.key)) {
     e.preventDefault();
-    pad.querySelectorAll('[data-option]')[Number(e.key)-1].click();
+    pad.querySelectorAll('[data-option]')[Number(e.key)-1]?.click();
     root.querySelector('.pick-value')?.setAttribute('tabindex','-1');
     root.querySelector('.pick-value')?.focus({preventScroll:true});
     return;

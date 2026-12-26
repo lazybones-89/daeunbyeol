@@ -29,7 +29,7 @@ function valuesFor(problem) {
 export function tutorSteps(problem, solution, catalog) {
   if (!catalog?.steps || !catalog.cards || !Array.isArray(solution?.stepKeys) ||
       solution.stepKeys.length !== solution.steps?.length) return [];
-  const values = ['ratio','prism','decimalDivNat'].includes(problem.generator) ? {} : valuesFor(problem), result = [];
+  const values = ['graph','ratio','prism','decimalDivNat'].includes(problem.generator) ? {} : valuesFor(problem), result = [];
   for (const key of solution.stepKeys) {
     const entry = catalog.steps[key];
     if (!entry?.title || !Array.isArray(entry.cards) || ![2,3].includes(entry.cards.length)) return [];
