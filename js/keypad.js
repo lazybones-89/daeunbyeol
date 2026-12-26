@@ -92,20 +92,41 @@ export function pressDecimal(pad,key) {
 
 export function decimalField(p,t) {
   const raw = t.pad.values[1], unit = p.answer.unit;
-  const words = {m:'미터',cm:'센티미터',L:'리터',kg:'킬로그램',g:'그램',km:'킬로미터'};
+  const words = {m:'미터',cm:'센티미터',L:'리터',kg:'킬로그램',g:'그램',km:'킬로미터','%':'퍼센트'};
   const [whole,part] = raw.split('.');
   const value = part === undefined ? whole : whole+' 점 '+(part ? [...part].map(d=>'영일이삼사오육칠팔구'[d]).join(' ') : '입력 중');
-  const label = '답, '+(value || '빈칸')+' '+(words[unit] || '');
+  const label = '답, '+(value || '빈칸')+' '+(words[unit] || unit || '');
   return `<output class="decimal-value" tabindex="0" aria-live="polite" aria-atomic="true"
     aria-label="${escape(label)}"><b aria-hidden="true">${raw ? escape(raw) : '<small>답을 입력해요</small>'}</b>
     ${unit ? `<span aria-hidden="true">${escape(unit)}</span>` : ''}</output>`;
 }
 
-export function decimalPad() {
-  return `<section class="decimal-pad" aria-label="소수 입력 패드">
+export function decimalPad(mode='decimal') {
+  const pair=mode==='pair';
+  const extra=pair ? '<button type="button" data-key="next">다음 칸</button>' :
+    mode==='natural' ? '' : '<button type="button" data-key="." aria-label="소수점">.</button>';
+  return `<section class="decimal-pad${mode==='natural'?' whole-pad':pair?' pair-pad':''}" aria-label="${pair?'두 칸':mode==='natural'?'숫자':'소수'} 입력 패드">
     ${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button type="button" data-key="${n}">${n}</button>`).join('')}
-    <button type="button" data-key="." aria-label="소수점">.</button>
+    ${extra}
     <button type="button" data-key="del">${icon('delete',22)}지우기</button>
     <button type="button" data-key="submit">${icon('check',24)}확인</button>
   </section>`;
+}
+
+export function ratioField(p,t) {
+  const {kind}=p.answer, pad=t.pad;
+  if (kind==='choice') return prismField(p,t);
+  if (kind!=='fraction' && kind!=='ratio') return decimalField(p,t);
+  const cell=(i,label)=>`<button type="button" class="ratio-cell" data-field="${i}" aria-pressed="${pad.active===i}"
+    aria-label="${label} ${pad.values[i]||'빈칸'}"><small>${label}</small><b>${escape(pad.values[i])}</b></button>`;
+  const fieldsHtml=kind==='ratio' ?
+    cell(1,'비교하는 양')+'<b aria-hidden="true">:</b>'+cell(2,'기준량') : fields(pad);
+  const active=kind==='ratio'?['','앞칸','뒤칸']:labels;
+  return `<div class="ratio-entry" role="group" tabindex="0" aria-label="${active[pad.active]} 입력 중, ${pad.values[pad.active]||'빈칸'}">${fieldsHtml}</div>`;
+}
+
+export function ratioPad(p,t) {
+  const {kind}=p.answer;
+  const mode=kind==='ratio'||kind==='fraction'?'pair':kind;
+  return `<div class="ratio-pad">${mode==='choice'?prismPad(p,t):decimalPad(mode)}</div>`;
 }

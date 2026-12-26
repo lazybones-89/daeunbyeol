@@ -529,3 +529,42 @@
   .decimal-lesson .concept .decimal-svg {max-width:364px}
 }
 
+/* 비와 비율. 칸의 순서는 바꾸지 않고 고른 칸에만 커서를 보인다. */
+.ratio-svg {display:block; margin-inline:auto; width:100%; max-width:312px; height:auto}
+.ratio-svg text {letter-spacing:normal}
+.ratio-entry {display:flex; align-items:center; gap:10px; border-radius:14px; color:var(--deep); font-size:var(--math)}
+.ratio-entry:focus-visible {outline:2px dashed var(--main); outline-offset:3px}
+.ratio-cell {
+  display:grid; background:white; border:2px solid #cbd0e2; border-radius:14px; gap:2px;
+  color:var(--ink); padding:4px; width:clamp(118px,34vw,148px); line-height:1.15; text-align:center
+}
+.ratio-cell small {color:var(--sub); font-size:var(--body)}
+.ratio-cell b {font-size:var(--math); min-height:1.15em; display:flex; align-items:center; justify-content:center}
+.ratio-cell:not([aria-pressed=true]) b:empty::before {content:""; width:56px; border-bottom:2px dashed #adb4cb}
+.ratio-lesson .decimal-solve .task {justify-content:flex-start; padding-top:8px}
+.ratio-lesson .task .word {margin-block:auto; padding-bottom:12px}
+.ratio-lesson .task .measure {color:var(--deep)}
+.ratio-cell[aria-pressed=true] {color:var(--deep); background:#f2f4ff; border-color:var(--main)}
+.ratio-cell[aria-pressed=true] small {color:var(--deep); font-weight:700}
+.ratio-cell[aria-pressed=true] b::after {content:""; height:.95em; border-right:2px solid var(--main); margin-left:2px}
+.ratio-entry .cell {width:3.6em}
+.ratio-entry .pair {gap:3px}
+.ratio-pad .pick-grid {grid-template-rows:repeat(2,var(--key))}
+.ratio-pad .pick-pad {--key:clamp(54px,10dvh,78px); --key-gap:8px}
+.ratio-pad .whole-pad [data-key="0"] {grid-column:1/4}
+.ratio-pad [data-key="next"] {grid-area:4/3; color:var(--deep); font-size:var(--body); background:#e0e5ff; padding-inline:0}
+.ratio-lesson .pick-value {min-height:44px; font-weight:700}
+.ratio-lesson .word {word-break:keep-all; overflow-wrap:anywhere}
+.ratio-lesson .work,.ratio-lesson .solution-answer {font-variant-numeric:tabular-nums}
+.ratio-lesson .concept p,.ratio-lesson .step {word-break:keep-all; overflow-wrap:anywhere}
+.ratio-lesson .example .choice {padding:4px; font-size:var(--body)}
+.ratio-lesson .example .word {font-size:var(--body)}
+.ratio-lesson .example:has(.bubble) .step {font-weight:500}
+.ratio-lesson .solution-check .work {margin-top:4px}
+@media(max-width:767px) and (max-height:700px) {
+  .ratio-lesson .example .bubble {padding-block:4px; margin-top:4px; line-height:1.26}
+  .ratio-lesson .concept .bubble {padding-block:5px; margin-top:5px}
+  .ratio-lesson .reading .concept {padding-block:5px}
+  .ratio-lesson .example .choice {margin-top:4px}
+}
+

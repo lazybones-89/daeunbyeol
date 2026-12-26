@@ -1,3 +1,4 @@
+import { isRatioLesson, validateRatios } from './ratio.js';
 import { isPrismLesson, validatePrisms } from './prism.js';
 import { isDecimalLesson, validateDecimals } from './decimal.js';
 import { registerChallenges } from './generators.js';
@@ -41,6 +42,10 @@ export async function loadData() {
           !unit.lessons.every(l => ids.includes(l.id))) invalid();
       lesson.completionLessonIds = ids;
     }
+    if (isRatioLesson(lesson)) {
+      if (unit.id!=='m6-1-04' || lesson.completionLessonIds?.join()!=='m6-1-04-a,m6-1-04-b,m6-1-04-c') invalid();
+      validateRatios(lesson);
+    } else if (lesson.problems.some(p => p.generator==='ratio')) invalid();
     if (isDecimalLesson(lesson)) {
       if (unit.id!=='m6-1-03' || lesson.completionLessonIds?.join()!=='m6-1-03-a,m6-1-03-b,m6-1-03-c') invalid();
       validateDecimals(lesson);

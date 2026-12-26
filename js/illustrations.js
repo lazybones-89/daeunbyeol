@@ -1,3 +1,5 @@
+import { ratioSVG, ratioViews } from './ratio-svg.js';
+import { isRatioLesson } from './ratio.js';
 import { prismSvg } from './prism-svg.js';
 import { netSVG } from './net-svg.js';
 import { netLessonId } from './net.js';
@@ -10,11 +12,15 @@ import { decimalSVG } from './decimal-svg.js';
 export const decimalPicture = (item,view=0) =>
   decimalSVG(item, !!globalThis.document?.documentElement?.classList.contains('large'), view);
 
-function decimalModel(card,view) {
+export const ratioPicture = (item,view=0) =>
+  ratioSVG(item, !!globalThis.document?.documentElement?.classList.contains('large'), view);
+
+function decimalModel(card,view,ratio=false) {
+  const names=ratio?ratioViews(card):card.views;
   return `<div class="prism-demo decimal-demo">
-    <div aria-live="polite">${decimalPicture(card,view)}</div>
+    <div aria-live="polite">${ratio?ratioPicture(card,view):decimalPicture(card,view)}</div>
     <div class="prism-switch" role="group" aria-label="그림 바꿔 보기">
-      ${card.views.map((s,i)=>`<button type="button" data-view="${i}" aria-pressed="${view===i}">${escape(s)}</button>`).join('')}
+      ${names.map((s,i)=>`<button type="button" data-view="${i}" aria-pressed="${view===i}">${escape(s)}</button>`).join('')}
     </div></div>`;
 }
 
@@ -94,6 +100,7 @@ const water = [
   '다섯 병에 든 물과 컵에 든 물을 합치면 처음의 4 L예요.'
 ];
 export function model(lessonId, i, view = 0, card) {
+  if (isRatioLesson({id:lessonId})) return decimalModel(card,Number(view),true);
   if (isDecimalLesson({id:lessonId})) return decimalModel(card,Number(view));
   if (lessonId === pyramidLessonId) return pyramidModel(card, Number(view));
   if (lessonId === netLessonId) return netModel(i, Number(view), card);

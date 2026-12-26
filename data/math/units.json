@@ -38,7 +38,15 @@
             { "id": "m6-1-03-c", "title": "몫을 어림하고 생활 속에서 나누기", "file": "lessons/m6-1-03-c.json", "challengeFile": "challenges-03-c.json" }
           ]
         },
-        { "id": "m6-1-04", "no": 4, "title": "비와 비율", "status": "soon", "lessons": [] },
+        {
+          "id": "m6-1-04", "no": 4, "title": "비와 비율", "status": "open",
+          "completionLessonIds": ["m6-1-04-a", "m6-1-04-b", "m6-1-04-c"],
+          "lessons": [
+            { "id": "m6-1-04-a", "title": "두 수 비교하기와 비(a : b)", "file": "lessons/m6-1-04-a.json", "challengeFile": "challenges-04-a.json" },
+            { "id": "m6-1-04-b", "title": "비율과 실생활에서의 비율", "file": "lessons/m6-1-04-b.json", "challengeFile": "challenges-04-b.json" },
+            { "id": "m6-1-04-c", "title": "백분율(%)과 활용 문제", "file": "lessons/m6-1-04-c.json", "challengeFile": "challenges-04-c.json" }
+          ]
+        },
         { "id": "m6-1-05", "no": 5, "title": "여러 가지 그래프", "status": "soon", "lessons": [] },
         { "id": "m6-1-06", "no": 6, "title": "직육면체의 겉넓이와 부피", "status": "soon", "lessons": [] }
       ]

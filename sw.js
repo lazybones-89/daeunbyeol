@@ -1,7 +1,11 @@
 // Bump the version for new content. Limit cache access to this Pages subdirectory.
 const prefix = 'daeunbyeol:' + self.registration.scope + ':';
-const version = prefix + 'v0.10-r1';
+const version = prefix + 'v0.11-r1';
 const files = [
+  'js/ratio.js', 'js/ratio-svg.js',
+  'data/math/lessons/m6-1-04-a.json', 'data/math/challenges-04-a.json',
+  'data/math/lessons/m6-1-04-b.json', 'data/math/challenges-04-b.json',
+  'data/math/lessons/m6-1-04-c.json', 'data/math/challenges-04-c.json',
   'js/decimal.js', 'js/decimal-svg.js',
   'data/math/lessons/m6-1-03-a.json', 'data/math/challenges-03-a.json',
   'data/math/lessons/m6-1-03-b.json', 'data/math/challenges-03-b.json',

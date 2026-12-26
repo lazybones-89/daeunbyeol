@@ -1,3 +1,4 @@
+import { isRatioLesson, ratioSession } from './ratio.js';
 import { prismSession } from './prism.js';
 import { isDecimalLesson, decimalSession } from './decimal.js';
 import { day } from './review.js';
@@ -100,7 +101,8 @@ function validate(s, lessons) {
         t.score > (count || lesson.problems.length) || t.reviewScore > t.review.length ||
         !badges(t.badges) || ![1,2].includes(t.attempt) ||
         ![0,1,2].includes(t.pad.active) || typeof t.pad.mixed !== 'boolean' ||
-        (isDecimalLesson(lesson) ? !decimalSession(lesson,t) :
+        (isRatioLesson(lesson) ? !ratioSession(lesson,t) :
+          isDecimalLesson(lesson) ? !decimalSession(lesson,t) :
           t.pad.values.length !== 3 || !t.pad.values.every(v => typeof v === 'string' && /^\d{0,4}$/.test(v))) ||
         !['','hint','correct','solution'].includes(t.feedback) || typeof t.message !== 'string') return false;
     // v0.4까지는 첫 오답에 힌트가 자동으로 열렸다. 이미 본 사실만 남기고
