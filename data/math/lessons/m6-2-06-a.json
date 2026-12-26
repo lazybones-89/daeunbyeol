@@ -1,0 +1,1674 @@
+{
+  "id": "m6-2-06-a",
+  "title": "원기둥과 원기둥의 전개도",
+  "reviewedBy": "아스트라 작성·자체 검산, 그록봇 검수 전",
+  "concept": [
+    {
+      "figure": "a-C1",
+      "op": "guide",
+      "solid": "cyl",
+      "mark": "bases",
+      "title": "두 밑면을 찾아요",
+      "text": "원기둥의 위아래에 있는 두 원은 서로 평행하고, 포개면 꼭 맞는 합동인 원이에요.",
+      "equation": "원 모양 밑면 2개",
+      "prompt": "위에 있는 원도 밑면이라고 불러요."
+    },
+    {
+      "figure": "a-C2",
+      "op": "guide",
+      "solid": "cyl",
+      "mark": "wall",
+      "title": "옆면과 높이를 구별해요",
+      "text": "두 밑면을 잇는 굽은 면이 옆면이에요. 두 밑면 사이를 수직으로 잰 거리가 높이예요.",
+      "equation": "높이 = 두 밑면 사이의 거리",
+      "prompt": "점선은 뒤에 가려진 부분이에요."
+    },
+    {
+      "figure": "a-C3",
+      "op": "netGuide",
+      "d": 6,
+      "h": 8,
+      "pi": 3.14,
+      "focus": "pieces",
+      "title": "옆면을 펼쳐요",
+      "text": "높이를 따라 곧게 잘라 펼치면 굽은 옆면이 직사각형이 돼요. 두 원은 위와 아래에 하나씩 붙어요.",
+      "equation": "원 2개와 직사각형 1개",
+      "prompt": "두 원을 같은 쪽에 붙이면 한쪽이 비어요."
+    },
+    {
+      "figure": "a-C4",
+      "op": "netGuide",
+      "d": 6,
+      "h": 9,
+      "pi": 3.14,
+      "focus": "width",
+      "title": "가로는 밑면을 한 바퀴",
+      "text": "옆면을 말면 가로가 밑면의 원주와 꼭 맞아요. 지름이 6 cm라면 몇 cm일까요? (원주율: 3.14)",
+      "equation": "6 × 3.14 = 18.84 (cm)",
+      "prompt": "밑면의 지름에 원주율을 곱해요."
+    },
+    {
+      "figure": "a-C5",
+      "op": "netGuide",
+      "d": 5,
+      "h": 7,
+      "pi": 3.14,
+      "focus": "height",
+      "title": "세로는 그대로예요",
+      "text": "옆면을 높이에 맞춰 펼쳐도 위아래의 간격은 같아요. 높이가 7 cm면 세로도 7 cm예요.",
+      "equation": "옆면의 세로 = 원기둥의 높이",
+      "prompt": "직사각형의 세로를 따라 말아 붙여 봐요."
+    }
+  ],
+  "examples": [
+    {
+      "figure": "a-E1",
+      "op": "radiusWidth",
+      "d": 6,
+      "h": 7,
+      "pi": 3.14,
+      "word": true,
+      "question": "밑면의 반지름이 3 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+      "steps": [
+        "가로는 밑면의 원주예요.",
+        "지름은 3 × 2 = 6 (cm)예요.",
+        "6 × 3.14 = 18.84 (cm)",
+        "가로는 18.84 cm예요."
+      ],
+      "blankStep": 2,
+      "choices": [
+        "3 × 3.14 = 9.42 (cm)",
+        "6 × 3.14 = 18.84 (cm)"
+      ],
+      "prompt": "어느 식이 맞을까요?",
+      "hint": "중심을 지나 양쪽 끝을 이어요.",
+      "feedback": "반지름을 두 배 한 길이를 써요.",
+      "check": "18.84 ÷ 3.14 = 6 (cm)로 지름과 같아요."
+    },
+    {
+      "figure": "a-E2",
+      "op": "validNet",
+      "d": 8,
+      "h": 11,
+      "pi": 3.1,
+      "edge": 24.8,
+      "same": true,
+      "word": true,
+      "question": "지름이 8 cm인 두 원이 같은 쪽에 있어요. 이 전개도로 원기둥을 만들 수 있을까요? (원주율: 3.1)",
+      "steps": [
+        "원주는 8 × 3.1 = 24.8 (cm)예요.",
+        "가로는 맞아요. 두 원의 자리도 봐요.",
+        "두 원이 한쪽 끝에만 모여요.",
+        "한쪽이 열려 있어 만들 수 없어요."
+      ],
+      "blankStep": 2,
+      "choices": [
+        "두 원이 한쪽 끝에만 모여요.",
+        "양쪽 끝이 모두 닫혀요."
+      ],
+      "prompt": "옆면을 말면 어떻게 될까요?",
+      "hint": "위쪽 변을 눈으로 따라가요.",
+      "feedback": "아래쪽 변에도 원이 있는지 살펴봐요.",
+      "check": "두 원이 서로 마주 보는 변에 하나씩 있어야 해요."
+    }
+  ],
+  "problems": [
+    {
+      "id": "m6-2-06-a-p1",
+      "generator": "cylinder",
+      "type": "practice",
+      "label": "원기둥의 구성 요소",
+      "op": "part",
+      "solid": "cyl",
+      "mark": "upper",
+      "question": "위쪽에 표시한 원은 원기둥의 어느 부분일까요?",
+      "options": [
+        {
+          "id": "opt1",
+          "label": "옆면"
+        },
+        {
+          "id": "opt2",
+          "label": "밑면"
+        },
+        {
+          "id": "opt3",
+          "label": "높이"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "value": "opt2",
+        "unit": ""
+      },
+      "hints": [
+        "표시된 부분의 위치를 살펴봐요."
+      ],
+      "solution": [
+        [
+          "위에 있는 원을 짚어요.",
+          ""
+        ],
+        [
+          "아래 원과 포개면 꼭 맞아요.",
+          ""
+        ],
+        [
+          "밑면을 골라요.",
+          ""
+        ]
+      ],
+      "stepKeys": [
+        "cyLocate",
+        "cyCylinder",
+        "cyMatch"
+      ],
+      "check": [
+        "위아래 두 원을 모두 밑면이라고 해요.",
+        ""
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "part",
+            "solid": "cyl",
+            "mark": "lower",
+            "question": "아래쪽에 표시한 원을 무엇이라고 할까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "높이"
+              },
+              {
+                "id": "opt2",
+                "label": "옆면"
+              },
+              {
+                "id": "opt3",
+                "label": "밑면"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt3",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 부분의 위치를 살펴봐요."
+            ],
+            "solution": [
+              [
+                "아래의 납작한 원을 봐요.",
+                ""
+              ],
+              [
+                "위쪽 원과 크기와 모양이 같아요.",
+                ""
+              ],
+              [
+                "밑면을 골라요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCylinder",
+              "cyMatch"
+            ],
+            "check": [
+              "두 원은 서로 평행해요.",
+              ""
+            ]
+          },
+          {
+            "op": "part",
+            "solid": "cyl",
+            "mark": "side",
+            "question": "두 원 사이에 표시한 굽은 면의 이름은 무엇일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "옆면"
+              },
+              {
+                "id": "opt2",
+                "label": "높이"
+              },
+              {
+                "id": "opt3",
+                "label": "밑면"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 부분의 위치를 살펴봐요."
+            ],
+            "solution": [
+              [
+                "두 원 사이를 손으로 감싸 봐요.",
+                ""
+              ],
+              [
+                "두 밑면을 잇는 굽은 면이에요.",
+                ""
+              ],
+              [
+                "옆면을 골라요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCylinder",
+              "cyMatch"
+            ],
+            "check": [
+              "높이를 따라 잘라 펼치면 직사각형이에요.",
+              ""
+            ]
+          },
+          {
+            "op": "part",
+            "solid": "cyl",
+            "mark": "height",
+            "question": "두 원 사이를 수직으로 이은 선분의 길이를 무엇이라고 할까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "옆면"
+              },
+              {
+                "id": "opt2",
+                "label": "밑면"
+              },
+              {
+                "id": "opt3",
+                "label": "높이"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt3",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 부분의 위치를 살펴봐요."
+            ],
+            "solution": [
+              [
+                "위아래 원이 나란해요.",
+                ""
+              ],
+              [
+                "두 밑면 사이의 거리를 재요.",
+                ""
+              ],
+              [
+                "높이를 골라요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCylinder",
+              "cyMatch"
+            ],
+            "check": [
+              "비스듬하게 잰 길이와 구별해요.",
+              ""
+            ]
+          },
+          {
+            "op": "part",
+            "solid": "net",
+            "mark": "upper",
+            "question": "전개도에 표시한 원은 접었을 때 어느 부분일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "높이"
+              },
+              {
+                "id": "opt2",
+                "label": "밑면"
+              },
+              {
+                "id": "opt3",
+                "label": "옆면"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 부분의 위치를 살펴봐요."
+            ],
+            "solution": [
+              [
+                "옆면을 둥글게 말아요.",
+                ""
+              ],
+              [
+                "원은 위쪽 끝을 덮어요.",
+                ""
+              ],
+              [
+                "밑면을 골라요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCylinder",
+              "cyMatch"
+            ],
+            "check": [
+              "아래쪽 원도 같은 이름으로 불러요.",
+              ""
+            ]
+          },
+          {
+            "op": "part",
+            "solid": "net",
+            "mark": "side",
+            "question": "전개도의 직사각형은 원기둥의 어느 부분이 될까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "옆면"
+              },
+              {
+                "id": "opt2",
+                "label": "밑면"
+              },
+              {
+                "id": "opt3",
+                "label": "높이"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 부분의 위치를 살펴봐요."
+            ],
+            "solution": [
+              [
+                "직사각형의 양쪽 끝을 이어요.",
+                ""
+              ],
+              [
+                "둥글게 말면 두 원 사이를 감싸요.",
+                ""
+              ],
+              [
+                "옆면을 골라요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCylinder",
+              "cyMatch"
+            ],
+            "check": [
+              "두 원을 뺀 나머지 면이에요.",
+              ""
+            ]
+          },
+          {
+            "op": "part",
+            "solid": "net",
+            "mark": "height",
+            "question": "전개도에 표시한 세로 길이는 원기둥의 무엇과 같을까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "밑면"
+              },
+              {
+                "id": "opt2",
+                "label": "높이"
+              },
+              {
+                "id": "opt3",
+                "label": "옆면"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 부분의 위치를 살펴봐요."
+            ],
+            "solution": [
+              [
+                "위아래 변이 두 원과 만나요.",
+                ""
+              ],
+              [
+                "세로 길이는 그 두 변 사이의 거리예요.",
+                ""
+              ],
+              [
+                "높이를 골라요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCylinder",
+              "cyMatch"
+            ],
+            "check": [
+              "옆면을 말아도 세로는 그대로예요.",
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-06-a-p2",
+      "generator": "cylinder",
+      "type": "practice",
+      "label": "지름에서 옆면의 가로 구하기",
+      "op": "diameterWidth",
+      "d": 5,
+      "h": 8,
+      "pi": 3.14,
+      "question": "밑면의 지름이 5 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "decimal",
+        "value": "15.7",
+        "unit": "cm"
+      },
+      "hints": [
+        "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+      ],
+      "solution": [
+        [
+          "옆면의 가로는 밑면의 원주예요.",
+          ""
+        ],
+        [
+          "주어진 길이가 지름이에요.",
+          "지름 5 cm"
+        ],
+        [
+          "지름에 원주율을 곱해요.",
+          "5 × 3.14 = 15.7 (cm)"
+        ]
+      ],
+      "stepKeys": [
+        "cyWrap",
+        "cyDiameter",
+        "cyCircumference"
+      ],
+      "check": [
+        "원주율로 나누면 지름이 돼요.",
+        "15.7 ÷ 3.14 = 5 (cm)"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "diameterWidth",
+            "d": 7,
+            "h": 9,
+            "pi": 3.1,
+            "question": "밑면의 지름이 7 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "21.7",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "주어진 길이가 지름이에요.",
+                "지름 7 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "7 × 3.1 = 21.7 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "21.7 ÷ 3.1 = 7 (cm)"
+            ]
+          },
+          {
+            "op": "diameterWidth",
+            "d": 9,
+            "h": 11,
+            "pi": 3.14,
+            "question": "밑면의 지름이 9 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "28.26",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "주어진 길이가 지름이에요.",
+                "지름 9 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "9 × 3.14 = 28.26 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "28.26 ÷ 3.14 = 9 (cm)"
+            ]
+          },
+          {
+            "op": "diameterWidth",
+            "d": 11,
+            "h": 14,
+            "pi": 3.14,
+            "question": "밑면의 지름이 11 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "34.54",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "주어진 길이가 지름이에요.",
+                "지름 11 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "11 × 3.14 = 34.54 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "34.54 ÷ 3.14 = 11 (cm)"
+            ]
+          },
+          {
+            "op": "diameterWidth",
+            "d": 13,
+            "h": 12,
+            "pi": 3.1,
+            "question": "밑면의 지름이 13 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "40.3",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "주어진 길이가 지름이에요.",
+                "지름 13 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "13 × 3.1 = 40.3 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "40.3 ÷ 3.1 = 13 (cm)"
+            ]
+          },
+          {
+            "op": "diameterWidth",
+            "d": 15,
+            "h": 18,
+            "pi": 3.14,
+            "question": "밑면의 지름이 15 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "47.1",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "주어진 길이가 지름이에요.",
+                "지름 15 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "15 × 3.14 = 47.1 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "47.1 ÷ 3.14 = 15 (cm)"
+            ]
+          },
+          {
+            "op": "diameterWidth",
+            "d": 17,
+            "h": 16,
+            "pi": 3.14,
+            "question": "밑면의 지름이 17 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "53.38",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "주어진 길이가 지름이에요.",
+                "지름 17 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "17 × 3.14 = 53.38 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "53.38 ÷ 3.14 = 17 (cm)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-06-a-p3",
+      "generator": "cylinder",
+      "type": "practice",
+      "label": "반지름에서 옆면의 가로 구하기",
+      "op": "radiusWidth",
+      "d": 10,
+      "h": 8,
+      "pi": 3.14,
+      "question": "밑면의 반지름이 5 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "decimal",
+        "value": "31.4",
+        "unit": "cm"
+      },
+      "hints": [
+        "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+      ],
+      "solution": [
+        [
+          "옆면의 가로는 밑면의 원주예요.",
+          ""
+        ],
+        [
+          "지름은 반지름의 두 배예요.",
+          "지름 = 5 × 2 = 10 (cm)"
+        ],
+        [
+          "지름에 원주율을 곱해요.",
+          "10 × 3.14 = 31.4 (cm)"
+        ]
+      ],
+      "stepKeys": [
+        "cyWrap",
+        "cyDiameter",
+        "cyCircumference"
+      ],
+      "check": [
+        "원주율로 나누면 지름이 돼요.",
+        "31.4 ÷ 3.14 = 10 (cm)"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "radiusWidth",
+            "d": 4,
+            "h": 9,
+            "pi": 3.1,
+            "question": "밑면의 반지름이 2 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "12.4",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "지름 = 2 × 2 = 4 (cm)"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "4 × 3.1 = 12.4 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "12.4 ÷ 3.1 = 4 (cm)"
+            ]
+          },
+          {
+            "op": "radiusWidth",
+            "d": 12,
+            "h": 11,
+            "pi": 3.14,
+            "question": "밑면의 반지름이 6 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "37.68",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "지름 = 6 × 2 = 12 (cm)"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "12 × 3.14 = 37.68 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "37.68 ÷ 3.14 = 12 (cm)"
+            ]
+          },
+          {
+            "op": "radiusWidth",
+            "d": 16,
+            "h": 14,
+            "pi": 3.14,
+            "question": "밑면의 반지름이 8 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "50.24",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "지름 = 8 × 2 = 16 (cm)"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "16 × 3.14 = 50.24 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "50.24 ÷ 3.14 = 16 (cm)"
+            ]
+          },
+          {
+            "op": "radiusWidth",
+            "d": 8,
+            "h": 12,
+            "pi": 3.1,
+            "question": "밑면의 반지름이 4 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "24.8",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "지름 = 4 × 2 = 8 (cm)"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "8 × 3.1 = 24.8 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "24.8 ÷ 3.1 = 8 (cm)"
+            ]
+          },
+          {
+            "op": "radiusWidth",
+            "d": 14,
+            "h": 18,
+            "pi": 3.14,
+            "question": "밑면의 반지름이 7 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "43.96",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "지름 = 7 × 2 = 14 (cm)"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "14 × 3.14 = 43.96 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "43.96 ÷ 3.14 = 14 (cm)"
+            ]
+          },
+          {
+            "op": "radiusWidth",
+            "d": 18,
+            "h": 16,
+            "pi": 3.14,
+            "question": "밑면의 반지름이 9 cm예요. 전개도에서 옆면의 가로는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "56.52",
+              "unit": "cm"
+            },
+            "hints": [
+              "펼쳤을 때 어느 변이 한 바퀴가 될까요?"
+            ],
+            "solution": [
+              [
+                "옆면의 가로는 밑면의 원주예요.",
+                ""
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "지름 = 9 × 2 = 18 (cm)"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "18 × 3.14 = 56.52 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cyWrap",
+              "cyDiameter",
+              "cyCircumference"
+            ],
+            "check": [
+              "원주율로 나누면 지름이 돼요.",
+              "56.52 ÷ 3.14 = 18 (cm)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-06-a-p4",
+      "generator": "cylinder",
+      "type": "practice",
+      "label": "원기둥 높이와 옆면의 세로",
+      "op": "height",
+      "d": 4,
+      "h": 7,
+      "pi": 3.14,
+      "back": false,
+      "question": "원기둥의 높이가 7 cm예요. 전개도에서 옆면의 세로는 몇 cm일까요?",
+      "answer": {
+        "kind": "natural",
+        "value": "7",
+        "unit": "cm"
+      },
+      "hints": [
+        "옆면을 펼쳐도 바뀌지 않는 길이를 찾아요."
+      ],
+      "solution": [
+        [
+          "위아래 밑면 사이를 봐요.",
+          ""
+        ],
+        [
+          "펼쳐도 두 밑면 사이의 거리는 같아요.",
+          ""
+        ],
+        [
+          "높이와 같은 길이를 써요.",
+          "세로 7 cm"
+        ]
+      ],
+      "stepKeys": [
+        "cyLocate",
+        "cyHeight",
+        "cyMatch"
+      ],
+      "check": [
+        "달라지는 것은 옆면의 모양이에요.",
+        "높이 = 세로"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "height",
+            "d": 5,
+            "h": 10,
+            "pi": 3.14,
+            "back": true,
+            "question": "전개도에서 옆면의 세로가 10 cm예요. 원기둥의 높이는 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "10",
+              "unit": "cm"
+            },
+            "hints": [
+              "옆면을 펼쳐도 바뀌지 않는 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "직사각형의 위아래 변을 찾아요.",
+                ""
+              ],
+              [
+                "옆면을 말면 세로가 높이가 돼요.",
+                ""
+              ],
+              [
+                "세로 길이를 그대로 써요.",
+                "높이 10 cm"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyHeight",
+              "cyMatch"
+            ],
+            "check": [
+              "달라지는 것은 옆면의 모양이에요.",
+              "높이 = 세로"
+            ]
+          },
+          {
+            "op": "height",
+            "d": 6,
+            "h": 12,
+            "pi": 3.14,
+            "back": false,
+            "question": "원기둥의 높이가 12 cm예요. 전개도에서 옆면의 세로는 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "12",
+              "unit": "cm"
+            },
+            "hints": [
+              "옆면을 펼쳐도 바뀌지 않는 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "위아래 밑면 사이를 봐요.",
+                ""
+              ],
+              [
+                "펼쳐도 두 밑면 사이의 거리는 같아요.",
+                ""
+              ],
+              [
+                "높이와 같은 길이를 써요.",
+                "세로 12 cm"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyHeight",
+              "cyMatch"
+            ],
+            "check": [
+              "달라지는 것은 옆면의 모양이에요.",
+              "높이 = 세로"
+            ]
+          },
+          {
+            "op": "height",
+            "d": 7,
+            "h": 9,
+            "pi": 3.14,
+            "back": true,
+            "question": "전개도에서 옆면의 세로가 9 cm예요. 원기둥의 높이는 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "9",
+              "unit": "cm"
+            },
+            "hints": [
+              "옆면을 펼쳐도 바뀌지 않는 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "직사각형의 위아래 변을 찾아요.",
+                ""
+              ],
+              [
+                "옆면을 말면 세로가 높이가 돼요.",
+                ""
+              ],
+              [
+                "세로 길이를 그대로 써요.",
+                "높이 9 cm"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyHeight",
+              "cyMatch"
+            ],
+            "check": [
+              "달라지는 것은 옆면의 모양이에요.",
+              "높이 = 세로"
+            ]
+          },
+          {
+            "op": "height",
+            "d": 8,
+            "h": 14,
+            "pi": 3.14,
+            "back": false,
+            "question": "원기둥의 높이가 14 cm예요. 전개도에서 옆면의 세로는 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "14",
+              "unit": "cm"
+            },
+            "hints": [
+              "옆면을 펼쳐도 바뀌지 않는 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "위아래 밑면 사이를 봐요.",
+                ""
+              ],
+              [
+                "펼쳐도 두 밑면 사이의 거리는 같아요.",
+                ""
+              ],
+              [
+                "높이와 같은 길이를 써요.",
+                "세로 14 cm"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyHeight",
+              "cyMatch"
+            ],
+            "check": [
+              "달라지는 것은 옆면의 모양이에요.",
+              "높이 = 세로"
+            ]
+          },
+          {
+            "op": "height",
+            "d": 9,
+            "h": 15,
+            "pi": 3.14,
+            "back": true,
+            "question": "전개도에서 옆면의 세로가 15 cm예요. 원기둥의 높이는 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "15",
+              "unit": "cm"
+            },
+            "hints": [
+              "옆면을 펼쳐도 바뀌지 않는 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "직사각형의 위아래 변을 찾아요.",
+                ""
+              ],
+              [
+                "옆면을 말면 세로가 높이가 돼요.",
+                ""
+              ],
+              [
+                "세로 길이를 그대로 써요.",
+                "높이 15 cm"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyHeight",
+              "cyMatch"
+            ],
+            "check": [
+              "달라지는 것은 옆면의 모양이에요.",
+              "높이 = 세로"
+            ]
+          },
+          {
+            "op": "height",
+            "d": 10,
+            "h": 13,
+            "pi": 3.14,
+            "back": false,
+            "question": "원기둥의 높이가 13 cm예요. 전개도에서 옆면의 세로는 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "13",
+              "unit": "cm"
+            },
+            "hints": [
+              "옆면을 펼쳐도 바뀌지 않는 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "위아래 밑면 사이를 봐요.",
+                ""
+              ],
+              [
+                "펼쳐도 두 밑면 사이의 거리는 같아요.",
+                ""
+              ],
+              [
+                "높이와 같은 길이를 써요.",
+                "세로 13 cm"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyHeight",
+              "cyMatch"
+            ],
+            "check": [
+              "달라지는 것은 옆면의 모양이에요.",
+              "높이 = 세로"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-06-a-p5",
+      "generator": "cylinder",
+      "type": "practice",
+      "label": "전개도 판단하기",
+      "op": "validNet",
+      "d": 4,
+      "h": 6,
+      "pi": 3.14,
+      "same": false,
+      "edge": 12.56,
+      "question": "밑면의 지름이 4 cm예요. 그림은 원기둥의 전개도가 맞나요? (원주율: 3.14)",
+      "options": [
+        {
+          "id": "opt1",
+          "label": "맞아요"
+        },
+        {
+          "id": "opt2",
+          "label": "아니요"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "value": "opt1",
+        "unit": ""
+      },
+      "hints": [
+        "길이와 두 원의 자리를 모두 살펴봐요."
+      ],
+      "solution": [
+        [
+          "먼저 밑면의 원주를 구해요.",
+          "4 × 3.14 = 12.56 (cm)"
+        ],
+        [
+          "가로 12.56 cm와 원주가 같아요.",
+          ""
+        ],
+        [
+          "원은 위아래에 하나씩 있어요.",
+          "만들 수 있어요."
+        ]
+      ],
+      "stepKeys": [
+        "cyCircumference",
+        "cyFit",
+        "cyPlace"
+      ],
+      "check": [
+        "길이와 자리가 모두 맞아요.",
+        ""
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "validNet",
+            "d": 6,
+            "h": 9,
+            "pi": 3.1,
+            "same": false,
+            "edge": 17.6,
+            "question": "밑면의 지름이 6 cm예요. 그림은 원기둥의 전개도가 맞나요? (원주율: 3.1)",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "길이와 두 원의 자리를 모두 살펴봐요."
+            ],
+            "solution": [
+              [
+                "먼저 밑면의 원주를 구해요.",
+                "6 × 3.1 = 18.6 (cm)"
+              ],
+              [
+                "가로 17.6 cm와 원주가 달라요.",
+                ""
+              ],
+              [
+                "원은 위아래에 하나씩 있어요.",
+                "만들 수 없어요."
+              ]
+            ],
+            "stepKeys": [
+              "cyCircumference",
+              "cyFit",
+              "cyPlace"
+            ],
+            "check": [
+              "옆면이 짧아 틈이 생겨요.",
+              ""
+            ]
+          },
+          {
+            "op": "validNet",
+            "d": 8,
+            "h": 10,
+            "pi": 3.14,
+            "same": true,
+            "edge": 25.12,
+            "question": "밑면의 지름이 8 cm예요. 그림은 원기둥의 전개도가 맞나요? (원주율: 3.14)",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "길이와 두 원의 자리를 모두 살펴봐요."
+            ],
+            "solution": [
+              [
+                "먼저 밑면의 원주를 구해요.",
+                "8 × 3.14 = 25.12 (cm)"
+              ],
+              [
+                "가로 25.12 cm와 원주가 같아요.",
+                ""
+              ],
+              [
+                "두 원이 한쪽에 몰려 있어요.",
+                "만들 수 없어요."
+              ]
+            ],
+            "stepKeys": [
+              "cyCircumference",
+              "cyFit",
+              "cyPlace"
+            ],
+            "check": [
+              "반대쪽 끝을 막을 원이 없어요.",
+              ""
+            ]
+          },
+          {
+            "op": "validNet",
+            "d": 5,
+            "h": 7,
+            "pi": 3.14,
+            "same": false,
+            "edge": 15.7,
+            "question": "밑면의 지름이 5 cm예요. 그림은 원기둥의 전개도가 맞나요? (원주율: 3.14)",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "길이와 두 원의 자리를 모두 살펴봐요."
+            ],
+            "solution": [
+              [
+                "먼저 밑면의 원주를 구해요.",
+                "5 × 3.14 = 15.7 (cm)"
+              ],
+              [
+                "가로 15.7 cm와 원주가 같아요.",
+                ""
+              ],
+              [
+                "원은 위아래에 하나씩 있어요.",
+                "만들 수 있어요."
+              ]
+            ],
+            "stepKeys": [
+              "cyCircumference",
+              "cyFit",
+              "cyPlace"
+            ],
+            "check": [
+              "길이와 자리가 모두 맞아요.",
+              ""
+            ]
+          },
+          {
+            "op": "validNet",
+            "d": 7,
+            "h": 8,
+            "pi": 3.14,
+            "same": false,
+            "edge": 22.98,
+            "question": "밑면의 지름이 7 cm예요. 그림은 원기둥의 전개도가 맞나요? (원주율: 3.14)",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "길이와 두 원의 자리를 모두 살펴봐요."
+            ],
+            "solution": [
+              [
+                "먼저 밑면의 원주를 구해요.",
+                "7 × 3.14 = 21.98 (cm)"
+              ],
+              [
+                "가로 22.98 cm와 원주가 달라요.",
+                ""
+              ],
+              [
+                "원은 위아래에 하나씩 있어요.",
+                "만들 수 없어요."
+              ]
+            ],
+            "stepKeys": [
+              "cyCircumference",
+              "cyFit",
+              "cyPlace"
+            ],
+            "check": [
+              "옆면이 길어서 겹쳐요.",
+              ""
+            ]
+          },
+          {
+            "op": "validNet",
+            "d": 9,
+            "h": 12,
+            "pi": 3.1,
+            "same": false,
+            "edge": 27.9,
+            "question": "밑면의 지름이 9 cm예요. 그림은 원기둥의 전개도가 맞나요? (원주율: 3.1)",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "길이와 두 원의 자리를 모두 살펴봐요."
+            ],
+            "solution": [
+              [
+                "먼저 밑면의 원주를 구해요.",
+                "9 × 3.1 = 27.9 (cm)"
+              ],
+              [
+                "가로 27.9 cm와 원주가 같아요.",
+                ""
+              ],
+              [
+                "원은 위아래에 하나씩 있어요.",
+                "만들 수 있어요."
+              ]
+            ],
+            "stepKeys": [
+              "cyCircumference",
+              "cyFit",
+              "cyPlace"
+            ],
+            "check": [
+              "길이와 자리가 모두 맞아요.",
+              ""
+            ]
+          },
+          {
+            "op": "validNet",
+            "d": 10,
+            "h": 15,
+            "pi": 3.14,
+            "same": true,
+            "edge": 31.4,
+            "question": "밑면의 지름이 10 cm예요. 그림은 원기둥의 전개도가 맞나요? (원주율: 3.14)",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "길이와 두 원의 자리를 모두 살펴봐요."
+            ],
+            "solution": [
+              [
+                "먼저 밑면의 원주를 구해요.",
+                "10 × 3.14 = 31.4 (cm)"
+              ],
+              [
+                "가로 31.4 cm와 원주가 같아요.",
+                ""
+              ],
+              [
+                "두 원이 한쪽에 몰려 있어요.",
+                "만들 수 없어요."
+              ]
+            ],
+            "stepKeys": [
+              "cyCircumference",
+              "cyFit",
+              "cyPlace"
+            ],
+            "check": [
+              "반대쪽 끝을 막을 원이 없어요.",
+              ""
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

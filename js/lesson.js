@@ -1,6 +1,8 @@
 import { isPropLesson, propField, propPad } from './prop.js';
 import { isSpaceLesson } from './space.js';
-import { propPicture, spacePicture } from './illustrations.js';
+import { isCircleLesson } from './circle.js';
+import { isCylinderLesson } from './cylinder.js';
+import { circlePicture, cylinderPicture, propPicture, spacePicture } from './illustrations.js';
 import { isDecdiv2Lesson, decdiv2Field, decdiv2Pad } from './decdiv2.js';
 import { isFracdivLesson } from './fracdiv.js';
 import { isVolumeLesson } from './volume.js';
@@ -65,15 +67,17 @@ function example(lesson,t) {
   const ratio = volume || graph || isRatioLesson(lesson);
   const dec2 = isDecdiv2Lesson(lesson);
   const space = isSpaceLesson(lesson), prop = isPropLesson(lesson);
-  const decimal = isDecimalLesson(lesson) || ratio || dec2 || space || prop;
+  const circle = isCircleLesson(lesson), cylinder = isCylinderLesson(lesson);
+  const decimal = isDecimalLesson(lesson) || ratio || dec2 || space || prop || circle || cylinder;
   const prism = isPrismLesson(lesson);
   const net = lesson.id === netLessonId;
   const choose = e.blankStep === t.steps;
   return `<div class="reading">
     <article class="card example">
       <h1>한 줄씩 함께 풀어 봐요</h1>
-      ${e.word ? `<div class="word">${prop ? propText(e.question) : dec2 ? prose(e.question) : wordMath(e.question)}</div>` : `<div class="equation">${math(e.question)}</div>`}
-      ${space ? spacePicture(e,t.steps===e.steps.length) : prop ? propPicture(e,t.steps===e.steps.length) :
+      ${e.word ? `<div class="word">${prop ? propText(e.question) : circle || cylinder ? roundQuestion(e.question) : dec2 ? prose(e.question) : wordMath(e.question)}</div>` : `<div class="equation">${math(e.question)}</div>`}
+      ${circle ? circlePicture(e,t.steps===e.steps.length) : cylinder ? cylinderPicture(e,t.steps===e.steps.length) :
+        space ? spacePicture(e,t.steps===e.steps.length) : prop ? propPicture(e,t.steps===e.steps.length) :
         dec2 ? decdiv2Picture(e,t.steps===e.steps.length) : fd ? fracdivPicture(e) : volume ? volumePicture(e) : graph ? graphPicture(e,t.steps===e.steps.length) : ratio ? ratioPicture(e) : decimal ? decimalPicture(e,t.steps) :
         lesson.id === pyramidLessonId ? pyramidPicture(e.figure, Number(t.steps > e.blankStep)) :
         net ? netPicture(e.figure, t.steps > e.blankStep) :
@@ -93,7 +97,13 @@ function diagram(p) {
   return p.params.diagram === 'net' ? netPicture(p.figure) : prismSvg(p.figure);
 }
 
+// Keep the supplied constant with its label when a question wraps.
+function roundQuestion(text) {
+  return prose(text).replace(/\(원주율: (?:3\.14|3\.1|3)\)/g, '<span class="measure">$&</span>');
+}
+
 function question(p) {
+  if (p.generator==='circle' || p.generator==='cylinder') return `<h1 class="word">${roundQuestion(p.question)}</h1>`;
   if (p.generator==='prop') return `<h1 class="word">${propText(p.question)}</h1>`;
   if (['space','graph','volume'].includes(p.generator)) return `<h1 class="word">${prose(p.question)}</h1>`;
   if (p.generator==='decdiv2') {
@@ -137,6 +147,8 @@ function explanation(p, t) {
       <header class="solution-top">
         ${question(p)}
         ${p.generator==='space' ? spacePicture(p,true) : ''}
+        ${p.generator==='circle' ? circlePicture(p,true) : ''}
+        ${p.generator==='cylinder' ? cylinderPicture(p,true) : ''}
         ${p.generator==='prop' ? propPicture(p,true) : ''}
         ${p.generator==='decdiv2' ? decdiv2Picture(p,true) : ''}
         ${fd && p.model ? fracdivPicture(p) : ''}
@@ -165,10 +177,12 @@ function singleExercise(p, t) {
   const graph = p.generator === 'graph';
   const volume = p.generator === 'volume';
   const space = p.generator==='space', prop = p.generator==='prop';
-  const ratio = volume || graph || space || prop || p.generator === 'ratio';
+  const circle = p.generator==='circle', cylinder = p.generator==='cylinder';
+  const ratio = volume || graph || space || prop || circle || cylinder || p.generator === 'ratio';
   const dec2 = p.generator==='decdiv2';
   const decimal = p.generator === 'decimalDivNat' || ratio || dec2;
-  const drawing = space ? spacePicture(p) : prop ? propPicture(p) :
+  const drawing = circle ? circlePicture(p) : cylinder ? cylinderPicture(p) :
+    space ? spacePicture(p) : prop ? propPicture(p) :
     dec2 ? decdiv2Picture(p) : volume && p.model ? volumePicture(p) : graph && p.model ? graphPicture(p) :
     decimal ? (p.diagram==='vertical' ? decimalPicture(p) : '') : diagram(p);
   const open = t.feedback === 'hint';
@@ -202,7 +216,7 @@ function singleExercise(p, t) {
 function exercise(lesson,t) {
   const p = currentProblem(lesson,t);
   if (t.feedback === 'correct' || t.feedback === 'solution') return explanation(p,t);
-  if (['space','prop','decdiv2','prism','decimalDivNat','ratio','graph','volume'].includes(p.generator)) return singleExercise(p,t);
+  if (['space','prop','circle','cylinder','decdiv2','prism','decimalDivNat','ratio','graph','volume'].includes(p.generator)) return singleExercise(p,t);
   const open = t.feedback === 'hint';
   const label = open ? '힌트 접기' : t.hintBeforeSubmit ? '힌트 다시 보기' : '힌트 보기';
   const fd = p.generator==='fracdiv';
@@ -247,6 +261,8 @@ export function lessonView(lesson,t) {
   const kind = lesson.id === pyramidLessonId ? ' pyramid-lesson' : lesson.id === netLessonId ? ' net-lesson' : '';
   const layout = isSpaceLesson(lesson) ? ' decimal-lesson space-lesson' :
     isPropLesson(lesson) ? ' decimal-lesson prop-lesson' :
+    isCircleLesson(lesson) ? ' decimal-lesson round-lesson circle-lesson' :
+    isCylinderLesson(lesson) ? ' decimal-lesson round-lesson cylinder-lesson' :
     isDecdiv2Lesson(lesson) ? ' decimal-lesson decdiv2-lesson' :
     isFracdivLesson(lesson) ? ' fracdiv-lesson' :
     isVolumeLesson(lesson) ? ' decimal-lesson ratio-lesson graph-lesson volume-lesson' :

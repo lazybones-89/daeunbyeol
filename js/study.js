@@ -1,4 +1,6 @@
 import { spaceGrade } from './space.js';
+import { circleGrade } from './circle.js';
+import { cylinderGrade } from './cylinder.js';
 import { propGrade } from './prop.js';
 import { decdiv2Grade } from './decdiv2.js';
 import { fracdivGrade } from './fracdiv.js';
@@ -20,6 +22,8 @@ export const badgeNames = {
   'm6-2-02-done': '공간과 입체',
   'm6-2-03-done': '소수의 나눗셈 (2학기)',
   'm6-2-04-done': '비례식과 비례배분',
+  'm6-2-05-done': '원의 둘레와 넓이',
+  'm6-2-06-done': '원기둥, 원뿔, 구',
   'm6-1-06-done': '직육면체의 겉넓이와 부피',
   'm6-1-03-done': '소수의 나눗셈',
   'first-lesson': '첫 공부', 'm6-1-01-done': '분수의 나눗셈', 'm6-1-02-done': '각기둥과 각뿔', 'three-days': '한 주에 3일', 'ten-solved': '10문제 졸업'
@@ -149,6 +153,8 @@ export function grade(state, lesson, t) {
   const p = currentProblem(lesson, t);
   const {valid, correct, message} = p.generator==='space' ? spaceGrade(p,t) :
     p.generator==='prop' ? propGrade(p,t) :
+    p.generator==='circle' ? circleGrade(p,t) :
+    p.generator==='cylinder' ? cylinderGrade(p,t) :
     p.generator==='decdiv2' ? decdiv2Grade(p,t) :
     p.generator==='fracdiv' ? fracdivGrade(p,t) :
     p.generator==='volume' ? volumeGrade(p,t) :

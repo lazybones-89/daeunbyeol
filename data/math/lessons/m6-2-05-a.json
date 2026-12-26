@@ -1,0 +1,1531 @@
+{
+  "id": "m6-2-05-a",
+  "title": "원주와 지름의 관계, 원주율과 원주 구하기",
+  "reviewedBy": "아스트라 작성·자체 검산, 그록봇 검수 전",
+  "concept": [
+    {
+      "figure": "a-C1",
+      "op": "straight",
+      "r": 2,
+      "pi": 3.14,
+      "measure": "diameter",
+      "lengthUnit": "cm",
+      "title": "원을 따라 한 바퀴",
+      "text": "원을 한 바퀴 두른 끈의 길이가 원주예요. 끈을 곧게 펴서 지름과 비교해요. (원주율: 3.14)",
+      "equation": "원주 = 원의 둘레",
+      "prompt": "지름을 세 번 놓아도 끈이 조금 남아요."
+    },
+    {
+      "figure": "a-C2",
+      "op": "rate",
+      "r": 5,
+      "pi": 3.14,
+      "measure": "both",
+      "lengthUnit": "cm",
+      "title": "크기가 달라도 같은 비율",
+      "text": "지름이 4 cm일 때 원주는 약 12.56 cm예요. 더 큰 원도 원주를 지름으로 나눠 봐요. (원주율: 3.14)",
+      "equation": "31.4 ÷ 10 = 3.14",
+      "prompt": "원주를 지름으로 나눈 값은 언제나 같아요. 이 값이 원주율이에요."
+    },
+    {
+      "figure": "a-C3",
+      "op": "diamRound",
+      "r": 9,
+      "pi": 3.14,
+      "measure": "diameter",
+      "lengthUnit": "cm",
+      "title": "지름에서 원주로",
+      "text": "원주율은 3보다 조금 커요. 지름에 문제에서 정한 원주율을 곱해요. (원주율: 3.14)",
+      "equation": "18 × 3.14 = 56.52 cm",
+      "prompt": "지름에 원주율을 곱하면 한 바퀴의 길이가 돼요."
+    },
+    {
+      "figure": "a-C4",
+      "op": "radRound",
+      "r": 2,
+      "pi": 3.14,
+      "measure": "radius",
+      "lengthUnit": "cm",
+      "title": "반지름 두 개가 지름",
+      "text": "반지름 2 cm가 두 번 이어지면 지름은 4 cm예요. 지름에 원주율을 곱해요. (원주율: 3.14)",
+      "equation": "4 × 3.14 = 12.56 cm",
+      "prompt": "원주를 구할 때는 지름을 써요."
+    },
+    {
+      "figure": "a-C5",
+      "op": "diamBack",
+      "r": 11,
+      "pi": 3.14,
+      "measure": "round",
+      "lengthUnit": "cm",
+      "title": "한 바퀴에서 지름으로",
+      "text": "원주를 원주율로 나누면 지름이 나와요. 지름을 반으로 나누면 반지름이에요. (원주율: 3.14)",
+      "equation": "69.08 ÷ 3.14 = 22 cm",
+      "prompt": "이 원의 반지름은 11 cm예요."
+    }
+  ],
+  "examples": [
+    {
+      "figure": "a-E1",
+      "op": "radRound",
+      "r": 6,
+      "pi": 3.14,
+      "measure": "radius",
+      "lengthUnit": "cm",
+      "word": true,
+      "question": "반지름이 6 cm인 원의 원주는 몇 cm일까요? (원주율: 3.14)",
+      "steps": [
+        "지름은 반지름의 두 배예요.",
+        "6 × 2 = 12",
+        "12 × 3.14 = 37.68",
+        "원주는 37.68 cm예요."
+      ],
+      "blankStep": 2,
+      "choices": [
+        "6 × 3.14 = 18.84",
+        "12 × 3.14 = 37.68"
+      ],
+      "prompt": "원주를 구할 식을 골라요.",
+      "hint": "중심을 지나 끝에서 끝까지 재요.",
+      "feedback": "반지름을 두 배 한 길이를 써요.",
+      "check": "37.68 ÷ 3.14 = 12"
+    },
+    {
+      "figure": "a-E2",
+      "op": "radBack",
+      "r": 5,
+      "pi": 3.14,
+      "measure": "round",
+      "lengthUnit": "cm",
+      "word": true,
+      "question": "원주가 31.4 cm인 원의 반지름은 몇 cm일까요? (원주율: 3.14)",
+      "steps": [
+        "원주율로 나눠 지름을 구해요.",
+        "31.4 ÷ 3.14 = 10",
+        "10 ÷ 2 = 5",
+        "반지름은 5 cm예요."
+      ],
+      "blankStep": 2,
+      "choices": [
+        "10 ÷ 2 = 5",
+        "10 × 2 = 20"
+      ],
+      "prompt": "반지름을 구할 식을 골라요.",
+      "hint": "지름과 반지름 중 어느 쪽이 더 짧을까요?",
+      "feedback": "지름의 반을 찾아요.",
+      "check": "5 × 2 × 3.14 = 31.4"
+    }
+  ],
+  "problems": [
+    {
+      "id": "m6-2-05-a-p1",
+      "type": "practice",
+      "label": "지름으로 원주 구하기",
+      "generator": "circle",
+      "op": "diamRound",
+      "r": 5,
+      "pi": 3.14,
+      "lengthUnit": "cm",
+      "measure": "diameter",
+      "question": "지름이 10 cm인 원의 원주는 몇 cm일까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "decimal",
+        "value": "31.4",
+        "unit": "cm"
+      },
+      "hints": [
+        "원의 둘레를 구하는 데 쓸 길이를 찾아요."
+      ],
+      "solution": [
+        [
+          "중심을 지나는 선분의 길이를 읽어요.",
+          "지름 10 cm"
+        ],
+        [
+          "주어진 원주율을 써요.",
+          "원주 = 지름 × 원주율"
+        ],
+        [
+          "지름에 원주율을 곱해요.",
+          "10 × 3.14 = 31.4"
+        ]
+      ],
+      "stepKeys": [
+        "ciDiameter",
+        "ciRound",
+        "ciMultiply"
+      ],
+      "check": [
+        "원주를 지름으로 나눠 봐요.",
+        "31.4 ÷ 10 = 3.14"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "diamRound",
+            "r": 3,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 6 cm인 원의 원주는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "18.84",
+              "unit": "cm"
+            },
+            "hints": [
+              "원의 둘레를 구하는 데 쓸 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "중심을 지나는 선분의 길이를 읽어요.",
+                "지름 6 cm"
+              ],
+              [
+                "주어진 원주율을 써요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "6 × 3.14 = 18.84"
+              ]
+            ],
+            "stepKeys": [
+              "ciDiameter",
+              "ciRound",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "18.84 ÷ 6 = 3.14"
+            ]
+          },
+          {
+            "op": "diamRound",
+            "r": 4,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 8 cm인 원의 원주는 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "24.8",
+              "unit": "cm"
+            },
+            "hints": [
+              "원의 둘레를 구하는 데 쓸 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "중심을 지나는 선분의 길이를 읽어요.",
+                "지름 8 cm"
+              ],
+              [
+                "주어진 원주율을 써요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "8 × 3.1 = 24.8"
+              ]
+            ],
+            "stepKeys": [
+              "ciDiameter",
+              "ciRound",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "24.8 ÷ 8 = 3.1"
+            ]
+          },
+          {
+            "op": "diamRound",
+            "r": 7,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 14 cm인 원의 원주는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "43.96",
+              "unit": "cm"
+            },
+            "hints": [
+              "원의 둘레를 구하는 데 쓸 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "중심을 지나는 선분의 길이를 읽어요.",
+                "지름 14 cm"
+              ],
+              [
+                "주어진 원주율을 써요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "14 × 3.14 = 43.96"
+              ]
+            ],
+            "stepKeys": [
+              "ciDiameter",
+              "ciRound",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "43.96 ÷ 14 = 3.14"
+            ]
+          },
+          {
+            "op": "diamRound",
+            "r": 2,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 4 cm인 원의 원주는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "12.56",
+              "unit": "cm"
+            },
+            "hints": [
+              "원의 둘레를 구하는 데 쓸 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "중심을 지나는 선분의 길이를 읽어요.",
+                "지름 4 cm"
+              ],
+              [
+                "주어진 원주율을 써요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "4 × 3.14 = 12.56"
+              ]
+            ],
+            "stepKeys": [
+              "ciDiameter",
+              "ciRound",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "12.56 ÷ 4 = 3.14"
+            ]
+          },
+          {
+            "op": "diamRound",
+            "r": 6,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 12 cm인 원의 원주는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "37.68",
+              "unit": "cm"
+            },
+            "hints": [
+              "원의 둘레를 구하는 데 쓸 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "중심을 지나는 선분의 길이를 읽어요.",
+                "지름 12 cm"
+              ],
+              [
+                "주어진 원주율을 써요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "12 × 3.14 = 37.68"
+              ]
+            ],
+            "stepKeys": [
+              "ciDiameter",
+              "ciRound",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "37.68 ÷ 12 = 3.14"
+            ]
+          },
+          {
+            "op": "diamRound",
+            "r": 8,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 16 cm인 원의 원주는 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "49.6",
+              "unit": "cm"
+            },
+            "hints": [
+              "원의 둘레를 구하는 데 쓸 길이를 찾아요."
+            ],
+            "solution": [
+              [
+                "중심을 지나는 선분의 길이를 읽어요.",
+                "지름 16 cm"
+              ],
+              [
+                "주어진 원주율을 써요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "16 × 3.1 = 49.6"
+              ]
+            ],
+            "stepKeys": [
+              "ciDiameter",
+              "ciRound",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "49.6 ÷ 16 = 3.1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-05-a-p2",
+      "type": "practice",
+      "label": "반지름으로 원주 구하기",
+      "generator": "circle",
+      "op": "radRound",
+      "r": 4,
+      "pi": 3.14,
+      "lengthUnit": "m",
+      "measure": "radius",
+      "question": "반지름이 4 m인 원형 화단의 둘레는 몇 m일까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "decimal",
+        "value": "25.12",
+        "unit": "m"
+      },
+      "hints": [
+        "중심에서 반대쪽 끝까지도 생각해요."
+      ],
+      "solution": [
+        [
+          "화단의 중심에서 가장자리까지 재요.",
+          "반지름 4 m"
+        ],
+        [
+          "지름은 반지름의 두 배예요.",
+          "4 × 2 = 8"
+        ],
+        [
+          "지름에 원주율을 곱해요.",
+          "8 × 3.14 = 25.12"
+        ]
+      ],
+      "stepKeys": [
+        "ciRadius",
+        "ciDouble",
+        "ciRound"
+      ],
+      "check": [
+        "원주를 지름으로 나눠 봐요.",
+        "25.12 ÷ 8 = 3.14"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "radRound",
+            "r": 7,
+            "pi": 3.14,
+            "lengthUnit": "m",
+            "measure": "radius",
+            "question": "반지름이 7 m인 원형 화단의 둘레는 몇 m일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "43.96",
+              "unit": "m"
+            },
+            "hints": [
+              "중심에서 반대쪽 끝까지도 생각해요."
+            ],
+            "solution": [
+              [
+                "화단의 중심에서 가장자리까지 재요.",
+                "반지름 7 m"
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "7 × 2 = 14"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "14 × 3.14 = 43.96"
+              ]
+            ],
+            "stepKeys": [
+              "ciRadius",
+              "ciDouble",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "43.96 ÷ 14 = 3.14"
+            ]
+          },
+          {
+            "op": "radRound",
+            "r": 3,
+            "pi": 3.1,
+            "lengthUnit": "m",
+            "measure": "radius",
+            "question": "반지름이 3 m인 원형 화단의 둘레는 몇 m일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "18.6",
+              "unit": "m"
+            },
+            "hints": [
+              "중심에서 반대쪽 끝까지도 생각해요."
+            ],
+            "solution": [
+              [
+                "화단의 중심에서 가장자리까지 재요.",
+                "반지름 3 m"
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "3 × 2 = 6"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "6 × 3.1 = 18.6"
+              ]
+            ],
+            "stepKeys": [
+              "ciRadius",
+              "ciDouble",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "18.6 ÷ 6 = 3.1"
+            ]
+          },
+          {
+            "op": "radRound",
+            "r": 10,
+            "pi": 3.14,
+            "lengthUnit": "m",
+            "measure": "radius",
+            "question": "반지름이 10 m인 원형 화단의 둘레는 몇 m일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "62.8",
+              "unit": "m"
+            },
+            "hints": [
+              "중심에서 반대쪽 끝까지도 생각해요."
+            ],
+            "solution": [
+              [
+                "화단의 중심에서 가장자리까지 재요.",
+                "반지름 10 m"
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "10 × 2 = 20"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "20 × 3.14 = 62.8"
+              ]
+            ],
+            "stepKeys": [
+              "ciRadius",
+              "ciDouble",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "62.8 ÷ 20 = 3.14"
+            ]
+          },
+          {
+            "op": "radRound",
+            "r": 9,
+            "pi": 3.14,
+            "lengthUnit": "m",
+            "measure": "radius",
+            "question": "반지름이 9 m인 원형 화단의 둘레는 몇 m일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "56.52",
+              "unit": "m"
+            },
+            "hints": [
+              "중심에서 반대쪽 끝까지도 생각해요."
+            ],
+            "solution": [
+              [
+                "화단의 중심에서 가장자리까지 재요.",
+                "반지름 9 m"
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "9 × 2 = 18"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "18 × 3.14 = 56.52"
+              ]
+            ],
+            "stepKeys": [
+              "ciRadius",
+              "ciDouble",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "56.52 ÷ 18 = 3.14"
+            ]
+          },
+          {
+            "op": "radRound",
+            "r": 12,
+            "pi": 3.14,
+            "lengthUnit": "m",
+            "measure": "radius",
+            "question": "반지름이 12 m인 원형 화단의 둘레는 몇 m일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "75.36",
+              "unit": "m"
+            },
+            "hints": [
+              "중심에서 반대쪽 끝까지도 생각해요."
+            ],
+            "solution": [
+              [
+                "화단의 중심에서 가장자리까지 재요.",
+                "반지름 12 m"
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "12 × 2 = 24"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "24 × 3.14 = 75.36"
+              ]
+            ],
+            "stepKeys": [
+              "ciRadius",
+              "ciDouble",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "75.36 ÷ 24 = 3.14"
+            ]
+          },
+          {
+            "op": "radRound",
+            "r": 5,
+            "pi": 3.1,
+            "lengthUnit": "m",
+            "measure": "radius",
+            "question": "반지름이 5 m인 원형 화단의 둘레는 몇 m일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "natural",
+              "value": "31",
+              "unit": "m"
+            },
+            "hints": [
+              "중심에서 반대쪽 끝까지도 생각해요."
+            ],
+            "solution": [
+              [
+                "화단의 중심에서 가장자리까지 재요.",
+                "반지름 5 m"
+              ],
+              [
+                "지름은 반지름의 두 배예요.",
+                "5 × 2 = 10"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "10 × 3.1 = 31"
+              ]
+            ],
+            "stepKeys": [
+              "ciRadius",
+              "ciDouble",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "31 ÷ 10 = 3.1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-05-a-p3",
+      "type": "practice",
+      "label": "원주에서 지름 찾기",
+      "generator": "circle",
+      "op": "diamBack",
+      "r": 6,
+      "pi": 3.14,
+      "lengthUnit": "cm",
+      "measure": "round",
+      "question": "원주가 37.68 cm인 원의 지름은 몇 cm일까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "natural",
+        "value": "12",
+        "unit": "cm"
+      },
+      "hints": [
+        "원주를 구한 과정을 거꾸로 따라가요."
+      ],
+      "solution": [
+        [
+          "원주를 구하는 식을 떠올려요.",
+          "원주 = 지름 × 원주율"
+        ],
+        [
+          "곱셈을 나눗셈으로 바꿔요.",
+          "지름 = 원주 ÷ 원주율"
+        ],
+        [
+          "원주를 원주율로 나눠요.",
+          "37.68 ÷ 3.14 = 12"
+        ]
+      ],
+      "stepKeys": [
+        "ciRound",
+        "ciUndo",
+        "ciDivide"
+      ],
+      "check": [
+        "지름으로 원주를 다시 구해요.",
+        "12 × 3.14 = 37.68"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "diamBack",
+            "r": 10,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 62.8 cm인 원의 지름은 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "natural",
+              "value": "20",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주를 구한 과정을 거꾸로 따라가요."
+            ],
+            "solution": [
+              [
+                "원주를 구하는 식을 떠올려요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "곱셈을 나눗셈으로 바꿔요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "62.8 ÷ 3.14 = 20"
+              ]
+            ],
+            "stepKeys": [
+              "ciRound",
+              "ciUndo",
+              "ciDivide"
+            ],
+            "check": [
+              "지름으로 원주를 다시 구해요.",
+              "20 × 3.14 = 62.8"
+            ]
+          },
+          {
+            "op": "diamBack",
+            "r": 9,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 55.8 cm인 원의 지름은 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "natural",
+              "value": "18",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주를 구한 과정을 거꾸로 따라가요."
+            ],
+            "solution": [
+              [
+                "원주를 구하는 식을 떠올려요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "곱셈을 나눗셈으로 바꿔요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "55.8 ÷ 3.1 = 18"
+              ]
+            ],
+            "stepKeys": [
+              "ciRound",
+              "ciUndo",
+              "ciDivide"
+            ],
+            "check": [
+              "지름으로 원주를 다시 구해요.",
+              "18 × 3.1 = 55.8"
+            ]
+          },
+          {
+            "op": "diamBack",
+            "r": 8,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 50.24 cm인 원의 지름은 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "natural",
+              "value": "16",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주를 구한 과정을 거꾸로 따라가요."
+            ],
+            "solution": [
+              [
+                "원주를 구하는 식을 떠올려요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "곱셈을 나눗셈으로 바꿔요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "50.24 ÷ 3.14 = 16"
+              ]
+            ],
+            "stepKeys": [
+              "ciRound",
+              "ciUndo",
+              "ciDivide"
+            ],
+            "check": [
+              "지름으로 원주를 다시 구해요.",
+              "16 × 3.14 = 50.24"
+            ]
+          },
+          {
+            "op": "diamBack",
+            "r": 5,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 31.4 cm인 원의 지름은 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "natural",
+              "value": "10",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주를 구한 과정을 거꾸로 따라가요."
+            ],
+            "solution": [
+              [
+                "원주를 구하는 식을 떠올려요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "곱셈을 나눗셈으로 바꿔요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "31.4 ÷ 3.14 = 10"
+              ]
+            ],
+            "stepKeys": [
+              "ciRound",
+              "ciUndo",
+              "ciDivide"
+            ],
+            "check": [
+              "지름으로 원주를 다시 구해요.",
+              "10 × 3.14 = 31.4"
+            ]
+          },
+          {
+            "op": "diamBack",
+            "r": 12,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 75.36 cm인 원의 지름은 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "natural",
+              "value": "24",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주를 구한 과정을 거꾸로 따라가요."
+            ],
+            "solution": [
+              [
+                "원주를 구하는 식을 떠올려요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "곱셈을 나눗셈으로 바꿔요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "75.36 ÷ 3.14 = 24"
+              ]
+            ],
+            "stepKeys": [
+              "ciRound",
+              "ciUndo",
+              "ciDivide"
+            ],
+            "check": [
+              "지름으로 원주를 다시 구해요.",
+              "24 × 3.14 = 75.36"
+            ]
+          },
+          {
+            "op": "diamBack",
+            "r": 7,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 43.4 cm인 원의 지름은 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "natural",
+              "value": "14",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주를 구한 과정을 거꾸로 따라가요."
+            ],
+            "solution": [
+              [
+                "원주를 구하는 식을 떠올려요.",
+                "원주 = 지름 × 원주율"
+              ],
+              [
+                "곱셈을 나눗셈으로 바꿔요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "43.4 ÷ 3.1 = 14"
+              ]
+            ],
+            "stepKeys": [
+              "ciRound",
+              "ciUndo",
+              "ciDivide"
+            ],
+            "check": [
+              "지름으로 원주를 다시 구해요.",
+              "14 × 3.1 = 43.4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-05-a-p4",
+      "type": "practice",
+      "label": "원주에서 반지름 찾기",
+      "generator": "circle",
+      "op": "radBack",
+      "r": 7,
+      "pi": 3.14,
+      "lengthUnit": "cm",
+      "measure": "round",
+      "question": "원주가 43.96 cm인 원의 반지름은 몇 cm일까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "natural",
+        "value": "7",
+        "unit": "cm"
+      },
+      "hints": [
+        "원주에서 먼저 지름을 찾을 수 있어요."
+      ],
+      "solution": [
+        [
+          "원주에서 지름을 찾아요.",
+          "지름 = 원주 ÷ 원주율"
+        ],
+        [
+          "원주를 원주율로 나눠요.",
+          "43.96 ÷ 3.14 = 14"
+        ],
+        [
+          "지름을 반으로 나눠요.",
+          "14 ÷ 2 = 7"
+        ]
+      ],
+      "stepKeys": [
+        "ciUndo",
+        "ciDivide",
+        "ciHalf"
+      ],
+      "check": [
+        "반지름으로 원주를 다시 구해요.",
+        "7 × 2 × 3.14 = 43.96"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "radBack",
+            "r": 4,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 25.12 cm인 원의 반지름은 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "natural",
+              "value": "4",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주에서 먼저 지름을 찾을 수 있어요."
+            ],
+            "solution": [
+              [
+                "원주에서 지름을 찾아요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "25.12 ÷ 3.14 = 8"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "8 ÷ 2 = 4"
+              ]
+            ],
+            "stepKeys": [
+              "ciUndo",
+              "ciDivide",
+              "ciHalf"
+            ],
+            "check": [
+              "반지름으로 원주를 다시 구해요.",
+              "4 × 2 × 3.14 = 25.12"
+            ]
+          },
+          {
+            "op": "radBack",
+            "r": 11,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 68.2 cm인 원의 반지름은 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "natural",
+              "value": "11",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주에서 먼저 지름을 찾을 수 있어요."
+            ],
+            "solution": [
+              [
+                "원주에서 지름을 찾아요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "68.2 ÷ 3.1 = 22"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "22 ÷ 2 = 11"
+              ]
+            ],
+            "stepKeys": [
+              "ciUndo",
+              "ciDivide",
+              "ciHalf"
+            ],
+            "check": [
+              "반지름으로 원주를 다시 구해요.",
+              "11 × 2 × 3.1 = 68.2"
+            ]
+          },
+          {
+            "op": "radBack",
+            "r": 3,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 18.84 cm인 원의 반지름은 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "natural",
+              "value": "3",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주에서 먼저 지름을 찾을 수 있어요."
+            ],
+            "solution": [
+              [
+                "원주에서 지름을 찾아요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "18.84 ÷ 3.14 = 6"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "6 ÷ 2 = 3"
+              ]
+            ],
+            "stepKeys": [
+              "ciUndo",
+              "ciDivide",
+              "ciHalf"
+            ],
+            "check": [
+              "반지름으로 원주를 다시 구해요.",
+              "3 × 2 × 3.14 = 18.84"
+            ]
+          },
+          {
+            "op": "radBack",
+            "r": 6,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 37.68 cm인 원의 반지름은 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "natural",
+              "value": "6",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주에서 먼저 지름을 찾을 수 있어요."
+            ],
+            "solution": [
+              [
+                "원주에서 지름을 찾아요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "37.68 ÷ 3.14 = 12"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "12 ÷ 2 = 6"
+              ]
+            ],
+            "stepKeys": [
+              "ciUndo",
+              "ciDivide",
+              "ciHalf"
+            ],
+            "check": [
+              "반지름으로 원주를 다시 구해요.",
+              "6 × 2 × 3.14 = 37.68"
+            ]
+          },
+          {
+            "op": "radBack",
+            "r": 8,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 50.24 cm인 원의 반지름은 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "natural",
+              "value": "8",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주에서 먼저 지름을 찾을 수 있어요."
+            ],
+            "solution": [
+              [
+                "원주에서 지름을 찾아요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "50.24 ÷ 3.14 = 16"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "16 ÷ 2 = 8"
+              ]
+            ],
+            "stepKeys": [
+              "ciUndo",
+              "ciDivide",
+              "ciHalf"
+            ],
+            "check": [
+              "반지름으로 원주를 다시 구해요.",
+              "8 × 2 × 3.14 = 50.24"
+            ]
+          },
+          {
+            "op": "radBack",
+            "r": 9,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 55.8 cm인 원의 반지름은 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "natural",
+              "value": "9",
+              "unit": "cm"
+            },
+            "hints": [
+              "원주에서 먼저 지름을 찾을 수 있어요."
+            ],
+            "solution": [
+              [
+                "원주에서 지름을 찾아요.",
+                "지름 = 원주 ÷ 원주율"
+              ],
+              [
+                "원주를 원주율로 나눠요.",
+                "55.8 ÷ 3.1 = 18"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "18 ÷ 2 = 9"
+              ]
+            ],
+            "stepKeys": [
+              "ciUndo",
+              "ciDivide",
+              "ciHalf"
+            ],
+            "check": [
+              "반지름으로 원주를 다시 구해요.",
+              "9 × 2 × 3.1 = 55.8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-05-a-p5",
+      "type": "practice",
+      "label": "바퀴 한 바퀴의 거리",
+      "generator": "circle",
+      "op": "wheel",
+      "r": 3.5,
+      "pi": 3.14,
+      "lengthUnit": "cm",
+      "measure": "diameter",
+      "question": "지름 7 cm인 바퀴가 한 바퀴 구른 거리는 몇 cm일까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "decimal",
+        "value": "21.98",
+        "unit": "cm"
+      },
+      "hints": [
+        "바퀴에 감은 끈을 펴 본다고 생각해요."
+      ],
+      "solution": [
+        [
+          "미끄러지지 않으면 한 바퀴에 원주만큼 가요.",
+          "한 바퀴 거리 = 원주"
+        ],
+        [
+          "바퀴 양 끝을 중심을 지나 이어요.",
+          "지름 7 cm"
+        ],
+        [
+          "지름에 원주율을 곱해요.",
+          "7 × 3.14 = 21.98"
+        ]
+      ],
+      "stepKeys": [
+        "ciWheel",
+        "ciDiameter",
+        "ciRound"
+      ],
+      "check": [
+        "원주를 지름으로 나눠 봐요.",
+        "21.98 ÷ 7 = 3.14"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "wheel",
+            "r": 4.5,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름 9 cm인 바퀴가 한 바퀴 구른 거리는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "28.26",
+              "unit": "cm"
+            },
+            "hints": [
+              "바퀴에 감은 끈을 펴 본다고 생각해요."
+            ],
+            "solution": [
+              [
+                "미끄러지지 않으면 한 바퀴에 원주만큼 가요.",
+                "한 바퀴 거리 = 원주"
+              ],
+              [
+                "바퀴 양 끝을 중심을 지나 이어요.",
+                "지름 9 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "9 × 3.14 = 28.26"
+              ]
+            ],
+            "stepKeys": [
+              "ciWheel",
+              "ciDiameter",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "28.26 ÷ 9 = 3.14"
+            ]
+          },
+          {
+            "op": "wheel",
+            "r": 5.5,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름 11 cm인 바퀴가 한 바퀴 구른 거리는 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "34.1",
+              "unit": "cm"
+            },
+            "hints": [
+              "바퀴에 감은 끈을 펴 본다고 생각해요."
+            ],
+            "solution": [
+              [
+                "미끄러지지 않으면 한 바퀴에 원주만큼 가요.",
+                "한 바퀴 거리 = 원주"
+              ],
+              [
+                "바퀴 양 끝을 중심을 지나 이어요.",
+                "지름 11 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "11 × 3.1 = 34.1"
+              ]
+            ],
+            "stepKeys": [
+              "ciWheel",
+              "ciDiameter",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "34.1 ÷ 11 = 3.1"
+            ]
+          },
+          {
+            "op": "wheel",
+            "r": 6.5,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름 13 cm인 바퀴가 한 바퀴 구른 거리는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "40.82",
+              "unit": "cm"
+            },
+            "hints": [
+              "바퀴에 감은 끈을 펴 본다고 생각해요."
+            ],
+            "solution": [
+              [
+                "미끄러지지 않으면 한 바퀴에 원주만큼 가요.",
+                "한 바퀴 거리 = 원주"
+              ],
+              [
+                "바퀴 양 끝을 중심을 지나 이어요.",
+                "지름 13 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "13 × 3.14 = 40.82"
+              ]
+            ],
+            "stepKeys": [
+              "ciWheel",
+              "ciDiameter",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "40.82 ÷ 13 = 3.14"
+            ]
+          },
+          {
+            "op": "wheel",
+            "r": 7.5,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름 15 cm인 바퀴가 한 바퀴 구른 거리는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "47.1",
+              "unit": "cm"
+            },
+            "hints": [
+              "바퀴에 감은 끈을 펴 본다고 생각해요."
+            ],
+            "solution": [
+              [
+                "미끄러지지 않으면 한 바퀴에 원주만큼 가요.",
+                "한 바퀴 거리 = 원주"
+              ],
+              [
+                "바퀴 양 끝을 중심을 지나 이어요.",
+                "지름 15 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "15 × 3.14 = 47.1"
+              ]
+            ],
+            "stepKeys": [
+              "ciWheel",
+              "ciDiameter",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "47.1 ÷ 15 = 3.14"
+            ]
+          },
+          {
+            "op": "wheel",
+            "r": 8.5,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름 17 cm인 바퀴가 한 바퀴 구른 거리는 몇 cm일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "53.38",
+              "unit": "cm"
+            },
+            "hints": [
+              "바퀴에 감은 끈을 펴 본다고 생각해요."
+            ],
+            "solution": [
+              [
+                "미끄러지지 않으면 한 바퀴에 원주만큼 가요.",
+                "한 바퀴 거리 = 원주"
+              ],
+              [
+                "바퀴 양 끝을 중심을 지나 이어요.",
+                "지름 17 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "17 × 3.14 = 53.38"
+              ]
+            ],
+            "stepKeys": [
+              "ciWheel",
+              "ciDiameter",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "53.38 ÷ 17 = 3.14"
+            ]
+          },
+          {
+            "op": "wheel",
+            "r": 9.5,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름 19 cm인 바퀴가 한 바퀴 구른 거리는 몇 cm일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "58.9",
+              "unit": "cm"
+            },
+            "hints": [
+              "바퀴에 감은 끈을 펴 본다고 생각해요."
+            ],
+            "solution": [
+              [
+                "미끄러지지 않으면 한 바퀴에 원주만큼 가요.",
+                "한 바퀴 거리 = 원주"
+              ],
+              [
+                "바퀴 양 끝을 중심을 지나 이어요.",
+                "지름 19 cm"
+              ],
+              [
+                "지름에 원주율을 곱해요.",
+                "19 × 3.1 = 58.9"
+              ]
+            ],
+            "stepKeys": [
+              "ciWheel",
+              "ciDiameter",
+              "ciRound"
+            ],
+            "check": [
+              "원주를 지름으로 나눠 봐요.",
+              "58.9 ÷ 19 = 3.1"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

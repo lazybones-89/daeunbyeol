@@ -120,7 +120,7 @@ export function ratioField(p,t) {
   const cell=(i,label)=>`<button type="button" class="ratio-cell" data-field="${i}" aria-pressed="${pad.active===i}"
     aria-label="${label} ${pad.values[i]||'빈칸'}"><small>${label}</small><b>${escape(pad.values[i])}</b></button>`;
   const fieldsHtml=kind==='ratio' ?
-    cell(1,'비교하는 양')+'<b aria-hidden="true">:</b>'+cell(2,'기준량') : fields(pad);
+    cell(1,p.generator==='prop'?'전항':'비교하는 양')+'<b aria-hidden="true">:</b>'+cell(2,p.generator==='prop'?'후항':'기준량') : fields(pad);
   const active=kind==='ratio'?['','앞칸','뒤칸']:labels;
   return `<div class="ratio-entry" role="group" tabindex="0" aria-label="${active[pad.active]} 입력 중, ${pad.values[pad.active]||'빈칸'}">${fieldsHtml}</div>`;
 }

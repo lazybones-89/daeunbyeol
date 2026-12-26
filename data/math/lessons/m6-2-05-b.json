@@ -1,0 +1,1601 @@
+{
+  "id": "m6-2-05-b",
+  "title": "원의 넓이 어림하기와 구하기",
+  "reviewedBy": "아스트라 작성·자체 검산, 그록봇 검수 전",
+  "concept": [
+    {
+      "figure": "b-C1",
+      "op": "grid",
+      "r": 3,
+      "pi": 3.14,
+      "measure": "radius",
+      "lengthUnit": "cm",
+      "title": "모눈 위에 놓아 봐요",
+      "text": "한 칸은 1 cm²예요. 원 안에 온전히 든 칸부터 세고 경계에 걸친 칸들을 모아 봐요. (원주율: 3.14)",
+      "equation": "한 칸의 넓이 = 1 cm²",
+      "prompt": "원 안쪽 조각만 모으면 몇 칸쯤 될까요?"
+    },
+    {
+      "figure": "b-C2",
+      "op": "squares",
+      "r": 4,
+      "pi": 3.14,
+      "measure": "radius",
+      "lengthUnit": "cm",
+      "title": "정사각형 사이에 있어요",
+      "text": "지름 8 cm가 안쪽 정사각형의 두 대각선이에요. 안쪽 넓이는 바깥쪽 넓이의 반이에요. (원주율: 3.14)",
+      "equation": "32 cm² < 원의 넓이 < 64 cm²",
+      "prompt": "원은 안쪽 정사각형보다 크고 바깥쪽보다 작아요."
+    },
+    {
+      "figure": "b-C3",
+      "op": "slices",
+      "r": 3,
+      "pi": 3.14,
+      "measure": "slices",
+      "lengthUnit": "cm",
+      "title": "잘라서 번갈아 이어요",
+      "text": "원을 똑같이 16조각 내어 위아래로 번갈아 붙여요. 더 잘게 나누면 직사각형에 가까워져요. (원주율: 3.14)",
+      "equation": "가로는 원주의 반, 세로는 반지름에 가까워요.",
+      "prompt": "잘라 옮겨도 넓이는 그대로예요."
+    },
+    {
+      "figure": "b-C4",
+      "op": "radArea",
+      "r": 2,
+      "pi": 3.1,
+      "measure": "radius",
+      "lengthUnit": "cm",
+      "title": "가로에 세로를 곱해요",
+      "text": "원주의 반은 반지름과 원주율의 곱이에요. 여기에 반지름을 한 번 더 곱해요. (원주율: 3.1)",
+      "equation": "2 × 2 × 3.1 = 12.4 cm²",
+      "prompt": "원의 넓이 = 반지름 × 반지름 × 원주율"
+    },
+    {
+      "figure": "b-C5",
+      "op": "roundArea",
+      "r": 3,
+      "pi": 3.14,
+      "measure": "round",
+      "lengthUnit": "cm",
+      "title": "원주부터 시작해요",
+      "text": "원주 18.84 cm를 3.14로 나누면 지름은 6 cm예요. 반지름 3 cm로 넓이를 구해요. (원주율: 3.14)",
+      "equation": "3 × 3 × 3.14 = 28.26 cm²",
+      "prompt": "지름을 반으로 나눴는지 확인해요."
+    }
+  ],
+  "examples": [
+    {
+      "figure": "b-E1",
+      "op": "diamArea",
+      "r": 2,
+      "pi": 3.14,
+      "measure": "diameter",
+      "lengthUnit": "cm",
+      "word": true,
+      "question": "지름이 4 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+      "steps": [
+        "지름을 반으로 나눠요.",
+        "4 ÷ 2 = 2",
+        "2 × 2 × 3.14 = 12.56",
+        "넓이는 12.56 cm²예요."
+      ],
+      "blankStep": 2,
+      "choices": [
+        "4 × 4 × 3.14 = 50.24",
+        "2 × 2 × 3.14 = 12.56"
+      ],
+      "prompt": "넓이를 구할 식을 골라요.",
+      "hint": "원 가운데에서 끝까지의 길이를 써요.",
+      "feedback": "지름을 그대로 곱하지 않아요.",
+      "check": "12.56 ÷ 3.14 = 4"
+    },
+    {
+      "figure": "b-E2",
+      "op": "cut",
+      "r": 2,
+      "pi": 3.14,
+      "measure": "square",
+      "lengthUnit": "cm",
+      "word": true,
+      "question": "한 변 4 cm인 정사각형에서 꼭 맞는 원을 뺀 넓이는 몇 cm²일까요? (원주율: 3.14)",
+      "steps": [
+        "정사각형의 넓이는 16 cm²예요.",
+        "원의 반지름은 2 cm, 넓이는 12.56 cm²예요.",
+        "16 − 12.56 = 3.44",
+        "남은 넓이는 3.44 cm²예요."
+      ],
+      "blankStep": 2,
+      "choices": [
+        "16 − 12.56 = 3.44",
+        "16 + 12.56 = 28.56"
+      ],
+      "prompt": "남은 부분의 넓이를 골라요.",
+      "hint": "가운데 원은 오려 내요.",
+      "feedback": "원과 정사각형이 겹친 곳을 빼요.",
+      "check": "3.44 + 12.56 = 16"
+    }
+  ],
+  "problems": [
+    {
+      "id": "m6-2-05-b-p1",
+      "type": "practice",
+      "label": "두 정사각형으로 어림하기",
+      "generator": "circle",
+      "op": "bound",
+      "r": 3,
+      "pi": 3.14,
+      "lengthUnit": "cm",
+      "measure": "radius",
+      "question": "반지름 3 cm인 원의 넓이는 어느 범위에 들까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "choice",
+        "value": "opt1",
+        "unit": ""
+      },
+      "hints": [
+        "안팎의 정사각형과 원을 비교해요."
+      ],
+      "solution": [
+        [
+          "안쪽 정사각형의 두 대각선은 지름이에요.",
+          "6 × 6 ÷ 2 = 18"
+        ],
+        [
+          "바깥쪽 정사각형의 한 변도 지름이에요.",
+          "6 × 6 = 36"
+        ],
+        [
+          "원의 넓이는 두 넓이 사이에 있어요.",
+          "18 < 원의 넓이 < 36"
+        ]
+      ],
+      "stepKeys": [
+        "ciInner",
+        "ciOuter",
+        "ciBounds"
+      ],
+      "check": [
+        "넓이 공식으로 확인해요.",
+        "3 × 3 × 3.14 = 28.26"
+      ],
+      "options": [
+        {
+          "id": "opt1",
+          "label": "18~36 cm²"
+        },
+        {
+          "id": "opt2",
+          "label": "36~54 cm²"
+        }
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "bound",
+            "r": 2,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름 2 cm인 원의 넓이는 어느 범위에 들까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "안팎의 정사각형과 원을 비교해요."
+            ],
+            "solution": [
+              [
+                "안쪽 정사각형의 두 대각선은 지름이에요.",
+                "4 × 4 ÷ 2 = 8"
+              ],
+              [
+                "바깥쪽 정사각형의 한 변도 지름이에요.",
+                "4 × 4 = 16"
+              ],
+              [
+                "원의 넓이는 두 넓이 사이에 있어요.",
+                "8 < 원의 넓이 < 16"
+              ]
+            ],
+            "stepKeys": [
+              "ciInner",
+              "ciOuter",
+              "ciBounds"
+            ],
+            "check": [
+              "넓이 공식으로 확인해요.",
+              "2 × 2 × 3.14 = 12.56"
+            ],
+            "options": [
+              {
+                "id": "opt1",
+                "label": "16~24 cm²"
+              },
+              {
+                "id": "opt2",
+                "label": "8~16 cm²"
+              }
+            ]
+          },
+          {
+            "op": "bound",
+            "r": 4,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름 4 cm인 원의 넓이는 어느 범위에 들까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "안팎의 정사각형과 원을 비교해요."
+            ],
+            "solution": [
+              [
+                "안쪽 정사각형의 두 대각선은 지름이에요.",
+                "8 × 8 ÷ 2 = 32"
+              ],
+              [
+                "바깥쪽 정사각형의 한 변도 지름이에요.",
+                "8 × 8 = 64"
+              ],
+              [
+                "원의 넓이는 두 넓이 사이에 있어요.",
+                "32 < 원의 넓이 < 64"
+              ]
+            ],
+            "stepKeys": [
+              "ciInner",
+              "ciOuter",
+              "ciBounds"
+            ],
+            "check": [
+              "넓이 공식으로 확인해요.",
+              "4 × 4 × 3.1 = 49.6"
+            ],
+            "options": [
+              {
+                "id": "opt1",
+                "label": "32~64 cm²"
+              },
+              {
+                "id": "opt2",
+                "label": "64~96 cm²"
+              }
+            ]
+          },
+          {
+            "op": "bound",
+            "r": 5,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름 5 cm인 원의 넓이는 어느 범위에 들까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "안팎의 정사각형과 원을 비교해요."
+            ],
+            "solution": [
+              [
+                "안쪽 정사각형의 두 대각선은 지름이에요.",
+                "10 × 10 ÷ 2 = 50"
+              ],
+              [
+                "바깥쪽 정사각형의 한 변도 지름이에요.",
+                "10 × 10 = 100"
+              ],
+              [
+                "원의 넓이는 두 넓이 사이에 있어요.",
+                "50 < 원의 넓이 < 100"
+              ]
+            ],
+            "stepKeys": [
+              "ciInner",
+              "ciOuter",
+              "ciBounds"
+            ],
+            "check": [
+              "넓이 공식으로 확인해요.",
+              "5 × 5 × 3.14 = 78.5"
+            ],
+            "options": [
+              {
+                "id": "opt1",
+                "label": "100~150 cm²"
+              },
+              {
+                "id": "opt2",
+                "label": "50~100 cm²"
+              }
+            ]
+          },
+          {
+            "op": "bound",
+            "r": 6,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름 6 cm인 원의 넓이는 어느 범위에 들까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "안팎의 정사각형과 원을 비교해요."
+            ],
+            "solution": [
+              [
+                "안쪽 정사각형의 두 대각선은 지름이에요.",
+                "12 × 12 ÷ 2 = 72"
+              ],
+              [
+                "바깥쪽 정사각형의 한 변도 지름이에요.",
+                "12 × 12 = 144"
+              ],
+              [
+                "원의 넓이는 두 넓이 사이에 있어요.",
+                "72 < 원의 넓이 < 144"
+              ]
+            ],
+            "stepKeys": [
+              "ciInner",
+              "ciOuter",
+              "ciBounds"
+            ],
+            "check": [
+              "넓이 공식으로 확인해요.",
+              "6 × 6 × 3.14 = 113.04"
+            ],
+            "options": [
+              {
+                "id": "opt1",
+                "label": "72~144 cm²"
+              },
+              {
+                "id": "opt2",
+                "label": "144~216 cm²"
+              }
+            ]
+          },
+          {
+            "op": "bound",
+            "r": 1,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름 1 cm인 원의 넓이는 어느 범위에 들까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "안팎의 정사각형과 원을 비교해요."
+            ],
+            "solution": [
+              [
+                "안쪽 정사각형의 두 대각선은 지름이에요.",
+                "2 × 2 ÷ 2 = 2"
+              ],
+              [
+                "바깥쪽 정사각형의 한 변도 지름이에요.",
+                "2 × 2 = 4"
+              ],
+              [
+                "원의 넓이는 두 넓이 사이에 있어요.",
+                "2 < 원의 넓이 < 4"
+              ]
+            ],
+            "stepKeys": [
+              "ciInner",
+              "ciOuter",
+              "ciBounds"
+            ],
+            "check": [
+              "넓이 공식으로 확인해요.",
+              "1 × 1 × 3.14 = 3.14"
+            ],
+            "options": [
+              {
+                "id": "opt1",
+                "label": "4~6 cm²"
+              },
+              {
+                "id": "opt2",
+                "label": "2~4 cm²"
+              }
+            ]
+          },
+          {
+            "op": "bound",
+            "r": 7,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름 7 cm인 원의 넓이는 어느 범위에 들까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "안팎의 정사각형과 원을 비교해요."
+            ],
+            "solution": [
+              [
+                "안쪽 정사각형의 두 대각선은 지름이에요.",
+                "14 × 14 ÷ 2 = 98"
+              ],
+              [
+                "바깥쪽 정사각형의 한 변도 지름이에요.",
+                "14 × 14 = 196"
+              ],
+              [
+                "원의 넓이는 두 넓이 사이에 있어요.",
+                "98 < 원의 넓이 < 196"
+              ]
+            ],
+            "stepKeys": [
+              "ciInner",
+              "ciOuter",
+              "ciBounds"
+            ],
+            "check": [
+              "넓이 공식으로 확인해요.",
+              "7 × 7 × 3.1 = 151.9"
+            ],
+            "options": [
+              {
+                "id": "opt1",
+                "label": "98~196 cm²"
+              },
+              {
+                "id": "opt2",
+                "label": "196~294 cm²"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-05-b-p2",
+      "type": "practice",
+      "label": "반지름으로 넓이 구하기",
+      "generator": "circle",
+      "op": "radArea",
+      "r": 3,
+      "pi": 3.14,
+      "lengthUnit": "cm",
+      "measure": "radius",
+      "question": "반지름이 3 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "decimal",
+        "value": "28.26",
+        "unit": "cm²"
+      },
+      "hints": [
+        "반지름을 넓이 공식에 넣어 봐요."
+      ],
+      "solution": [
+        [
+          "원을 잘라 이어 붙인 모양을 떠올려요.",
+          "반지름 × 반지름 × 원주율"
+        ],
+        [
+          "반지름끼리 곱해요.",
+          "3 × 3 = 9"
+        ],
+        [
+          "원주율을 곱하면 원의 넓이예요.",
+          "9 × 3.14 = 28.26"
+        ]
+      ],
+      "stepKeys": [
+        "ciArea",
+        "ciSquare",
+        "ciMultiply"
+      ],
+      "check": [
+        "원주율로 나눠 확인해요.",
+        "28.26 ÷ 3.14 = 9"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "radArea",
+            "r": 4,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름이 4 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "49.6",
+              "unit": "cm²"
+            },
+            "hints": [
+              "반지름을 넓이 공식에 넣어 봐요."
+            ],
+            "solution": [
+              [
+                "원을 잘라 이어 붙인 모양을 떠올려요.",
+                "반지름 × 반지름 × 원주율"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "4 × 4 = 16"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "16 × 3.1 = 49.6"
+              ]
+            ],
+            "stepKeys": [
+              "ciArea",
+              "ciSquare",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "49.6 ÷ 3.1 = 16"
+            ]
+          },
+          {
+            "op": "radArea",
+            "r": 5,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름이 5 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "78.5",
+              "unit": "cm²"
+            },
+            "hints": [
+              "반지름을 넓이 공식에 넣어 봐요."
+            ],
+            "solution": [
+              [
+                "원을 잘라 이어 붙인 모양을 떠올려요.",
+                "반지름 × 반지름 × 원주율"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "5 × 5 = 25"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "25 × 3.14 = 78.5"
+              ]
+            ],
+            "stepKeys": [
+              "ciArea",
+              "ciSquare",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "78.5 ÷ 3.14 = 25"
+            ]
+          },
+          {
+            "op": "radArea",
+            "r": 2,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름이 2 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "12.56",
+              "unit": "cm²"
+            },
+            "hints": [
+              "반지름을 넓이 공식에 넣어 봐요."
+            ],
+            "solution": [
+              [
+                "원을 잘라 이어 붙인 모양을 떠올려요.",
+                "반지름 × 반지름 × 원주율"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "2 × 2 = 4"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "4 × 3.14 = 12.56"
+              ]
+            ],
+            "stepKeys": [
+              "ciArea",
+              "ciSquare",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "12.56 ÷ 3.14 = 4"
+            ]
+          },
+          {
+            "op": "radArea",
+            "r": 3,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름이 3 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "27.9",
+              "unit": "cm²"
+            },
+            "hints": [
+              "반지름을 넓이 공식에 넣어 봐요."
+            ],
+            "solution": [
+              [
+                "원을 잘라 이어 붙인 모양을 떠올려요.",
+                "반지름 × 반지름 × 원주율"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "3 × 3 = 9"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "9 × 3.1 = 27.9"
+              ]
+            ],
+            "stepKeys": [
+              "ciArea",
+              "ciSquare",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "27.9 ÷ 3.1 = 9"
+            ]
+          },
+          {
+            "op": "radArea",
+            "r": 4,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름이 4 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "50.24",
+              "unit": "cm²"
+            },
+            "hints": [
+              "반지름을 넓이 공식에 넣어 봐요."
+            ],
+            "solution": [
+              [
+                "원을 잘라 이어 붙인 모양을 떠올려요.",
+                "반지름 × 반지름 × 원주율"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "4 × 4 = 16"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "16 × 3.14 = 50.24"
+              ]
+            ],
+            "stepKeys": [
+              "ciArea",
+              "ciSquare",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "50.24 ÷ 3.14 = 16"
+            ]
+          },
+          {
+            "op": "radArea",
+            "r": 5,
+            "pi": 3,
+            "lengthUnit": "cm",
+            "measure": "radius",
+            "question": "반지름이 5 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3)",
+            "answer": {
+              "kind": "natural",
+              "value": "75",
+              "unit": "cm²"
+            },
+            "hints": [
+              "반지름을 넓이 공식에 넣어 봐요."
+            ],
+            "solution": [
+              [
+                "원을 잘라 이어 붙인 모양을 떠올려요.",
+                "반지름 × 반지름 × 원주율"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "5 × 5 = 25"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "25 × 3 = 75"
+              ]
+            ],
+            "stepKeys": [
+              "ciArea",
+              "ciSquare",
+              "ciMultiply"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "75 ÷ 3 = 25"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-05-b-p3",
+      "type": "practice",
+      "label": "지름으로 넓이 구하기",
+      "generator": "circle",
+      "op": "diamArea",
+      "r": 4,
+      "pi": 3.14,
+      "lengthUnit": "cm",
+      "measure": "diameter",
+      "question": "지름이 8 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "decimal",
+        "value": "50.24",
+        "unit": "cm²"
+      },
+      "hints": [
+        "넓이 공식에는 중심부터의 거리를 써요."
+      ],
+      "solution": [
+        [
+          "지름을 반으로 나눠요.",
+          "8 ÷ 2 = 4"
+        ],
+        [
+          "반지름끼리 곱해요.",
+          "4 × 4 = 16"
+        ],
+        [
+          "원주율을 곱하면 원의 넓이예요.",
+          "16 × 3.14 = 50.24"
+        ]
+      ],
+      "stepKeys": [
+        "ciHalf",
+        "ciSquare",
+        "ciArea"
+      ],
+      "check": [
+        "원주율로 나눠 확인해요.",
+        "50.24 ÷ 3.14 = 16"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "diamArea",
+            "r": 5,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 10 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "77.5",
+              "unit": "cm²"
+            },
+            "hints": [
+              "넓이 공식에는 중심부터의 거리를 써요."
+            ],
+            "solution": [
+              [
+                "지름을 반으로 나눠요.",
+                "10 ÷ 2 = 5"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "5 × 5 = 25"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "25 × 3.1 = 77.5"
+              ]
+            ],
+            "stepKeys": [
+              "ciHalf",
+              "ciSquare",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "77.5 ÷ 3.1 = 25"
+            ]
+          },
+          {
+            "op": "diamArea",
+            "r": 3,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 6 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "28.26",
+              "unit": "cm²"
+            },
+            "hints": [
+              "넓이 공식에는 중심부터의 거리를 써요."
+            ],
+            "solution": [
+              [
+                "지름을 반으로 나눠요.",
+                "6 ÷ 2 = 3"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "3 × 3 = 9"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "9 × 3.14 = 28.26"
+              ]
+            ],
+            "stepKeys": [
+              "ciHalf",
+              "ciSquare",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "28.26 ÷ 3.14 = 9"
+            ]
+          },
+          {
+            "op": "diamArea",
+            "r": 2,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 4 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "12.4",
+              "unit": "cm²"
+            },
+            "hints": [
+              "넓이 공식에는 중심부터의 거리를 써요."
+            ],
+            "solution": [
+              [
+                "지름을 반으로 나눠요.",
+                "4 ÷ 2 = 2"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "2 × 2 = 4"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "4 × 3.1 = 12.4"
+              ]
+            ],
+            "stepKeys": [
+              "ciHalf",
+              "ciSquare",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "12.4 ÷ 3.1 = 4"
+            ]
+          },
+          {
+            "op": "diamArea",
+            "r": 4,
+            "pi": 3,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 8 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3)",
+            "answer": {
+              "kind": "natural",
+              "value": "48",
+              "unit": "cm²"
+            },
+            "hints": [
+              "넓이 공식에는 중심부터의 거리를 써요."
+            ],
+            "solution": [
+              [
+                "지름을 반으로 나눠요.",
+                "8 ÷ 2 = 4"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "4 × 4 = 16"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "16 × 3 = 48"
+              ]
+            ],
+            "stepKeys": [
+              "ciHalf",
+              "ciSquare",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "48 ÷ 3 = 16"
+            ]
+          },
+          {
+            "op": "diamArea",
+            "r": 5,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 10 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "78.5",
+              "unit": "cm²"
+            },
+            "hints": [
+              "넓이 공식에는 중심부터의 거리를 써요."
+            ],
+            "solution": [
+              [
+                "지름을 반으로 나눠요.",
+                "10 ÷ 2 = 5"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "5 × 5 = 25"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "25 × 3.14 = 78.5"
+              ]
+            ],
+            "stepKeys": [
+              "ciHalf",
+              "ciSquare",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "78.5 ÷ 3.14 = 25"
+            ]
+          },
+          {
+            "op": "diamArea",
+            "r": 3,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "diameter",
+            "question": "지름이 6 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "27.9",
+              "unit": "cm²"
+            },
+            "hints": [
+              "넓이 공식에는 중심부터의 거리를 써요."
+            ],
+            "solution": [
+              [
+                "지름을 반으로 나눠요.",
+                "6 ÷ 2 = 3"
+              ],
+              [
+                "반지름끼리 곱해요.",
+                "3 × 3 = 9"
+              ],
+              [
+                "원주율을 곱하면 원의 넓이예요.",
+                "9 × 3.1 = 27.9"
+              ]
+            ],
+            "stepKeys": [
+              "ciHalf",
+              "ciSquare",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "27.9 ÷ 3.1 = 9"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-05-b-p4",
+      "type": "practice",
+      "label": "원주로 넓이 구하기",
+      "generator": "circle",
+      "op": "roundArea",
+      "r": 5,
+      "pi": 3.14,
+      "lengthUnit": "cm",
+      "measure": "round",
+      "question": "원주가 31.4 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "decimal",
+        "value": "78.5",
+        "unit": "cm²"
+      },
+      "hints": [
+        "원주에서 지름을 찾고 반지름으로 바꿔요."
+      ],
+      "solution": [
+        [
+          "원주를 원주율로 나눠요.",
+          "31.4 ÷ 3.14 = 10"
+        ],
+        [
+          "지름을 반으로 나눠요.",
+          "10 ÷ 2 = 5"
+        ],
+        [
+          "반지름으로 원의 넓이를 구해요.",
+          "5 × 5 × 3.14 = 78.5"
+        ]
+      ],
+      "stepKeys": [
+        "ciDivide",
+        "ciHalf",
+        "ciArea"
+      ],
+      "check": [
+        "원주율로 나눠 확인해요.",
+        "78.5 ÷ 3.14 = 25"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "roundArea",
+            "r": 3,
+            "pi": 3,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 18 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3)",
+            "answer": {
+              "kind": "natural",
+              "value": "27",
+              "unit": "cm²"
+            },
+            "hints": [
+              "원주에서 지름을 찾고 반지름으로 바꿔요."
+            ],
+            "solution": [
+              [
+                "원주를 원주율로 나눠요.",
+                "18 ÷ 3 = 6"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "6 ÷ 2 = 3"
+              ],
+              [
+                "반지름으로 원의 넓이를 구해요.",
+                "3 × 3 × 3 = 27"
+              ]
+            ],
+            "stepKeys": [
+              "ciDivide",
+              "ciHalf",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "27 ÷ 3 = 9"
+            ]
+          },
+          {
+            "op": "roundArea",
+            "r": 2,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 12.56 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "12.56",
+              "unit": "cm²"
+            },
+            "hints": [
+              "원주에서 지름을 찾고 반지름으로 바꿔요."
+            ],
+            "solution": [
+              [
+                "원주를 원주율로 나눠요.",
+                "12.56 ÷ 3.14 = 4"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "4 ÷ 2 = 2"
+              ],
+              [
+                "반지름으로 원의 넓이를 구해요.",
+                "2 × 2 × 3.14 = 12.56"
+              ]
+            ],
+            "stepKeys": [
+              "ciDivide",
+              "ciHalf",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "12.56 ÷ 3.14 = 4"
+            ]
+          },
+          {
+            "op": "roundArea",
+            "r": 4,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 24.8 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "49.6",
+              "unit": "cm²"
+            },
+            "hints": [
+              "원주에서 지름을 찾고 반지름으로 바꿔요."
+            ],
+            "solution": [
+              [
+                "원주를 원주율로 나눠요.",
+                "24.8 ÷ 3.1 = 8"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "8 ÷ 2 = 4"
+              ],
+              [
+                "반지름으로 원의 넓이를 구해요.",
+                "4 × 4 × 3.1 = 49.6"
+              ]
+            ],
+            "stepKeys": [
+              "ciDivide",
+              "ciHalf",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "49.6 ÷ 3.1 = 16"
+            ]
+          },
+          {
+            "op": "roundArea",
+            "r": 5,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 31 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "77.5",
+              "unit": "cm²"
+            },
+            "hints": [
+              "원주에서 지름을 찾고 반지름으로 바꿔요."
+            ],
+            "solution": [
+              [
+                "원주를 원주율로 나눠요.",
+                "31 ÷ 3.1 = 10"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "10 ÷ 2 = 5"
+              ],
+              [
+                "반지름으로 원의 넓이를 구해요.",
+                "5 × 5 × 3.1 = 77.5"
+              ]
+            ],
+            "stepKeys": [
+              "ciDivide",
+              "ciHalf",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "77.5 ÷ 3.1 = 25"
+            ]
+          },
+          {
+            "op": "roundArea",
+            "r": 2,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 12.4 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "12.4",
+              "unit": "cm²"
+            },
+            "hints": [
+              "원주에서 지름을 찾고 반지름으로 바꿔요."
+            ],
+            "solution": [
+              [
+                "원주를 원주율로 나눠요.",
+                "12.4 ÷ 3.1 = 4"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "4 ÷ 2 = 2"
+              ],
+              [
+                "반지름으로 원의 넓이를 구해요.",
+                "2 × 2 × 3.1 = 12.4"
+              ]
+            ],
+            "stepKeys": [
+              "ciDivide",
+              "ciHalf",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "12.4 ÷ 3.1 = 4"
+            ]
+          },
+          {
+            "op": "roundArea",
+            "r": 4,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "round",
+            "question": "원주가 25.12 cm인 원의 넓이는 몇 cm²일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "50.24",
+              "unit": "cm²"
+            },
+            "hints": [
+              "원주에서 지름을 찾고 반지름으로 바꿔요."
+            ],
+            "solution": [
+              [
+                "원주를 원주율로 나눠요.",
+                "25.12 ÷ 3.14 = 8"
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "8 ÷ 2 = 4"
+              ],
+              [
+                "반지름으로 원의 넓이를 구해요.",
+                "4 × 4 × 3.14 = 50.24"
+              ]
+            ],
+            "stepKeys": [
+              "ciDivide",
+              "ciHalf",
+              "ciArea"
+            ],
+            "check": [
+              "원주율로 나눠 확인해요.",
+              "50.24 ÷ 3.14 = 16"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-05-b-p5",
+      "type": "practice",
+      "label": "정사각형에서 원 빼기",
+      "generator": "circle",
+      "op": "cut",
+      "r": 4,
+      "pi": 3.14,
+      "lengthUnit": "cm",
+      "measure": "square",
+      "question": "한 변 8 cm인 정사각형에서 꼭 맞는 원을 뺀 넓이는 몇 cm²일까요? (원주율: 3.14)",
+      "answer": {
+        "kind": "decimal",
+        "value": "13.76",
+        "unit": "cm²"
+      },
+      "hints": [
+        "정사각형의 한 변과 원의 지름을 비교해요."
+      ],
+      "solution": [
+        [
+          "먼저 정사각형의 넓이를 구해요.",
+          "8 × 8 = 64"
+        ],
+        [
+          "지름 8 cm의 반인 4 cm로 원의 넓이를 구해요.",
+          "4 × 4 × 3.14 = 50.24"
+        ],
+        [
+          "네 귀퉁이에 남은 넓이를 구해요.",
+          "64 − 50.24 = 13.76"
+        ]
+      ],
+      "stepKeys": [
+        "ciOuter",
+        "ciHalf",
+        "ciDifference"
+      ],
+      "check": [
+        "뺀 넓이를 다시 더해요.",
+        "13.76 + 50.24 = 64"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "cut",
+            "r": 5,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "square",
+            "question": "한 변 10 cm인 정사각형에서 꼭 맞는 원을 뺀 넓이는 몇 cm²일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "21.5",
+              "unit": "cm²"
+            },
+            "hints": [
+              "정사각형의 한 변과 원의 지름을 비교해요."
+            ],
+            "solution": [
+              [
+                "먼저 정사각형의 넓이를 구해요.",
+                "10 × 10 = 100"
+              ],
+              [
+                "지름 10 cm의 반인 5 cm로 원의 넓이를 구해요.",
+                "5 × 5 × 3.14 = 78.5"
+              ],
+              [
+                "네 귀퉁이에 남은 넓이를 구해요.",
+                "100 − 78.5 = 21.5"
+              ]
+            ],
+            "stepKeys": [
+              "ciOuter",
+              "ciHalf",
+              "ciDifference"
+            ],
+            "check": [
+              "뺀 넓이를 다시 더해요.",
+              "21.5 + 78.5 = 100"
+            ]
+          },
+          {
+            "op": "cut",
+            "r": 6,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "square",
+            "question": "한 변 12 cm인 정사각형에서 꼭 맞는 원을 뺀 넓이는 몇 cm²일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "decimal",
+              "value": "32.4",
+              "unit": "cm²"
+            },
+            "hints": [
+              "정사각형의 한 변과 원의 지름을 비교해요."
+            ],
+            "solution": [
+              [
+                "먼저 정사각형의 넓이를 구해요.",
+                "12 × 12 = 144"
+              ],
+              [
+                "지름 12 cm의 반인 6 cm로 원의 넓이를 구해요.",
+                "6 × 6 × 3.1 = 111.6"
+              ],
+              [
+                "네 귀퉁이에 남은 넓이를 구해요.",
+                "144 − 111.6 = 32.4"
+              ]
+            ],
+            "stepKeys": [
+              "ciOuter",
+              "ciHalf",
+              "ciDifference"
+            ],
+            "check": [
+              "뺀 넓이를 다시 더해요.",
+              "32.4 + 111.6 = 144"
+            ]
+          },
+          {
+            "op": "cut",
+            "r": 7,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "square",
+            "question": "한 변 14 cm인 정사각형에서 꼭 맞는 원을 뺀 넓이는 몇 cm²일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "42.14",
+              "unit": "cm²"
+            },
+            "hints": [
+              "정사각형의 한 변과 원의 지름을 비교해요."
+            ],
+            "solution": [
+              [
+                "먼저 정사각형의 넓이를 구해요.",
+                "14 × 14 = 196"
+              ],
+              [
+                "지름 14 cm의 반인 7 cm로 원의 넓이를 구해요.",
+                "7 × 7 × 3.14 = 153.86"
+              ],
+              [
+                "네 귀퉁이에 남은 넓이를 구해요.",
+                "196 − 153.86 = 42.14"
+              ]
+            ],
+            "stepKeys": [
+              "ciOuter",
+              "ciHalf",
+              "ciDifference"
+            ],
+            "check": [
+              "뺀 넓이를 다시 더해요.",
+              "42.14 + 153.86 = 196"
+            ]
+          },
+          {
+            "op": "cut",
+            "r": 8,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "square",
+            "question": "한 변 16 cm인 정사각형에서 꼭 맞는 원을 뺀 넓이는 몇 cm²일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "55.04",
+              "unit": "cm²"
+            },
+            "hints": [
+              "정사각형의 한 변과 원의 지름을 비교해요."
+            ],
+            "solution": [
+              [
+                "먼저 정사각형의 넓이를 구해요.",
+                "16 × 16 = 256"
+              ],
+              [
+                "지름 16 cm의 반인 8 cm로 원의 넓이를 구해요.",
+                "8 × 8 × 3.14 = 200.96"
+              ],
+              [
+                "네 귀퉁이에 남은 넓이를 구해요.",
+                "256 − 200.96 = 55.04"
+              ]
+            ],
+            "stepKeys": [
+              "ciOuter",
+              "ciHalf",
+              "ciDifference"
+            ],
+            "check": [
+              "뺀 넓이를 다시 더해요.",
+              "55.04 + 200.96 = 256"
+            ]
+          },
+          {
+            "op": "cut",
+            "r": 9,
+            "pi": 3.14,
+            "lengthUnit": "cm",
+            "measure": "square",
+            "question": "한 변 18 cm인 정사각형에서 꼭 맞는 원을 뺀 넓이는 몇 cm²일까요? (원주율: 3.14)",
+            "answer": {
+              "kind": "decimal",
+              "value": "69.66",
+              "unit": "cm²"
+            },
+            "hints": [
+              "정사각형의 한 변과 원의 지름을 비교해요."
+            ],
+            "solution": [
+              [
+                "먼저 정사각형의 넓이를 구해요.",
+                "18 × 18 = 324"
+              ],
+              [
+                "지름 18 cm의 반인 9 cm로 원의 넓이를 구해요.",
+                "9 × 9 × 3.14 = 254.34"
+              ],
+              [
+                "네 귀퉁이에 남은 넓이를 구해요.",
+                "324 − 254.34 = 69.66"
+              ]
+            ],
+            "stepKeys": [
+              "ciOuter",
+              "ciHalf",
+              "ciDifference"
+            ],
+            "check": [
+              "뺀 넓이를 다시 더해요.",
+              "69.66 + 254.34 = 324"
+            ]
+          },
+          {
+            "op": "cut",
+            "r": 10,
+            "pi": 3.1,
+            "lengthUnit": "cm",
+            "measure": "square",
+            "question": "한 변 20 cm인 정사각형에서 꼭 맞는 원을 뺀 넓이는 몇 cm²일까요? (원주율: 3.1)",
+            "answer": {
+              "kind": "natural",
+              "value": "90",
+              "unit": "cm²"
+            },
+            "hints": [
+              "정사각형의 한 변과 원의 지름을 비교해요."
+            ],
+            "solution": [
+              [
+                "먼저 정사각형의 넓이를 구해요.",
+                "20 × 20 = 400"
+              ],
+              [
+                "지름 20 cm의 반인 10 cm로 원의 넓이를 구해요.",
+                "10 × 10 × 3.1 = 310"
+              ],
+              [
+                "네 귀퉁이에 남은 넓이를 구해요.",
+                "400 − 310 = 90"
+              ]
+            ],
+            "stepKeys": [
+              "ciOuter",
+              "ciHalf",
+              "ciDifference"
+            ],
+            "check": [
+              "뺀 넓이를 다시 더해요.",
+              "90 + 310 = 400"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

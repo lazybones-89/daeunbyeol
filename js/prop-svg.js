@@ -61,7 +61,7 @@ export function propModel({op,terms,factor,total,labels,answer,unit}) {
 }
 
 function describe({op,terms:[a,b,c,d],factor,total,labels},data,show) {
-  if (op==='share') return '전체 '+total+' '+data.unit+'를 나타내는 띠예요. 크기가 같은 칸 중 왼쪽 '+
+  if (op==='share') return '전체 '+total+' '+data.unit+(['장','원','g'].includes(data.unit)?'을':'를')+' 나타내는 띠예요. 크기가 같은 칸 중 왼쪽 '+
     a+'칸은 '+labels[0]+', 오른쪽 '+b+'칸은 '+labels[1]+' 몫이에요.';
   if (op==='judge' || op==='missing') {
     return '윗선은 양 끝의 '+a+', '+d+' 두 외항을 이어요. 아랫선은 안쪽의 '+b+', '+c+' 두 내항을 이어요.';

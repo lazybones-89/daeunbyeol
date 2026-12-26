@@ -1,0 +1,110 @@
+{
+  "lessonId": "m6-2-06-c",
+  "daily": [],
+  "retry": [
+    {
+      "id": "m6-2-06-c-r01",
+      "reviewedBy": "아스트라 작성·자체 검산, 그록봇 검수 전",
+      "items": [
+        {
+          "problemId": "m6-2-06-c-p1",
+          "seed": 0
+        },
+        {
+          "problemId": "m6-2-06-c-p2",
+          "seed": 0
+        },
+        {
+          "problemId": "m6-2-06-c-p3",
+          "seed": 0
+        },
+        {
+          "problemId": "m6-2-06-c-p4",
+          "seed": 0
+        },
+        {
+          "problemId": "m6-2-06-c-p5",
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "m6-2-06-c-r02",
+      "reviewedBy": "아스트라 작성·자체 검산, 그록봇 검수 전",
+      "items": [
+        {
+          "problemId": "m6-2-06-c-p1",
+          "seed": 1
+        },
+        {
+          "problemId": "m6-2-06-c-p2",
+          "seed": 1
+        },
+        {
+          "problemId": "m6-2-06-c-p3",
+          "seed": 1
+        },
+        {
+          "problemId": "m6-2-06-c-p4",
+          "seed": 1
+        },
+        {
+          "problemId": "m6-2-06-c-p5",
+          "seed": 1
+        }
+      ]
+    },
+    {
+      "id": "m6-2-06-c-r03",
+      "reviewedBy": "아스트라 작성·자체 검산, 그록봇 검수 전",
+      "items": [
+        {
+          "problemId": "m6-2-06-c-p1",
+          "seed": 2
+        },
+        {
+          "problemId": "m6-2-06-c-p2",
+          "seed": 2
+        },
+        {
+          "problemId": "m6-2-06-c-p3",
+          "seed": 2
+        },
+        {
+          "problemId": "m6-2-06-c-p4",
+          "seed": 2
+        },
+        {
+          "problemId": "m6-2-06-c-p5",
+          "seed": 2
+        }
+      ]
+    },
+    {
+      "id": "m6-2-06-c-r04",
+      "reviewedBy": "아스트라 작성·자체 검산, 그록봇 검수 전",
+      "items": [
+        {
+          "problemId": "m6-2-06-c-p1",
+          "seed": 3
+        },
+        {
+          "problemId": "m6-2-06-c-p2",
+          "seed": 3
+        },
+        {
+          "problemId": "m6-2-06-c-p3",
+          "seed": 3
+        },
+        {
+          "problemId": "m6-2-06-c-p4",
+          "seed": 3
+        },
+        {
+          "problemId": "m6-2-06-c-p5",
+          "seed": 3
+        }
+      ]
+    }
+  ]
+}

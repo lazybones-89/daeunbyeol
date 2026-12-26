@@ -1,7 +1,14 @@
 // Bump the version for new content. Limit cache access to this Pages subdirectory.
 const prefix = 'daeunbyeol:' + self.registration.scope + ':';
-const version = prefix + 'v0.16-r1';
+const version = prefix + 'v0.17-r1';
 const files = [
+  'js/circle.js', 'js/circle-svg.js', 'js/cylinder.js', 'js/cylinder-svg.js',
+  'data/math/lessons/m6-2-05-a.json', 'data/math/challenges-62-05-a.json',
+  'data/math/lessons/m6-2-05-b.json', 'data/math/challenges-62-05-b.json',
+  'data/math/lessons/m6-2-05-c.json', 'data/math/challenges-62-05-c.json',
+  'data/math/lessons/m6-2-06-a.json', 'data/math/challenges-62-06-a.json',
+  'data/math/lessons/m6-2-06-b.json', 'data/math/challenges-62-06-b.json',
+  'data/math/lessons/m6-2-06-c.json', 'data/math/challenges-62-06-c.json',
   'js/fracdiv.js', 'js/fracdiv-svg.js',
   'js/decdiv2.js', 'js/decdiv2-svg.js',
   'js/space.js', 'js/space-svg.js', 'js/prop.js', 'js/prop-svg.js',

@@ -1,9 +1,13 @@
 import { graphSVG } from './graph-svg.js';
 import { ratioSVG, ratioViews } from './ratio-svg.js';
 import { isSpaceLesson } from './space.js';
+import { isCircleLesson } from './circle.js';
+import { isCylinderLesson } from './cylinder.js';
 import { isPropLesson } from './prop.js';
 import { isDecdiv2Lesson } from './decdiv2.js';
 import { spaceSvg } from './space-svg.js';
+import { circleSvg } from './circle-svg.js';
+import { cylinderSvg } from './cylinder-svg.js';
 import { propSvg } from './prop-svg.js';
 import { decdiv2Svg } from './decdiv2-svg.js';
 import { isFracdivLesson } from './fracdiv.js';
@@ -28,6 +32,8 @@ export const ratioPicture = (item,view=0) =>
   ratioSVG(item, !!globalThis.document?.documentElement?.classList.contains('large'), view);
 
 export const spacePicture = (item,reveal=false) => spaceSvg(item,reveal);
+export const circlePicture = (item,reveal=false) => circleSvg(item,reveal);
+export const cylinderPicture = (item,reveal=false) => cylinderSvg(item,reveal);
 export const propPicture = (item,reveal=false) => propSvg(item,reveal);
 export const decdiv2Picture = (item,reveal=false) => decdiv2Svg(item,reveal);
 export const fracdivPicture = item =>
@@ -135,6 +141,8 @@ const water = [
 ];
 export function model(lessonId, i, view = 0, card) {
   if (isSpaceLesson({id:lessonId})) return spacePicture(card,true);
+  if (isCircleLesson({id:lessonId})) return circlePicture(card,true);
+  if (isCylinderLesson({id:lessonId})) return cylinderPicture(card,true);
   if (isPropLesson({id:lessonId})) return propPicture(card,true);
   if (isDecdiv2Lesson({id:lessonId})) return decdiv2Picture(card,true);
   if (isFracdivLesson({id:lessonId})) return fracdivPicture(card);

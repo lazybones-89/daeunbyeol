@@ -1,7 +1,11 @@
 import { isSpaceLesson, pressSpace } from './space.js';
+import { isCircleLesson, pressCircle } from './circle.js';
+import { isCylinderLesson, pressCylinder } from './cylinder.js';
 import { isPropLesson, pressProp } from './prop.js';
 import { isDecdiv2Lesson, pressDecdiv2 } from './decdiv2.js';
 import { spaceDescription } from './space-svg.js';
+import { circleDescription } from './circle-svg.js';
+import { cylinderDescription } from './cylinder-svg.js';
 import { propDescription } from './prop-svg.js';
 import { decdiv2Description } from './decdiv2-svg.js';
 import { isFracdivLesson } from './fracdiv.js';
@@ -277,17 +281,19 @@ function studyAction(button) {
   const fracdiv = isFracdivLesson(lesson);
   const dec2 = isDecdiv2Lesson(lesson);
   const space = isSpaceLesson(lesson), prop = isPropLesson(lesson);
-  const single = prism || decimal || ratio || fracdiv || dec2 || space || prop;
+  const circle=isCircleLesson(lesson), cylinder=isCylinderLesson(lesson);
+  const single = prism || decimal || ratio || fracdiv || dec2 || space || prop || circle || cylinder;
   const p = single && ['practice','review','wrong'].includes(study.stage) ? currentProblem(lesson,study) : null;
-  if ((space || prop) && (field!==undefined || key)) {
+  if ((space || prop || circle || cylinder) && (field!==undefined || key)) {
     if (!p || canTutor(study)) return;
     const two = ['ratio','share'].includes(p.answer.kind);
     if (field!==undefined && (!two || !/^[12]$/.test(field))) return;
     if (key && key!=='submit' && (p.answer.kind==='choice' ||
-        (!/^(?:\d|del)$/.test(key) && !(key==='next' && two)))) return;
+        (!/^(?:\d|del)$/.test(key) && !(key==='.' && p.answer.kind==='decimal') && !(key==='next' && two)))) return;
   }
-  if (action==='describe' && (space || prop)) {
-    if (p) showModal('그림 설명',escape(space ? spaceDescription(p) : propDescription(p)),[]);
+  if (action==='describe' && (space || prop || circle || cylinder)) {
+    const describe = circle ? circleDescription : cylinder ? cylinderDescription : space ? spaceDescription : propDescription;
+    if (p) showModal('그림 설명',escape(describe(p)),[]);
     return;
   }
   if (dec2 && (field!==undefined || key)) {
@@ -329,7 +335,7 @@ function studyAction(button) {
   if (prism && p && key && key !== 'submit' && (p.answer.kind !== 'natural' || !/^(?:\d|del)$/.test(key))) return;
   tick();
   if (!single) markStudy(state, study);
-  const prefixZero = (decimal || ratio || dec2) && key==='.' && study.pad.values[dec2?study.pad.active:1]==='';
+  const prefixZero = (decimal || ratio || dec2 || circle || cylinder) && key==='.' && study.pad.values[dec2?study.pad.active:1]==='';
   let warning;
   if (action === 'hint') {
     if (!toggleHint(study)) return;
@@ -341,7 +347,8 @@ function studyAction(button) {
     warning = grade(state,lesson,study);
     if (study.feedback === 'correct' && state.settings.sound) chime();
   } else if (fracdiv && key) press(study.pad,key);
-  else if (p && key) warning = space ? pressSpace(p,study.pad,key) :
+  else if (p && key) warning = circle ? pressCircle(p,study.pad,key) :
+    cylinder ? pressCylinder(p,study.pad,key) : space ? pressSpace(p,study.pad,key) :
     prop ? pressProp(p,study.pad,key) : dec2 ? pressDecdiv2(p,study.pad,key) :
     volume ? pressVolume(p,study.pad,key) :
     graph ? pressGraph(p,study.pad,key) :

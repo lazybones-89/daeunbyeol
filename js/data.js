@@ -1,4 +1,6 @@
 import { isSpaceLesson, validateSpace } from './space.js';
+import { isCircleLesson, validateCircle } from './circle.js';
+import { isCylinderLesson, validateCylinder } from './cylinder.js';
 import { isPropLesson, validateProp } from './prop.js';
 import { isDecdiv2Lesson, validateDecdiv2 } from './decdiv2.js';
 import { isFracdivLesson, validateFracdiv } from './fracdiv.js';
@@ -52,6 +54,14 @@ export async function loadData() {
       if (unit.id!=='m6-2-02' || lesson.completionLessonIds?.join()!=='m6-2-02-a,m6-2-02-b,m6-2-02-c') invalid();
       validateSpace(lesson);
     } else if (lesson.problems.some(p => p.generator==='space')) invalid();
+    if (isCircleLesson(lesson)) {
+      if (unit.id!=='m6-2-05' || lesson.completionLessonIds?.join()!=='m6-2-05-a,m6-2-05-b,m6-2-05-c') invalid();
+      validateCircle(lesson,units.pi);
+    } else if (lesson.problems.some(p => p.generator==='circle')) invalid();
+    if (isCylinderLesson(lesson)) {
+      if (unit.id!=='m6-2-06' || lesson.completionLessonIds?.join()!=='m6-2-06-a,m6-2-06-b,m6-2-06-c') invalid();
+      validateCylinder(lesson,units.pi);
+    } else if (lesson.problems.some(p => p.generator==='cylinder')) invalid();
     if (isPropLesson(lesson)) {
       if (unit.id!=='m6-2-04' || lesson.completionLessonIds?.join()!=='m6-2-04-a,m6-2-04-b,m6-2-04-c') invalid();
       validateProp(lesson);

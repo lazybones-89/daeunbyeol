@@ -1,4 +1,6 @@
 import { isSpaceLesson, spaceSession } from './space.js';
+import { isCircleLesson, circleSession } from './circle.js';
+import { isCylinderLesson, cylinderSession } from './cylinder.js';
 import { isPropLesson, propSession } from './prop.js';
 import { isDecdiv2Lesson, decdiv2Session } from './decdiv2.js';
 import { isFracdivLesson, fracdivSession } from './fracdiv.js';
@@ -109,6 +111,8 @@ function validate(s, lessons) {
         ![0,1,2].includes(t.pad.active) || typeof t.pad.mixed !== 'boolean' ||
         (isSpaceLesson(lesson) ? !spaceSession(lesson,t) :
           isPropLesson(lesson) ? !propSession(lesson,t) :
+          isCircleLesson(lesson) ? !circleSession(lesson,t) :
+          isCylinderLesson(lesson) ? !cylinderSession(lesson,t) :
           isDecdiv2Lesson(lesson) ? !decdiv2Session(lesson,t) :
           isFracdivLesson(lesson) ? !fracdivSession(lesson,t) :
           isVolumeLesson(lesson) ? !volumeSession(lesson,t) :

@@ -107,8 +107,24 @@
             { "id": "m6-2-04-c", "title": "비례배분과 실생활 활용 문제", "file": "lessons/m6-2-04-c.json", "challengeFile": "challenges-62-04-c.json" }
           ]
         },
-        { "id": "m6-2-05", "no": 5, "title": "원의 둘레와 넓이", "status": "soon", "lessons": [] },
-        { "id": "m6-2-06", "no": 6, "title": "원기둥, 원뿔, 구", "status": "soon", "lessons": [] }
+        {
+          "id": "m6-2-05", "no": 5, "title": "원의 둘레와 넓이", "status": "open",
+          "completionLessonIds": ["m6-2-05-a", "m6-2-05-b", "m6-2-05-c"],
+          "lessons": [
+            { "id": "m6-2-05-a", "title": "원주와 지름의 관계, 원주율과 원주 구하기", "file": "lessons/m6-2-05-a.json", "challengeFile": "challenges-62-05-a.json" },
+            { "id": "m6-2-05-b", "title": "원의 넓이 어림하기와 구하기", "file": "lessons/m6-2-05-b.json", "challengeFile": "challenges-62-05-b.json" },
+            { "id": "m6-2-05-c", "title": "여러 가지 원의 둘레·넓이 활용", "file": "lessons/m6-2-05-c.json", "challengeFile": "challenges-62-05-c.json" }
+          ]
+        },
+        {
+          "id": "m6-2-06", "no": 6, "title": "원기둥, 원뿔, 구", "status": "open",
+          "completionLessonIds": ["m6-2-06-a", "m6-2-06-b", "m6-2-06-c"],
+          "lessons": [
+            { "id": "m6-2-06-a", "title": "원기둥과 원기둥의 전개도", "file": "lessons/m6-2-06-a.json", "challengeFile": "challenges-62-06-a.json" },
+            { "id": "m6-2-06-b", "title": "원뿔과 구", "file": "lessons/m6-2-06-b.json", "challengeFile": "challenges-62-06-b.json" },
+            { "id": "m6-2-06-c", "title": "원기둥·원뿔·구의 비교와 여러 가지 모양·활용", "file": "lessons/m6-2-06-c.json", "challengeFile": "challenges-62-06-c.json" }
+          ]
+        }
       ]
     }
   ]

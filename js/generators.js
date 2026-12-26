@@ -1,4 +1,6 @@
 import { isSpaceLesson, spaceVariant, registerSpace } from './space.js';
+import { isCircleLesson, circleVariant, registerCircle } from './circle.js';
+import { isCylinderLesson, cylinderVariant, registerCylinder } from './cylinder.js';
 import { isPropLesson, propVariant, registerProp } from './prop.js';
 import { isDecdiv2Lesson, decdiv2Variant, registerDecdiv2 } from './decdiv2.js';
 import { isFracdivLesson, fracdivVariant, registerFracdiv } from './fracdiv.js';
@@ -170,6 +172,8 @@ function applicationPool({ variants, rule, word }) {
 
 export function generateReview(problem, seed) {
   if (problem.generator === 'space') return spaceVariant(problem,seed);
+  if (problem.generator === 'circle') return circleVariant(problem,seed);
+  if (problem.generator === 'cylinder') return cylinderVariant(problem,seed);
   if (problem.generator === 'prop') return propVariant(problem,seed);
   if (problem.generator === 'decdiv2') return decdiv2Variant(problem,seed);
   if (problem.generator === 'fracdiv') return fracdivVariant(problem,seed);
@@ -196,6 +200,8 @@ export function registerChallenges(lesson, catalog) {
   const invalid = () => { throw new Error('검수한 도전 세트와 등록 번호를 확인해 주세요.'); };
   if (catalog.lessonId !== lesson.id || !Array.isArray(catalog.daily) || !Array.isArray(catalog.retry)) invalid();
   if (isSpaceLesson(lesson)) return registerSpace(lesson,catalog);
+  if (isCircleLesson(lesson)) return registerCircle(lesson,catalog);
+  if (isCylinderLesson(lesson)) return registerCylinder(lesson,catalog);
   if (isPropLesson(lesson)) return registerProp(lesson,catalog);
   if (isDecdiv2Lesson(lesson)) return registerDecdiv2(lesson,catalog);
   if (isFracdivLesson(lesson)) return registerFracdiv(lesson,catalog);
@@ -253,6 +259,6 @@ export function registerChallenges(lesson, catalog) {
 // 이어서 풀던 복습 문제와 이미 읽었던 힌트가 바뀌지 않는다.
 export function reviewItem(lesson, { problemId, seed }) {
   const allowed = lesson.reviewSeeds?.get(problemId) ??
-    (['natDivNat','application','prism','decimalDivNat','ratio','graph','volume','fracdiv','space','prop','decdiv2'].includes(lesson.problems.find(p => p.id === problemId)?.generator) ? fixedReviews : null);
+    (['natDivNat','application','prism','decimalDivNat','ratio','graph','volume','fracdiv','space','prop','circle','cylinder','decdiv2'].includes(lesson.problems.find(p => p.id === problemId)?.generator) ? fixedReviews : null);
   return { problemId, seed: allowed ? allowed[seed % allowed.length] : seed };
 }

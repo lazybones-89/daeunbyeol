@@ -1,0 +1,1858 @@
+{
+  "id": "m6-2-06-b",
+  "title": "원뿔과 구",
+  "reviewedBy": "아스트라 작성·자체 검산, 그록봇 검수 전",
+  "concept": [
+    {
+      "figure": "b-C1",
+      "op": "guide",
+      "solid": "cone",
+      "mark": "point",
+      "title": "원뿔의 뾰족한 끝",
+      "text": "원뿔의 밑면은 원 하나예요. 굽은 옆면을 따라 올라가면 한 점에서 만나요. 이 점이 꼭짓점이에요.",
+      "equation": "밑면 1개, 꼭짓점 1개",
+      "prompt": "고깔처럼 뾰족한 모양을 떠올려요."
+    },
+    {
+      "figure": "b-C2",
+      "op": "guide",
+      "solid": "cone",
+      "mark": "compare",
+      "title": "높이와 모선은 달라요",
+      "text": "꼭짓점에서 밑면에 수직으로 내린 선분의 길이가 높이예요. 꼭짓점과 밑면 둘레의 한 점을 이은 선분은 모선이에요.",
+      "equation": "수직인 높이와 비스듬한 모선",
+      "prompt": "두 선분의 끝이 어디인지 살펴봐요."
+    },
+    {
+      "figure": "b-C3",
+      "op": "guide",
+      "solid": "ball",
+      "mark": "radius",
+      "title": "구의 중심을 찾아요",
+      "text": "공처럼 둥근 구에는 중심이 있어요. 중심에서 겉면까지의 거리는 어느 쪽으로 재도 같아요.",
+      "equation": "중심에서 겉면까지의 거리 = 반지름",
+      "prompt": "중심을 지나는 지름은 반지름의 두 배예요."
+    },
+    {
+      "figure": "b-C4",
+      "op": "profiles",
+      "solid": "cone",
+      "title": "원뿔을 돌려 가며 봐요",
+      "text": "밑면을 바닥에 놓은 원뿔이에요. 위에서 보면 둥글고, 앞과 옆에서 보면 끝이 뾰족해요.",
+      "equation": "위는 원, 앞과 옆은 삼각형",
+      "prompt": "옆에서 봐도 꼭짓점이 보여요."
+    },
+    {
+      "figure": "b-C5",
+      "op": "profiles",
+      "solid": "ball",
+      "title": "구를 어디에서 볼까요?",
+      "text": "구를 위, 앞, 옆에서 바라보면 모두 같은 크기의 원으로 보여요. 구를 평면으로 자른 단면도 원이에요.",
+      "equation": "어느 쪽에서 봐도 원",
+      "prompt": "구를 자르는 위치에 따라 단면의 크기는 달라요."
+    }
+  ],
+  "examples": [
+    {
+      "figure": "b-E1",
+      "op": "part",
+      "solid": "cone",
+      "mark": "slant",
+      "word": true,
+      "question": "꼭짓점에서 밑면 둘레까지 비스듬히 이은 선분의 이름은 무엇일까요?",
+      "steps": [
+        "선분이 꼭짓점에서 출발해요.",
+        "다른 끝은 밑면의 둘레에 있어요.",
+        "이 선분은 모선이에요.",
+        "밑면에 수직으로 내린 선분과 달라요."
+      ],
+      "blankStep": 2,
+      "choices": [
+        "이 선분의 길이가 높이예요.",
+        "이 선분은 모선이에요."
+      ],
+      "prompt": "알맞은 설명을 골라요.",
+      "hint": "선분이 어디에 닿는지 봐요.",
+      "feedback": "밑면의 중심과 둘레를 구별해요.",
+      "check": "밑면의 중심으로 내린 선분의 길이가 높이예요."
+    },
+    {
+      "figure": "b-E2",
+      "op": "sphere",
+      "given": "radius",
+      "n": 6,
+      "word": true,
+      "question": "구의 반지름이 6 cm예요. 지름은 몇 cm일까요?",
+      "steps": [
+        "지름은 중심을 지나 양 끝을 이어요.",
+        "반지름 두 개가 이어져요.",
+        "6 × 2 = 12 (cm)",
+        "지름은 12 cm예요."
+      ],
+      "blankStep": 2,
+      "choices": [
+        "6 × 2 = 12 (cm)",
+        "6 ÷ 2 = 3 (cm)"
+      ],
+      "prompt": "어떤 계산이 필요할까요?",
+      "hint": "중심 양쪽의 길이를 봐요.",
+      "feedback": "두 길이를 합쳐요.",
+      "check": "12 ÷ 2 = 6 (cm)로 반지름과 같아요."
+    }
+  ],
+  "problems": [
+    {
+      "id": "m6-2-06-b-p1",
+      "generator": "cylinder",
+      "type": "practice",
+      "label": "원뿔과 구의 구성 요소",
+      "op": "part",
+      "solid": "cone",
+      "mark": "slant",
+      "question": "꼭짓점과 밑면 둘레의 한 점을 이은 굵은 선분은 무엇일까요?",
+      "options": [
+        {
+          "id": "opt1",
+          "label": "높이"
+        },
+        {
+          "id": "opt2",
+          "label": "꼭짓점"
+        },
+        {
+          "id": "opt3",
+          "label": "모선"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "value": "opt3",
+        "unit": ""
+      },
+      "hints": [
+        "표시된 곳이 어디인지 짚어 봐요."
+      ],
+      "solution": [
+        [
+          "선분이 꼭짓점에서 출발해요.",
+          ""
+        ],
+        [
+          "밑면 가장자리에 닿아요.",
+          ""
+        ],
+        [
+          "모양과 위치에 맞는 이름을 골라요.",
+          "모선"
+        ]
+      ],
+      "stepKeys": [
+        "cyLocate",
+        "cyCone",
+        "cyMatch"
+      ],
+      "check": [
+        "높이는 밑면에 수직으로 재요.",
+        ""
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "part",
+            "solid": "cone",
+            "mark": "height",
+            "question": "원뿔의 굵은 선분은 밑면과 수직이에요. 이 길이를 무엇이라고 할까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "높이"
+              },
+              {
+                "id": "opt2",
+                "label": "꼭짓점"
+              },
+              {
+                "id": "opt3",
+                "label": "모선"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 곳이 어디인지 짚어 봐요."
+            ],
+            "solution": [
+              [
+                "꼭짓점에서 곧게 내려와요.",
+                ""
+              ],
+              [
+                "밑면의 중심에 닿아요.",
+                ""
+              ],
+              [
+                "모양과 위치에 맞는 이름을 골라요.",
+                "높이"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCone",
+              "cyMatch"
+            ],
+            "check": [
+              "밑면과 직각을 이뤄요.",
+              ""
+            ]
+          },
+          {
+            "op": "part",
+            "solid": "cone",
+            "mark": "tip",
+            "question": "원뿔에 표시된 점은 어느 부분일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "모선"
+              },
+              {
+                "id": "opt2",
+                "label": "꼭짓점"
+              },
+              {
+                "id": "opt3",
+                "label": "높이"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 곳이 어디인지 짚어 봐요."
+            ],
+            "solution": [
+              [
+                "가장 위에 있는 점이에요.",
+                ""
+              ],
+              [
+                "옆면이 뾰족하게 모여요.",
+                ""
+              ],
+              [
+                "모양과 위치에 맞는 이름을 골라요.",
+                "꼭짓점"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCone",
+              "cyMatch"
+            ],
+            "check": [
+              "모든 모선이 이 점에서 만나요.",
+              ""
+            ]
+          },
+          {
+            "op": "part",
+            "solid": "cone",
+            "mark": "side",
+            "question": "원뿔에서 표시한 굽은 부분을 무엇이라고 할까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "옆면"
+              },
+              {
+                "id": "opt2",
+                "label": "모선"
+              },
+              {
+                "id": "opt3",
+                "label": "밑면"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 곳이 어디인지 짚어 봐요."
+            ],
+            "solution": [
+              [
+                "아래의 평평한 원은 제외해요.",
+                ""
+              ],
+              [
+                "꼭짓점과 밑면 둘레 사이에 있어요.",
+                ""
+              ],
+              [
+                "모양과 위치에 맞는 이름을 골라요.",
+                "옆면"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCone",
+              "cyMatch"
+            ],
+            "check": [
+              "모선을 따라 쓸어 보면 닿는 면이에요.",
+              ""
+            ]
+          },
+          {
+            "op": "part",
+            "solid": "cone",
+            "mark": "lower",
+            "question": "원뿔에서 바닥에 닿은 원의 이름은 무엇일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "모선"
+              },
+              {
+                "id": "opt2",
+                "label": "옆면"
+              },
+              {
+                "id": "opt3",
+                "label": "밑면"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt3",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 곳이 어디인지 짚어 봐요."
+            ],
+            "solution": [
+              [
+                "아래에 표시된 곳을 봐요.",
+                ""
+              ],
+              [
+                "원뿔의 평평한 부분이에요.",
+                ""
+              ],
+              [
+                "모양과 위치에 맞는 이름을 골라요.",
+                "밑면"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCone",
+              "cyMatch"
+            ],
+            "check": [
+              "원기둥과 달리 하나뿐이에요.",
+              ""
+            ]
+          },
+          {
+            "op": "part",
+            "solid": "ball",
+            "mark": "center",
+            "question": "구 안에 표시한 점에서 겉면까지 거리가 모두 같아요. 이 점의 이름은 무엇일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "반지름"
+              },
+              {
+                "id": "opt2",
+                "label": "중심"
+              },
+              {
+                "id": "opt3",
+                "label": "지름"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 곳이 어디인지 짚어 봐요."
+            ],
+            "solution": [
+              [
+                "점에서 겉면으로 여러 선분을 그어요.",
+                ""
+              ],
+              [
+                "어느 쪽이든 길이가 같아요.",
+                ""
+              ],
+              [
+                "모양과 위치에 맞는 이름을 골라요.",
+                "중심"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cySphere",
+              "cyMatch"
+            ],
+            "check": [
+              "반지름들이 만나는 점이에요.",
+              ""
+            ]
+          },
+          {
+            "op": "part",
+            "solid": "ball",
+            "mark": "radius",
+            "question": "구의 중심에서 겉면까지 표시한 길이는 무엇일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "지름"
+              },
+              {
+                "id": "opt2",
+                "label": "중심"
+              },
+              {
+                "id": "opt3",
+                "label": "반지름"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt3",
+              "unit": ""
+            },
+            "hints": [
+              "표시된 곳이 어디인지 짚어 봐요."
+            ],
+            "solution": [
+              [
+                "한쪽 끝은 구의 가운데예요.",
+                ""
+              ],
+              [
+                "다른 쪽 끝은 겉면에 있어요.",
+                ""
+              ],
+              [
+                "모양과 위치에 맞는 이름을 골라요.",
+                "반지름"
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cySphere",
+              "cyMatch"
+            ],
+            "check": [
+              "이 길이의 두 배가 지름이에요.",
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-06-b-p2",
+      "generator": "cylinder",
+      "type": "practice",
+      "label": "구에서 길이 구하기",
+      "op": "sphere",
+      "given": "radius",
+      "n": 4,
+      "question": "구의 반지름이 4 cm예요. 지름은 몇 cm일까요?",
+      "answer": {
+        "kind": "natural",
+        "value": "8",
+        "unit": "cm"
+      },
+      "hints": [
+        "두 길이의 끝점을 비교해 봐요."
+      ],
+      "solution": [
+        [
+          "지름은 중심을 지나 양쪽을 이어요.",
+          ""
+        ],
+        [
+          "반지름 두 개를 이으면 지름이에요.",
+          ""
+        ],
+        [
+          "반지름을 두 배 해요.",
+          "4 × 2 = 8 (cm)"
+        ]
+      ],
+      "stepKeys": [
+        "cySphere",
+        "cyDiameter",
+        "cyMatch"
+      ],
+      "check": [
+        "거꾸로 계산해 확인해요.",
+        "8 ÷ 2 = 4 (cm)"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "sphere",
+            "given": "diameter",
+            "n": 18,
+            "question": "구의 지름이 18 cm예요. 반지름은 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "9",
+              "unit": "cm"
+            },
+            "hints": [
+              "두 길이의 끝점을 비교해 봐요."
+            ],
+            "solution": [
+              [
+                "지름은 중심을 지나 양쪽을 이어요.",
+                ""
+              ],
+              [
+                "반지름 두 개를 이으면 지름이에요.",
+                ""
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "18 ÷ 2 = 9 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cySphere",
+              "cyDiameter",
+              "cyMatch"
+            ],
+            "check": [
+              "거꾸로 계산해 확인해요.",
+              "9 × 2 = 18 (cm)"
+            ]
+          },
+          {
+            "op": "sphere",
+            "given": "equal",
+            "n": 7,
+            "question": "구의 중심에서 겉면의 한 점까지 7 cm예요. 중심에서 겉면의 다른 점까지는 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "7",
+              "unit": "cm"
+            },
+            "hints": [
+              "두 길이의 끝점을 비교해 봐요."
+            ],
+            "solution": [
+              [
+                "두 선분 모두 중심에서 출발해요.",
+                ""
+              ],
+              [
+                "둘 다 구의 반지름이에요.",
+                ""
+              ],
+              [
+                "어느 쪽이나 거리가 같아요.",
+                "7 cm"
+              ]
+            ],
+            "stepKeys": [
+              "cySphere",
+              "cyDiameter",
+              "cyMatch"
+            ],
+            "check": [
+              "겉면의 어느 점을 골라도 같아요.",
+              ""
+            ]
+          },
+          {
+            "op": "sphere",
+            "given": "radius",
+            "n": 12,
+            "question": "구의 반지름이 12 cm예요. 지름은 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "24",
+              "unit": "cm"
+            },
+            "hints": [
+              "두 길이의 끝점을 비교해 봐요."
+            ],
+            "solution": [
+              [
+                "지름은 중심을 지나 양쪽을 이어요.",
+                ""
+              ],
+              [
+                "반지름 두 개를 이으면 지름이에요.",
+                ""
+              ],
+              [
+                "반지름을 두 배 해요.",
+                "12 × 2 = 24 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cySphere",
+              "cyDiameter",
+              "cyMatch"
+            ],
+            "check": [
+              "거꾸로 계산해 확인해요.",
+              "24 ÷ 2 = 12 (cm)"
+            ]
+          },
+          {
+            "op": "sphere",
+            "given": "diameter",
+            "n": 30,
+            "question": "구의 지름이 30 cm예요. 반지름은 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "15",
+              "unit": "cm"
+            },
+            "hints": [
+              "두 길이의 끝점을 비교해 봐요."
+            ],
+            "solution": [
+              [
+                "지름은 중심을 지나 양쪽을 이어요.",
+                ""
+              ],
+              [
+                "반지름 두 개를 이으면 지름이에요.",
+                ""
+              ],
+              [
+                "지름을 반으로 나눠요.",
+                "30 ÷ 2 = 15 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cySphere",
+              "cyDiameter",
+              "cyMatch"
+            ],
+            "check": [
+              "거꾸로 계산해 확인해요.",
+              "15 × 2 = 30 (cm)"
+            ]
+          },
+          {
+            "op": "sphere",
+            "given": "equal",
+            "n": 11,
+            "question": "구의 중심에서 겉면의 한 점까지 11 cm예요. 중심에서 겉면의 다른 점까지는 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "11",
+              "unit": "cm"
+            },
+            "hints": [
+              "두 길이의 끝점을 비교해 봐요."
+            ],
+            "solution": [
+              [
+                "두 선분 모두 중심에서 출발해요.",
+                ""
+              ],
+              [
+                "둘 다 구의 반지름이에요.",
+                ""
+              ],
+              [
+                "어느 쪽이나 거리가 같아요.",
+                "11 cm"
+              ]
+            ],
+            "stepKeys": [
+              "cySphere",
+              "cyDiameter",
+              "cyMatch"
+            ],
+            "check": [
+              "겉면의 어느 점을 골라도 같아요.",
+              ""
+            ]
+          },
+          {
+            "op": "sphere",
+            "given": "radius",
+            "n": 8,
+            "question": "구의 반지름이 8 cm예요. 지름은 몇 cm일까요?",
+            "answer": {
+              "kind": "natural",
+              "value": "16",
+              "unit": "cm"
+            },
+            "hints": [
+              "두 길이의 끝점을 비교해 봐요."
+            ],
+            "solution": [
+              [
+                "지름은 중심을 지나 양쪽을 이어요.",
+                ""
+              ],
+              [
+                "반지름 두 개를 이으면 지름이에요.",
+                ""
+              ],
+              [
+                "반지름을 두 배 해요.",
+                "8 × 2 = 16 (cm)"
+              ]
+            ],
+            "stepKeys": [
+              "cySphere",
+              "cyDiameter",
+              "cyMatch"
+            ],
+            "check": [
+              "거꾸로 계산해 확인해요.",
+              "16 ÷ 2 = 8 (cm)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-06-b-p3",
+      "generator": "cylinder",
+      "type": "practice",
+      "label": "방향에 따라 보이는 모양",
+      "op": "view",
+      "solid": "cone",
+      "dir": "top",
+      "question": "원뿔을 위에서 본 윤곽은 어느 것일까요?",
+      "options": [
+        {
+          "id": "opt1",
+          "label": "가",
+          "shape": "disk"
+        },
+        {
+          "id": "opt2",
+          "label": "나",
+          "shape": "tri"
+        },
+        {
+          "id": "opt3",
+          "label": "다",
+          "shape": "box"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "value": "opt1",
+        "unit": ""
+      },
+      "hints": [
+        "눈을 그 방향으로 옮긴다고 생각해요."
+      ],
+      "solution": [
+        [
+          "위에서 바라봐요.",
+          ""
+        ],
+        [
+          "밑면의 둥근 테두리가 보여요.",
+          ""
+        ],
+        [
+          "가장 바깥 선을 따라가요.",
+          "원"
+        ]
+      ],
+      "stepKeys": [
+        "cyLook",
+        "cyProfile",
+        "cyMatch"
+      ],
+      "check": [
+        "보기의 꼭짓점 수도 확인해요.",
+        "0개"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "view",
+            "solid": "ball",
+            "dir": "side",
+            "question": "구를 오른쪽 옆에서 본 윤곽은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "box"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "disk"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "tri"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "눈을 그 방향으로 옮긴다고 생각해요."
+            ],
+            "solution": [
+              [
+                "오른쪽 옆에서 바라봐요.",
+                ""
+              ],
+              [
+                "어느 쪽에서도 매끈하게 둥글어요.",
+                ""
+              ],
+              [
+                "가장 바깥 선을 따라가요.",
+                "원"
+              ]
+            ],
+            "stepKeys": [
+              "cyLook",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 꼭짓점 수도 확인해요.",
+              "0개"
+            ]
+          },
+          {
+            "op": "view",
+            "solid": "cone",
+            "dir": "front",
+            "question": "원뿔을 앞에서 본 윤곽은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "box"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "disk"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "tri"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt3",
+              "unit": ""
+            },
+            "hints": [
+              "눈을 그 방향으로 옮긴다고 생각해요."
+            ],
+            "solution": [
+              [
+                "앞에서 바라봐요.",
+                ""
+              ],
+              [
+                "꼭짓점 한 곳과 아래 양 끝을 이어요.",
+                ""
+              ],
+              [
+                "가장 바깥 선을 따라가요.",
+                "삼각형"
+              ]
+            ],
+            "stepKeys": [
+              "cyLook",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 꼭짓점 수도 확인해요.",
+              "3개"
+            ]
+          },
+          {
+            "op": "view",
+            "solid": "ball",
+            "dir": "top",
+            "question": "구를 위에서 본 윤곽은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "box"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "disk"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "tri"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "눈을 그 방향으로 옮긴다고 생각해요."
+            ],
+            "solution": [
+              [
+                "위에서 바라봐요.",
+                ""
+              ],
+              [
+                "어느 쪽에서도 매끈하게 둥글어요.",
+                ""
+              ],
+              [
+                "가장 바깥 선을 따라가요.",
+                "원"
+              ]
+            ],
+            "stepKeys": [
+              "cyLook",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 꼭짓점 수도 확인해요.",
+              "0개"
+            ]
+          },
+          {
+            "op": "view",
+            "solid": "cyl",
+            "dir": "side",
+            "question": "원기둥을 오른쪽 옆에서 본 윤곽은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "box"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "disk"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "tri"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "눈을 그 방향으로 옮긴다고 생각해요."
+            ],
+            "solution": [
+              [
+                "오른쪽 옆에서 바라봐요.",
+                ""
+              ],
+              [
+                "평행한 두 선과 양쪽 옆선을 이어요.",
+                ""
+              ],
+              [
+                "가장 바깥 선을 따라가요.",
+                "직사각형"
+              ]
+            ],
+            "stepKeys": [
+              "cyLook",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 꼭짓점 수도 확인해요.",
+              "4개"
+            ]
+          },
+          {
+            "op": "view",
+            "solid": "ball",
+            "dir": "front",
+            "question": "구를 앞에서 본 윤곽은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "tri"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "box"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "disk"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt3",
+              "unit": ""
+            },
+            "hints": [
+              "눈을 그 방향으로 옮긴다고 생각해요."
+            ],
+            "solution": [
+              [
+                "앞에서 바라봐요.",
+                ""
+              ],
+              [
+                "어느 쪽에서도 매끈하게 둥글어요.",
+                ""
+              ],
+              [
+                "가장 바깥 선을 따라가요.",
+                "원"
+              ]
+            ],
+            "stepKeys": [
+              "cyLook",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 꼭짓점 수도 확인해요.",
+              "0개"
+            ]
+          },
+          {
+            "op": "view",
+            "solid": "cone",
+            "dir": "side",
+            "question": "원뿔을 오른쪽 옆에서 본 윤곽은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "tri"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "box"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "disk"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "눈을 그 방향으로 옮긴다고 생각해요."
+            ],
+            "solution": [
+              [
+                "오른쪽 옆에서 바라봐요.",
+                ""
+              ],
+              [
+                "꼭짓점 한 곳과 아래 양 끝을 이어요.",
+                ""
+              ],
+              [
+                "가장 바깥 선을 따라가요.",
+                "삼각형"
+              ]
+            ],
+            "stepKeys": [
+              "cyLook",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 꼭짓점 수도 확인해요.",
+              "3개"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-06-b-p4",
+      "generator": "cylinder",
+      "type": "practice",
+      "label": "자른 면의 모양",
+      "op": "cut",
+      "solid": "cyl",
+      "cut": "flat",
+      "question": "원기둥을 밑면과 평행하게 잘랐어요. 자른 면은 어느 것일까요?",
+      "options": [
+        {
+          "id": "opt1",
+          "label": "가",
+          "shape": "tri"
+        },
+        {
+          "id": "opt2",
+          "label": "나",
+          "shape": "disk"
+        },
+        {
+          "id": "opt3",
+          "label": "다",
+          "shape": "box"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "value": "opt2",
+        "unit": ""
+      },
+      "hints": [
+        "자른 자리에 도장을 찍는다고 생각해요."
+      ],
+      "solution": [
+        [
+          "가로로 싹둑 잘라요.",
+          ""
+        ],
+        [
+          "밑면과 같은 모양이 나와요.",
+          ""
+        ],
+        [
+          "자른 면의 테두리를 확인해요.",
+          "원"
+        ]
+      ],
+      "stepKeys": [
+        "cySlice",
+        "cyProfile",
+        "cyMatch"
+      ],
+      "check": [
+        "보기의 곧은 변을 세어 봐요.",
+        "0개"
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "cut",
+            "solid": "cone",
+            "cut": "upright",
+            "question": "원뿔을 꼭짓점과 밑면의 중심을 지나게 잘랐어요. 자른 면은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "tri"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "box"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "disk"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "자른 자리에 도장을 찍는다고 생각해요."
+            ],
+            "solution": [
+              [
+                "가운데를 세로로 잘라요.",
+                ""
+              ],
+              [
+                "꼭짓점 한 곳과 아래 양 끝을 이어요.",
+                ""
+              ],
+              [
+                "자른 면의 테두리를 확인해요.",
+                "삼각형"
+              ]
+            ],
+            "stepKeys": [
+              "cySlice",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 곧은 변을 세어 봐요.",
+              "3개"
+            ]
+          },
+          {
+            "op": "cut",
+            "solid": "ball",
+            "cut": "center",
+            "question": "구를 중심을 지나게 잘랐어요. 자른 면은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "box"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "tri"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "disk"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt3",
+              "unit": ""
+            },
+            "hints": [
+              "자른 자리에 도장을 찍는다고 생각해요."
+            ],
+            "solution": [
+              [
+                "가로로 싹둑 잘라요.",
+                ""
+              ],
+              [
+                "구의 안쪽을 자르면 테두리가 둥글어요.",
+                ""
+              ],
+              [
+                "자른 면의 테두리를 확인해요.",
+                "원"
+              ]
+            ],
+            "stepKeys": [
+              "cySlice",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 곧은 변을 세어 봐요.",
+              "0개"
+            ]
+          },
+          {
+            "op": "cut",
+            "solid": "cyl",
+            "cut": "upright",
+            "question": "원기둥을 두 밑면의 중심을 지나게 잘랐어요. 자른 면은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "tri"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "box"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "disk"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "자른 자리에 도장을 찍는다고 생각해요."
+            ],
+            "solution": [
+              [
+                "가운데를 세로로 잘라요.",
+                ""
+              ],
+              [
+                "평행한 두 선과 양쪽 옆선을 이어요.",
+                ""
+              ],
+              [
+                "자른 면의 테두리를 확인해요.",
+                "직사각형"
+              ]
+            ],
+            "stepKeys": [
+              "cySlice",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 곧은 변을 세어 봐요.",
+              "4개"
+            ]
+          },
+          {
+            "op": "cut",
+            "solid": "ball",
+            "cut": "nearTop",
+            "question": "구를 중심보다 위쪽에서 가로로 잘랐어요. 자른 면은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "box"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "tri"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "disk"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt3",
+              "unit": ""
+            },
+            "hints": [
+              "자른 자리에 도장을 찍는다고 생각해요."
+            ],
+            "solution": [
+              [
+                "가로로 싹둑 잘라요.",
+                ""
+              ],
+              [
+                "구의 안쪽을 자르면 테두리가 둥글어요.",
+                ""
+              ],
+              [
+                "자른 면의 테두리를 확인해요.",
+                "원"
+              ]
+            ],
+            "stepKeys": [
+              "cySlice",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 곧은 변을 세어 봐요.",
+              "0개"
+            ]
+          },
+          {
+            "op": "cut",
+            "solid": "cone",
+            "cut": "flat",
+            "question": "원뿔을 밑면과 평행하게 잘랐어요. 자른 면은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "disk"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "tri"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "box"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "자른 자리에 도장을 찍는다고 생각해요."
+            ],
+            "solution": [
+              [
+                "가로로 싹둑 잘라요.",
+                ""
+              ],
+              [
+                "밑면과 같은 모양이 나와요.",
+                ""
+              ],
+              [
+                "자른 면의 테두리를 확인해요.",
+                "원"
+              ]
+            ],
+            "stepKeys": [
+              "cySlice",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 곧은 변을 세어 봐요.",
+              "0개"
+            ]
+          },
+          {
+            "op": "cut",
+            "solid": "ball",
+            "cut": "nearBottom",
+            "question": "구를 중심보다 아래쪽에서 가로로 잘랐어요. 자른 면은 어느 것일까요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "가",
+                "shape": "box"
+              },
+              {
+                "id": "opt2",
+                "label": "나",
+                "shape": "disk"
+              },
+              {
+                "id": "opt3",
+                "label": "다",
+                "shape": "tri"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "자른 자리에 도장을 찍는다고 생각해요."
+            ],
+            "solution": [
+              [
+                "가로로 싹둑 잘라요.",
+                ""
+              ],
+              [
+                "구의 안쪽을 자르면 테두리가 둥글어요.",
+                ""
+              ],
+              [
+                "자른 면의 테두리를 확인해요.",
+                "원"
+              ]
+            ],
+            "stepKeys": [
+              "cySlice",
+              "cyProfile",
+              "cyMatch"
+            ],
+            "check": [
+              "보기의 곧은 변을 세어 봐요.",
+              "0개"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m6-2-06-b-p5",
+      "generator": "cylinder",
+      "type": "practice",
+      "label": "성질 판단하기",
+      "op": "judge",
+      "solid": "cone",
+      "fact": "baseCount",
+      "claim": 2,
+      "question": "원뿔에는 밑면이 두 개 있어요. 맞나요?",
+      "options": [
+        {
+          "id": "opt1",
+          "label": "맞아요"
+        },
+        {
+          "id": "opt2",
+          "label": "아니요"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "value": "opt2",
+        "unit": ""
+      },
+      "hints": [
+        "그림을 보고 문장과 비교해요."
+      ],
+      "solution": [
+        [
+          "평평한 원을 세어요.",
+          ""
+        ],
+        [
+          "아래의 원 하나가 밑면이에요.",
+          ""
+        ],
+        [
+          "문장의 설명과 달라요.",
+          ""
+        ]
+      ],
+      "stepKeys": [
+        "cyLocate",
+        "cyCone",
+        "cyDecide"
+      ],
+      "check": [
+        "원뿔은 한 점이 뾰족하고 밑면이 하나예요.",
+        ""
+      ],
+      "params": {
+        "word": true,
+        "variants": [
+          {
+            "op": "judge",
+            "solid": "ball",
+            "fact": "tipCount",
+            "claim": 0,
+            "question": "구에는 꼭짓점이 없어요. 맞나요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "그림을 보고 문장과 비교해요."
+            ],
+            "solution": [
+              [
+                "뾰족하게 모인 점을 찾아요.",
+                ""
+              ],
+              [
+                "겉면이 둥글게 이어져요.",
+                ""
+              ],
+              [
+                "문장의 설명과 일치해요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cySphere",
+              "cyDecide"
+            ],
+            "check": [
+              "구는 모든 쪽이 둥글어요.",
+              ""
+            ]
+          },
+          {
+            "op": "judge",
+            "solid": "cone",
+            "fact": "equalSlant",
+            "claim": true,
+            "question": "원뿔의 모선 길이와 높이는 같아요. 맞나요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "그림을 보고 문장과 비교해요."
+            ],
+            "solution": [
+              [
+                "두 선분의 끝을 살펴봐요.",
+                ""
+              ],
+              [
+                "비스듬한 모선이 수직인 높이보다 길어요.",
+                ""
+              ],
+              [
+                "문장의 설명과 달라요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCone",
+              "cyDecide"
+            ],
+            "check": [
+              "원뿔은 한 점이 뾰족하고 밑면이 하나예요.",
+              ""
+            ]
+          },
+          {
+            "op": "judge",
+            "solid": "ball",
+            "fact": "equalRadius",
+            "claim": true,
+            "question": "구의 모든 반지름은 길이가 같아요. 맞나요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "그림을 보고 문장과 비교해요."
+            ],
+            "solution": [
+              [
+                "중심과 겉면의 여러 점을 이어요.",
+                ""
+              ],
+              [
+                "어느 쪽이든 거리가 같아요.",
+                ""
+              ],
+              [
+                "문장의 설명과 일치해요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cySphere",
+              "cyDecide"
+            ],
+            "check": [
+              "구는 모든 쪽이 둥글어요.",
+              ""
+            ]
+          },
+          {
+            "op": "judge",
+            "solid": "cone",
+            "fact": "tipCount",
+            "claim": 1,
+            "question": "원뿔에는 꼭짓점이 한 개 있어요. 맞나요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt1",
+              "unit": ""
+            },
+            "hints": [
+              "그림을 보고 문장과 비교해요."
+            ],
+            "solution": [
+              [
+                "뾰족하게 모인 곳을 찾아요.",
+                ""
+              ],
+              [
+                "모선이 만나는 한 점이 있어요.",
+                ""
+              ],
+              [
+                "문장의 설명과 일치해요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCone",
+              "cyDecide"
+            ],
+            "check": [
+              "원뿔은 한 점이 뾰족하고 밑면이 하나예요.",
+              ""
+            ]
+          },
+          {
+            "op": "judge",
+            "solid": "ball",
+            "fact": "baseCount",
+            "claim": 1,
+            "question": "구에는 밑면이 한 개 있어요. 맞나요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "그림을 보고 문장과 비교해요."
+            ],
+            "solution": [
+              [
+                "평평한 면이 있는지 봐요.",
+                ""
+              ],
+              [
+                "겉면 전체가 굽어 있어요.",
+                ""
+              ],
+              [
+                "문장의 설명과 달라요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cySphere",
+              "cyDecide"
+            ],
+            "check": [
+              "구는 모든 쪽이 둥글어요.",
+              ""
+            ]
+          },
+          {
+            "op": "judge",
+            "solid": "cone",
+            "fact": "curve",
+            "claim": false,
+            "question": "원뿔에는 굽은 면이 없어요. 맞나요?",
+            "options": [
+              {
+                "id": "opt1",
+                "label": "맞아요"
+              },
+              {
+                "id": "opt2",
+                "label": "아니요"
+              }
+            ],
+            "answer": {
+              "kind": "choice",
+              "value": "opt2",
+              "unit": ""
+            },
+            "hints": [
+              "그림을 보고 문장과 비교해요."
+            ],
+            "solution": [
+              [
+                "밑면 둘레를 따라 손을 움직여요.",
+                ""
+              ],
+              [
+                "둘레에서 꼭짓점까지 이어진 옆면이 굽었어요.",
+                ""
+              ],
+              [
+                "문장의 설명과 달라요.",
+                ""
+              ]
+            ],
+            "stepKeys": [
+              "cyLocate",
+              "cyCone",
+              "cyDecide"
+            ],
+            "check": [
+              "원뿔은 한 점이 뾰족하고 밑면이 하나예요.",
+              ""
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
