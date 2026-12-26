@@ -71,7 +71,15 @@
       "id": "6-2",
       "title": "6학년 2학기",
       "units": [
-        { "id": "m6-2-01", "no": 1, "title": "분수의 나눗셈", "status": "soon", "lessons": [] },
+        {
+          "id": "m6-2-01", "no": 1, "title": "분수의 나눗셈", "status": "open",
+          "completionLessonIds": ["m6-2-01-a", "m6-2-01-b", "m6-2-01-c"],
+          "lessons": [
+            { "id": "m6-2-01-a", "title": "(분수)÷(분수)의 원리", "file": "lessons/m6-2-01-a.json", "challengeFile": "challenges-62-01-a.json" },
+            { "id": "m6-2-01-b", "title": "곱셈으로 나타내어 계산하기", "file": "lessons/m6-2-01-b.json", "challengeFile": "challenges-62-01-b.json" },
+            { "id": "m6-2-01-c", "title": "대분수의 나눗셈과 활용", "file": "lessons/m6-2-01-c.json", "challengeFile": "challenges-62-01-c.json" }
+          ]
+        },
         { "id": "m6-2-02", "no": 2, "title": "공간과 입체", "status": "soon", "lessons": [] },
         { "id": "m6-2-03", "no": 3, "title": "소수의 나눗셈", "status": "soon", "lessons": [] },
         { "id": "m6-2-04", "no": 4, "title": "비례식과 비례배분", "status": "soon", "lessons": [] },

@@ -34,11 +34,23 @@ function addedLesson(unit, s) {
     '<p class="new-content">새로 열린 공부가 있어요. 전에 마친 공부는 그대로예요.</p>' : '';
 }
 
+function termTitle(data,unit) {
+  const term=data.units.terms.find(t=>t.units.some(u=>u.id===unit.id));
+  return term?.title || '';
+}
+function openTerms(data) {
+  const names=data.units.terms.filter(t=>t.units.some(u=>u.lessons.length)).map(t=>t.title);
+  const grade=names[0]?.split(' ')[0];
+  return grade && names.every(s=>s.startsWith(grade+' ')) ?
+    grade+' '+names.map(s=>s.slice(grade.length+1).replace(/학기$/,'')).join('·')+'학기' : names.join(' · ');
+}
+
 export function home(data, s) {
   const {subjects} = data;
   const lesson = recommended(data, s);
   const unit = data.unitOf.get(lesson.id);
-  const addition = !s.lessons[lesson.id]?.done && done(unit,s) > 0;
+  const addition = !s.lessons[lesson.id]?.done && (done(unit,s) > 0 ||
+    data.units.terms[0].units.every(u=>u.lessons.length && unitFinished(s,u.lessons,u.completionLessonIds)));
   const suggestion = s.badges.includes(unit.id + '-done') ? '새로 열린 공부' : '다음 공부';
   const progress = s.lessons[lesson.id];
   const paused = progress?.resumeAt;
@@ -54,7 +66,7 @@ export function home(data, s) {
     <div class="home-content">
       <section class="card resume">
         <img src="./assets/book.svg" alt="" class="book-art">
-        <div class="meta"><span>수학</span> 6학년 1학기 · ${unit.no}단원</div>
+        <div class="meta"><span>수학</span> ${termTitle(data,unit)} · ${unit.no}단원</div>
         <h2>${unit.title}</h2>
         <p>${addition && !paused ? `<strong>${suggestion}</strong>` : ''}${lesson.title}</p>
         ${paused ? dots(paused.stage==='practice'?paused.index + Number(['correct','solution'].includes(paused.feedback)):0, lesson.problems.length):''}
@@ -70,7 +82,7 @@ export function home(data, s) {
       <h2 class="subjects-title">내 과목</h2>
       <div class="subjects">${subjects.map(x => {
         const open = x.status==='open';
-        const inner = `${sticker(x.icon)}<strong>${x.title}</strong><small>${open?'6학년 1학기':'준비 중'}</small>`;
+        const inner = `${sticker(x.icon)}<strong>${x.title}</strong><small>${open?openTerms(data):'준비 중'}</small>`;
         return open ? `<a href="#/units">${inner}${icon('more',16)}</a>` : `<div>${inner}</div>`;
       }).join('')}</div>
     </div>
@@ -114,7 +126,7 @@ export function records(data,s) {
   <a class="card note-link" href="#/wrong"><div><h2>복습 노트</h2><p>다시 만날 문제 ${s.wrongNote.length}개</p></div>
     <strong>${s.wrongNote.length?'지금 다시 풀기':'노트 보기'} ${icon('more',18)}</strong></a>
 
-  <section class="card"><h2>단원별 진도</h2>${units.map(unit=>`<p>1학기 · ${unit.no}단원 ${unit.title}</p>${progress(unit,s)}${addedLesson(unit,s)}`).join('')}</section>
+  <section class="card"><h2>단원별 진도</h2>${units.map(unit=>`<p>${termTitle(data,unit).split(' ').at(-1)} · ${unit.no}단원 ${unit.title}</p>${progress(unit,s)}${addedLesson(unit,s)}`).join('')}</section>
   <section class="card"><h2>모은 배지</h2>${s.badges.length ? rack(s.badges) : '<p>첫 공부를 마치면 배지를 받을 수 있어요.</p>'}</section>`);
 }
 

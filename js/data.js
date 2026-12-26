@@ -1,3 +1,4 @@
+import { isFracdivLesson, validateFracdiv } from './fracdiv.js';
 import { isVolumeLesson, validateVolumes } from './volume.js';
 import { isGraphLesson, validateGraphs } from './graph.js';
 import { isRatioLesson, validateRatios } from './ratio.js';
@@ -44,6 +45,10 @@ export async function loadData() {
           !unit.lessons.every(l => ids.includes(l.id))) invalid();
       lesson.completionLessonIds = ids;
     }
+    if (isFracdivLesson(lesson)) {
+      if (unit.id!=='m6-2-01' || lesson.completionLessonIds?.join()!=='m6-2-01-a,m6-2-01-b,m6-2-01-c') invalid();
+      validateFracdiv(lesson);
+    } else if (lesson.problems.some(p => p.generator==='fracdiv')) invalid();
     if (isVolumeLesson(lesson)) {
       if (unit.id!=='m6-1-06' || lesson.completionLessonIds?.join()!=='m6-1-06-a,m6-1-06-b,m6-1-06-c') invalid();
       validateVolumes(lesson);

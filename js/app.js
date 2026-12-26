@@ -1,3 +1,5 @@
+import { isFracdivLesson } from './fracdiv.js';
+import { fracdivDescription } from './fracdiv-svg.js';
 import { isVolumeLesson, pressVolume } from './volume.js';
 import { volumeDescription } from './volume-svg.js';
 import { isGraphLesson, pressGraph } from './graph.js';
@@ -266,8 +268,18 @@ function studyAction(button) {
   const graph = isGraphLesson(lesson);
   const volume = isVolumeLesson(lesson);
   const ratio = volume || graph || isRatioLesson(lesson);
-  const single = prism || decimal || ratio;
+  const fracdiv = isFracdivLesson(lesson);
+  const single = prism || decimal || ratio || fracdiv;
   const p = single && ['practice','review','wrong'].includes(study.stage) ? currentProblem(lesson,study) : null;
+  if (fracdiv && (field!==undefined || key)) {
+    if (!p || canTutor(study)) return;
+    if (field!==undefined && (!/^[012]$/.test(field) || (field==='0' && !study.pad.mixed))) return;
+    if (key && !/^(?:\d|del|next|mix|submit)$/.test(key)) return;
+  }
+  if (action==='describe' && fracdiv) {
+    if (p?.model) showModal('그림 설명',escape(fracdivDescription(p)),[]);
+    return;
+  }
   if (ratio && (field!==undefined || key)) {
     if (!p || canTutor(study)) return;
     if (field!==undefined && (!paired(p) || !/^[12]$/.test(field))) return;
@@ -299,7 +311,8 @@ function studyAction(button) {
   else if (key === 'submit') {
     warning = grade(state,lesson,study);
     if (study.feedback === 'correct' && state.settings.sound) chime();
-  } else if (p && key) warning = volume ? pressVolume(p,study.pad,key) :
+  } else if (fracdiv && key) press(study.pad,key);
+  else if (p && key) warning = volume ? pressVolume(p,study.pad,key) :
     graph ? pressGraph(p,study.pad,key) :
     ratio ? pressRatio(p,study.pad,key) : decimal ? pressDecimal(study.pad,key) : pressNatural(study.pad,key);
   else if (key) press(study.pad,key);
@@ -389,7 +402,31 @@ function handleClick(event) {
 function exerciseKey(e) {
   if (!study || e.defaultPrevented || document.hidden || e.isComposing || e.keyCode===229 ||
       e.ctrlKey || e.metaKey || e.altKey || (e.shiftKey && e.key!==':') || dialog.open || tutorActive() ||
-      e.target.closest('input,textarea,select,[contenteditable],dialog') || !root.querySelector('.decimal-pad,.ratio-pad')) return;
+      e.target.closest('input,textarea,select,[contenteditable],dialog')) return;
+  const fractionPad=root.querySelector('.fracdiv-lesson .pad');
+  if (fractionPad) {
+    if (e.key==='Enter' && e.target.closest('button,a')) {
+      if (e.repeat) e.preventDefault();
+      return;
+    }
+    const key=({Backspace:'del',Enter:'submit','/':'next',ArrowRight:'next',m:'mix'})[e.key] ||
+      (/^[0-9]$/.test(e.key)?e.key:'');
+    if (!key && e.key!=='ArrowLeft') return;
+    e.preventDefault();
+    if (e.repeat && (key==='mix'||key==='submit')) return;
+    if (e.key==='ArrowLeft') {
+      const fields=[...root.querySelectorAll('.fields [data-field]')];
+      const i=fields.findIndex(el=>el.getAttribute('aria-pressed')==='true');
+      fields[(i+fields.length-1)%fields.length]?.click();
+    } else fractionPad.querySelector(`[data-key="${key}"]`)?.click();
+    const entry=root.querySelector('.fracdiv-lesson .fields');
+    if (entry) {
+      entry.tabIndex=-1;
+      entry.focus({preventScroll:true});
+    }
+    return;
+  }
+  if (!root.querySelector('.decimal-pad,.ratio-pad')) return;
   const pad=root.querySelector('.ratio-pad') || root.querySelector('.decimal-pad');
   if (pad.querySelector('[data-option]') && /^[123]$/.test(e.key)) {
     e.preventDefault();
